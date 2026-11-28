@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search, AlertCircle, PhoneCall, CheckCircle2, RefreshCw } from "lucide-react";
 import boardingService from "../services/boarding.services";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
 
 const toBengaliNumber = (num) => {
@@ -277,9 +277,26 @@ const BoardingRulesList = () => {
           </div>
         )}
 
-        {/* Rules List / Cards or Shared Loader */}
+        {/* Rules List / Cards or Skeleton */}
         {isLoading ? (
-          <Loader />
+          <div className="space-y-3 sm:space-y-3.5" role="status" aria-label="বোর্ডিং নিয়মাবলি লোড হচ্ছে">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-[#f1f3ff] flex items-start gap-3 sm:gap-4"
+              >
+                <Skeleton className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" rounded="rounded-xl" />
+                <div className="flex-1 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <Skeleton className="h-5 w-1/2" rounded="rounded-md" />
+                    <Skeleton className="h-5 w-20" rounded="rounded-full" />
+                  </div>
+                  <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+                  <Skeleton className="h-3.5 w-4/5" rounded="rounded-md" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : paginatedRules.length > 0 ? (
           <div className="space-y-3 sm:space-y-3.5">
             {paginatedRules.map((rule, idx) => {

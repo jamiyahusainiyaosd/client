@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Clock, MapPin, User, CheckCircle2, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
 import coCurricularService from "../services/coCurricular.services";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
 
 const ITEMS_PER_PAGE = 6;
@@ -188,9 +188,35 @@ const CoCurricularCards = () => {
         </div>
       )}
 
-      {/* Loading or Content */}
+      {/* Loading Skeleton or Content */}
       {isLoading ? (
-        <Loader />
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+          role="status"
+          aria-label="সহ-পাঠ্যক্রমিক কার্যক্রম লোড হচ্ছে"
+        >
+          {Array.from({ length: 4 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="bg-[#f1f3ff] border border-slate-200/80 rounded-2xl p-5 sm:p-6 space-y-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <Skeleton className="w-11 h-11" rounded="rounded-xl" />
+                <Skeleton className="h-6 w-24" rounded="rounded-lg" />
+              </div>
+              <div className="space-y-2">
+                <Skeleton className="h-5 w-3/4" rounded="rounded-md" />
+                <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+                <Skeleton className="h-3.5 w-5/6" rounded="rounded-md" />
+              </div>
+              <div className="pt-3 border-t border-slate-200/70 space-y-2">
+                <Skeleton className="h-3.5 w-4/5" rounded="rounded-md" />
+                <Skeleton className="h-3.5 w-3/4" rounded="rounded-md" />
+                <Skeleton className="h-3.5 w-2/3" rounded="rounded-md" />
+              </div>
+            </div>
+          ))}
+        </div>
       ) : paginatedActivities.length > 0 ? (
         <>
           {/* Activities Grid */}

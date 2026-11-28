@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import AcademicDetail from "../features/academics/components/AcademicDetail";
 import academicsServices from "../features/academics/services/academics.services";
 import PageTitle from "../utils/PageTitle";
-import Loader from "../components/Loader";
+import { SkeletonDetailPage } from "../components/Skeleton";
 
 const AcademicDetailPage = () => {
   const { id } = useParams();
@@ -19,8 +19,8 @@ const AcademicDetailPage = () => {
 
   if (isLoading) {
     return (
-      <main className="w-full pt-[132px] sm:pt-[100px] lg:pt-[106px] bg-[#f1f3ff] min-h-screen flex items-center justify-center">
-        <Loader />
+      <main className="w-full pt-[132px] sm:pt-[100px] lg:pt-[106px] bg-[#f1f3ff] min-h-screen">
+        <SkeletonDetailPage />
       </main>
     );
   }

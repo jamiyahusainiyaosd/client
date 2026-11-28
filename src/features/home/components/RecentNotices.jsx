@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { NavLink } from "react-router-dom";
 import homeService from "../services/home.services";
 import RecentNotice from "./RecentNotice";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 import Error from "../../../components/Error";
 
 const RecentNotices = () => {
@@ -43,8 +43,19 @@ const RecentNotices = () => {
         )}
 
         {isPending && (
-          <div className="py-6">
-            <Loader />
+          <div className="divide-y divide-slate-100 p-2" role="status" aria-label="নোটিশ লোড হচ্ছে">
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} className="flex items-center justify-between gap-3 p-3.5">
+                <div className="flex items-center gap-3 flex-1 min-w-0">
+                  <Skeleton className="w-10 h-10 shrink-0" rounded="rounded-xl" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-4/5" rounded="rounded-md" />
+                    <Skeleton className="h-3 w-28" rounded="rounded-md" />
+                  </div>
+                </div>
+                <Skeleton className="w-5 h-5 shrink-0" rounded="rounded-full" />
+              </div>
+            ))}
           </div>
         )}
 

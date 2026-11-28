@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useSearchParams } from "react-router-dom";
 import Pagination from "../../../components/Pagination";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 import { toBengaliDigits, formatFee } from "../utils/admissionUtils";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
 
@@ -179,9 +179,54 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
         </div>
       </div>
 
-      {/* Loading */}
+      {/* Loading Skeleton */}
       {isLoading ? (
-        <Loader message="ভর্তি ফি ও পাঠ্যক্রমের তথ্য লোড হচ্ছে..." />
+        <div role="status" aria-label="ভর্তি ফি ও পাঠ্যক্রমের তথ্য লোড হচ্ছে">
+          {/* Desktop Table Skeleton */}
+          <div className="hidden md:block w-full rounded-2xl border border-slate-200/80 shadow-xs bg-white overflow-hidden">
+            <div className="bg-[#f8f9ff] border-b border-slate-200 px-4 py-4 grid grid-cols-5 gap-4">
+              <Skeleton className="h-4 w-36" rounded="rounded-md" />
+              <Skeleton className="h-4 w-24 ml-auto" rounded="rounded-md" />
+              <Skeleton className="h-4 w-24 ml-auto" rounded="rounded-md" />
+              <Skeleton className="h-4 w-24 ml-auto" rounded="rounded-md" />
+              <Skeleton className="h-4 w-20 ml-auto" rounded="rounded-md" />
+            </div>
+            <div className="divide-y divide-slate-100">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div key={idx} className="px-4 py-4 grid grid-cols-5 gap-4 items-center">
+                  <div className="space-y-1.5">
+                    <Skeleton className="h-4 w-32" rounded="rounded-md" />
+                    <Skeleton className="h-3 w-24" rounded="rounded-md" />
+                  </div>
+                  <Skeleton className="h-4 w-20 ml-auto" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-20 ml-auto" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-16 ml-auto" rounded="rounded-md" />
+                  <Skeleton className="h-8 w-24 ml-auto" rounded="rounded-xl" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile Card Skeleton */}
+          <div className="md:hidden space-y-3">
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-1.5">
+                    <Skeleton className="h-4 w-36" rounded="rounded-md" />
+                    <Skeleton className="h-3 w-24" rounded="rounded-md" />
+                  </div>
+                  <Skeleton className="h-6 w-20" rounded="rounded-full" />
+                </div>
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                  <Skeleton className="h-10 w-full" rounded="rounded-lg" />
+                  <Skeleton className="h-10 w-full" rounded="rounded-lg" />
+                  <Skeleton className="h-10 w-full" rounded="rounded-lg" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       ) : paginatedRecords.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs">
           <span className="material-symbols-outlined text-slate-400 text-[48px] mb-2">

@@ -1,5 +1,5 @@
 import VideoThumbnail from "./VideoThumbnail";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 
 const VideoGalleryCards = ({
   videos = [],
@@ -9,7 +9,32 @@ const VideoGalleryCards = ({
   isLoading = false
 }) => {
   if (isLoading) {
-    return <Loader message="ভিডিও লোড হচ্ছে..." />;
+    return (
+      <div
+        className={`grid gap-6 ${
+          viewMode === "grid" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"
+        }`}
+        role="status"
+        aria-label="ভিডিও লোড হচ্ছে"
+      >
+        {Array.from({ length: 4 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs"
+          >
+            <Skeleton className="w-full aspect-video" rounded="rounded-none" />
+            <div className="p-4 sm:p-5 space-y-2.5">
+              <Skeleton className="h-5 w-4/5" rounded="rounded-md" />
+              <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+              <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                <Skeleton className="h-4 w-28" rounded="rounded-md" />
+                <Skeleton className="h-8 w-24" rounded="rounded-xl" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
   }
 
   if (videos.length === 0) {

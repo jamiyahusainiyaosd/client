@@ -10,7 +10,7 @@ import {
   getResultDetailsMetadata,
 } from "../utils/resultsUtils";
 import { getAcademicYear } from "../../../utils/academicYear";
-import Loader from "../../../components/Loader";
+import { SkeletonDetailPage } from "../../../components/Skeleton";
 
 const ResultsDetails = () => {
   const { id } = useParams();
@@ -221,11 +221,7 @@ const ResultsDetails = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-[60vh] flex items-center justify-center">
-        <Loader />
-      </div>
-    );
+    return <SkeletonDetailPage />;
   }
 
   if (!item) {

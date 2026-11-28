@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/bengaliUtils";
 import StudentAvatar from "./StudentAvatar";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 
 const FormerStudentCards = ({
   students = [],
@@ -10,7 +10,37 @@ const FormerStudentCards = ({
   isLoading = false,
 }) => {
   if (isLoading) {
-    return <Loader message="প্রাক্তন শিক্ষার্থীদের তথ্য লোড হচ্ছে..." />;
+    return (
+      <div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"
+        role="status"
+        aria-label="প্রাক্তন শিক্ষার্থীদের তথ্য লোড হচ্ছে"
+      >
+        {Array.from({ length: 6 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="site-card-alt flex flex-col justify-between space-y-4"
+          >
+            <div className="flex items-center gap-4">
+              <Skeleton className="w-16 h-16 shrink-0" rounded="rounded-2xl" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-5 w-36" rounded="rounded-md" />
+                <Skeleton className="h-3.5 w-24" rounded="rounded-md" />
+                <Skeleton className="h-5 w-24" rounded="rounded-full" />
+              </div>
+            </div>
+            <div className="space-y-2 pt-2 border-t border-slate-200/70">
+              <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+              <Skeleton className="h-3.5 w-4/5" rounded="rounded-md" />
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200/70">
+              <Skeleton className="h-4 w-24" rounded="rounded-md" />
+              <Skeleton className="h-8 w-24" rounded="rounded-xl" />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
   }
 
   if (students.length === 0) {

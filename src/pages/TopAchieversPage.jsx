@@ -8,7 +8,7 @@ import TopAchieversFilter from "../features/topAchievers/components/TopAchievers
 import TopAchieversCard from "../features/topAchievers/components/TopAchieversCard";
 import TopAchieverModal from "../features/topAchievers/components/TopAchieverModal";
 import Pagination from "../components/Pagination";
-import Loader from "../components/Loader";
+import { Skeleton } from "../components/Skeleton";
 import { Trophy, SearchX } from "lucide-react";
 
 // Exactly 9 items per page (3 cards x 3 rows on desktop)
@@ -153,8 +153,37 @@ const TopAchieversPage = () => {
               totalCount={filteredStudents.length}
             />
 
-            {/* Loading */}
-            {isLoading && <Loader />}
+            {/* Loading Skeleton */}
+            {isLoading && (
+              <div
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                role="status"
+                aria-label="সেরা কৃতি শিক্ষার্থীদের তথ্য লোড হচ্ছে"
+              >
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="site-card-alt bg-[#f1f3ff] p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <Skeleton className="h-5 w-24" rounded="rounded-full" />
+                        <Skeleton className="h-5 w-14" rounded="rounded-md" />
+                      </div>
+                      <Skeleton className="h-11 w-full mb-4" rounded="rounded-xl" />
+                      <Skeleton className="mx-auto mb-3.5 w-32 h-36 sm:w-36 sm:h-40" rounded="rounded-2xl" />
+                      <Skeleton className="h-5 w-36 mx-auto" rounded="rounded-md" />
+                      <Skeleton className="h-3.5 w-24 mx-auto mt-1.5" rounded="rounded-md" />
+                      <Skeleton className="h-12 w-full mt-3.5" rounded="rounded-xl" />
+                    </div>
+                    <div className="mt-3.5 pt-3 border-t border-slate-200/60 flex items-center justify-between">
+                      <Skeleton className="h-3.5 w-24" rounded="rounded-md" />
+                      <Skeleton className="h-7 w-20" rounded="rounded-lg" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Empty State */}
             {!isLoading && filteredStudents.length === 0 && (

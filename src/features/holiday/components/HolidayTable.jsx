@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Calendar, AlertCircle, Quote, RefreshCw } from "lucide-react";
 import holidayService from "../services/holiday.services";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
 
 const toBengaliNumber = (num) => {
@@ -326,7 +326,42 @@ const HolidayTable = ({ activeYear }) => {
 
       {/* Loading State or Data */}
       {isLoading ? (
-        <Loader />
+        <div role="status" aria-label="ছুটির তালিকা লোড হচ্ছে">
+          <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs bg-white">
+            <div className="bg-[#f1f3ff] border-b border-slate-200/90 px-4 py-3.5 grid grid-cols-6 gap-4">
+              <Skeleton className="h-4 w-12 mx-auto" rounded="rounded-md" />
+              <Skeleton className="h-4 w-36" rounded="rounded-md" />
+              <Skeleton className="h-4 w-28" rounded="rounded-md" />
+              <Skeleton className="h-4 w-16" rounded="rounded-md" />
+              <Skeleton className="h-4 w-20 mx-auto" rounded="rounded-md" />
+              <Skeleton className="h-4 w-24" rounded="rounded-md" />
+            </div>
+            <div className="divide-y divide-slate-100">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div key={idx} className="px-4 py-4 grid grid-cols-6 gap-4 items-center">
+                  <Skeleton className="h-5 w-8 mx-auto" rounded="rounded-full" />
+                  <Skeleton className="h-4 w-44" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-32" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-16" rounded="rounded-md" />
+                  <Skeleton className="h-6 w-14 mx-auto" rounded="rounded-full" />
+                  <Skeleton className="h-4 w-24" rounded="rounded-md" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="md:hidden space-y-3">
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <Skeleton className="h-5 w-40" rounded="rounded-md" />
+                  <Skeleton className="h-5 w-16" rounded="rounded-full" />
+                </div>
+                <Skeleton className="h-3.5 w-3/4" rounded="rounded-md" />
+                <Skeleton className="h-3.5 w-1/2" rounded="rounded-md" />
+              </div>
+            ))}
+          </div>
+        </div>
       ) : paginatedHolidays.length > 0 ? (
         <>
           {/* DESKTOP TABLE VIEW (hidden on mobile, visible on md and up) */}

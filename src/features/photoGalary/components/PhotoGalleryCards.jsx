@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 
 const PhotoGalleryCards = ({
   items = [],
@@ -8,7 +8,34 @@ const PhotoGalleryCards = ({
   isLoading = false
 }) => {
   if (isLoading) {
-    return <Loader message="ফটোগ্যালারি লোড হচ্ছে..." />;
+    return (
+      <div
+        className={`grid gap-5 sm:gap-6 ${
+          viewMode === "grid"
+            ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+            : "grid-cols-1 md:grid-cols-2"
+        }`}
+        role="status"
+        aria-label="ফটোগ্যালারি লোড হচ্ছে"
+      >
+        {Array.from({ length: 6 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs"
+          >
+            <Skeleton className="w-full aspect-[4/3]" rounded="rounded-none" />
+            <div className="p-4 space-y-2.5">
+              <Skeleton className="h-5 w-4/5" rounded="rounded-md" />
+              <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                <Skeleton className="h-4 w-24" rounded="rounded-md" />
+                <Skeleton className="h-6 w-20" rounded="rounded-full" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
   }
 
   if (items.length === 0) {

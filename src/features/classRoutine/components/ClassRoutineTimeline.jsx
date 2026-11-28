@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useCallback } from "react"
 import { useQuery } from "@tanstack/react-query";
 import { Clock, User, MapPin, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
 import classRoutineService from "../services/classRoutine.services";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 
 const ClassRoutineTimeline = ({ activeDept = "", viewMode = "routine" }) => {
   // Fetch departments to identify the active department's title
@@ -338,8 +338,22 @@ const ClassRoutineTimeline = ({ activeDept = "", viewMode = "routine" }) => {
           </div>
 
           {isDailyLoading ? (
-            <div className="py-12 flex justify-center items-center">
-              <Loader />
+            <div className="space-y-3" role="status" aria-label="দৈনিক রুটিন লোড হচ্ছে">
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <Skeleton className="w-10 h-10 shrink-0" rounded="rounded-xl" />
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-44" rounded="rounded-md" />
+                      <Skeleton className="h-3 w-64 max-w-full" rounded="rounded-md" />
+                    </div>
+                  </div>
+                  <Skeleton className="h-7 w-28 shrink-0" rounded="rounded-full" />
+                </div>
+              ))}
             </div>
           ) : isDailyError ? (
             <div className="p-8 text-center bg-rose-50/50 rounded-2xl border border-rose-100">
@@ -496,9 +510,42 @@ const ClassRoutineTimeline = ({ activeDept = "", viewMode = "routine" }) => {
             </div>
           )}
 
-          {/* Loading or Content */}
+          {/* Loading Skeleton or Content */}
           {isLoading ? (
-            <Loader />
+            <div role="status" aria-label="ক্লাস রুটিন লোড হচ্ছে">
+              <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs bg-white">
+                <div className="bg-[#f1f3ff] border-b border-slate-200/90 px-4 py-3.5 grid grid-cols-5 gap-4">
+                  <Skeleton className="h-4 w-16 mx-auto" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-24" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-36" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-36" rounded="rounded-md" />
+                  <Skeleton className="h-4 w-20" rounded="rounded-md" />
+                </div>
+                <div className="divide-y divide-slate-100">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div key={idx} className="px-4 py-4 grid grid-cols-5 gap-4 items-center">
+                      <Skeleton className="h-6 w-14 mx-auto" rounded="rounded-full" />
+                      <Skeleton className="h-4 w-28" rounded="rounded-md" />
+                      <Skeleton className="h-4 w-40" rounded="rounded-md" />
+                      <Skeleton className="h-4 w-32" rounded="rounded-md" />
+                      <Skeleton className="h-6 w-20" rounded="rounded-lg" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="md:hidden space-y-3">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx} className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <Skeleton className="h-5 w-20" rounded="rounded-full" />
+                      <Skeleton className="h-4 w-24" rounded="rounded-md" />
+                    </div>
+                    <Skeleton className="h-4 w-3/4" rounded="rounded-md" />
+                    <Skeleton className="h-3.5 w-1/2" rounded="rounded-md" />
+                  </div>
+                ))}
+              </div>
+            </div>
           ) : currentJamatSchedule.length > 0 ? (
             <>
               {/* DESKTOP TABLE VIEW (hidden on mobile, visible on md and up) */}

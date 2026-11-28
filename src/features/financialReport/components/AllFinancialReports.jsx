@@ -6,7 +6,7 @@ import { baseUrl } from "../../../constants/env.constants";
 import FinancialReportCard from "./FinancialReportCard";
 import AuditReportSheet from "./AuditReportSheet";
 import ProfitLossStatementSheet from "./ProfitLossStatementSheet";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 const fetchFinancialReports = async () => {
   try {
     const response = await axios.get(`${baseUrl}/financialReport`);
@@ -149,8 +149,36 @@ const AllFinancialReports = ({ academicSession }) => {
       <section className="w-full bg-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {isLoading ? (
-            <div className="w-full py-12 flex items-center justify-center">
-              <Loader />
+            <div
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start"
+              role="status"
+              aria-label="আর্থিক প্রতিবেদন লোড হচ্ছে"
+            >
+              {Array.from({ length: 2 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="bg-[#f1f3ff] border border-slate-200/80 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xs"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-2 flex-1">
+                      <Skeleton className="h-5 w-24" rounded="rounded-full" />
+                      <Skeleton className="h-6 w-3/4" rounded="rounded-md" />
+                      <Skeleton className="h-3.5 w-1/2" rounded="rounded-md" />
+                    </div>
+                    <Skeleton className="w-12 h-12 shrink-0" rounded="rounded-xl" />
+                  </div>
+                  <Skeleton className="h-56 w-full" rounded="rounded-xl" />
+                  <div className="grid grid-cols-3 gap-3">
+                    <Skeleton className="h-14 w-full" rounded="rounded-xl" />
+                    <Skeleton className="h-14 w-full" rounded="rounded-xl" />
+                    <Skeleton className="h-14 w-full" rounded="rounded-xl" />
+                  </div>
+                  <div className="flex items-center gap-3 pt-2">
+                    <Skeleton className="h-10 flex-1" rounded="rounded-xl" />
+                    <Skeleton className="h-10 w-32" rounded="rounded-xl" />
+                  </div>
+                </div>
+              ))}
             </div>
           ) : reportsList.length === 0 ? (
             <div className="w-full py-16 text-center">

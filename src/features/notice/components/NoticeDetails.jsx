@@ -7,7 +7,7 @@ import {
   getNoticeIcon,
   formatNoticeDate,
 } from "../utils/noticeUtils";
-import Loader from "../../../components/Loader";
+import { SkeletonDetailPage } from "../../../components/Skeleton";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
 
 // Secure Canvas Signature Component: Renders image bitmap on in-memory canvas
@@ -201,11 +201,7 @@ ${description}
   };
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-[60vh] flex items-center justify-center">
-        <Loader />
-      </div>
-    );
+    return <SkeletonDetailPage />;
   }
 
   if (!notice) {

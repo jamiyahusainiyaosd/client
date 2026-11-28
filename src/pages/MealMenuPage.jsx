@@ -7,7 +7,7 @@ import MealTimingCards from "../features/meal-menu/components/MealTimingCards";
 import MealMenuTable from "../features/meal-menu/components/MealMenuTable";
 import MealRulesList from "../features/meal-menu/components/MealRulesList";
 import mealMenuService from "../features/meal-menu/services/mealMenu.services";
-import Loader from "../components/Loader";
+import { Skeleton } from "../components/Skeleton";
 
 const MealMenuPage = () => {
   const { data: mealMenus = [], isLoading: isMenusLoading } = useQuery({
@@ -47,8 +47,42 @@ const MealMenuPage = () => {
         <section className="w-full bg-white py-8 sm:py-12 flex-1 print:p-0 print:m-0 print:min-h-0 print:h-auto print:block print:bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 print:space-y-0 print:max-w-full print:p-0 print:m-0">
             {isLoading ? (
-              <div className="py-20 flex justify-center">
-                <Loader />
+              <div className="space-y-8" role="status" aria-label="খাদ্য তালিকা লোড হচ্ছে">
+                {/* Weekly Meal Cards Skeleton */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 space-y-3"
+                    >
+                      <div className="flex items-center justify-between">
+                        <Skeleton className="h-6 w-24" rounded="rounded-full" />
+                        <Skeleton className="h-5 w-16" rounded="rounded-md" />
+                      </div>
+                      <div className="space-y-2 pt-2">
+                        <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                        <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                        <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Timings & Rules Skeleton */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 space-y-3">
+                    <Skeleton className="h-6 w-48" rounded="rounded-md" />
+                    <Skeleton className="h-12 w-full" rounded="rounded-xl" />
+                    <Skeleton className="h-12 w-full" rounded="rounded-xl" />
+                    <Skeleton className="h-12 w-full" rounded="rounded-xl" />
+                  </div>
+                  <div className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 space-y-3">
+                    <Skeleton className="h-6 w-48" rounded="rounded-md" />
+                    <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                    <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                    <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                  </div>
+                </div>
               </div>
             ) : (
               <>

@@ -7,7 +7,7 @@ import DonorCard from "./DonorCard";
 import DonorParticipationCard from "./DonorParticipationCard";
 import DonorAppealBanner from "./DonorAppealBanner";
 import Pagination from "../../../components/Pagination";
-import Loader from "../../../components/Loader";
+import { Skeleton } from "../../../components/Skeleton";
 import { getDonorCountry } from "../utils/donorUtils";
 
 const ITEMS_PER_PAGE = 8;
@@ -145,9 +145,36 @@ const AllDonors = () => {
             countryList={countryList}
           />
 
-          {/* Loading */}
+          {/* Loading Skeleton */}
           {isLoading ? (
-            <Loader message="প্রবাসী অনুদানকারীদের তালিকা লোড হচ্ছে..." />
+            <div
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              role="status"
+              aria-label="প্রবাসী অনুদানকারীদের তালিকা লোড হচ্ছে"
+            >
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="site-card-alt flex flex-col justify-between space-y-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="w-12 h-12 shrink-0" rounded="rounded-2xl" />
+                      <div className="space-y-2">
+                        <Skeleton className="h-5 w-32" rounded="rounded-md" />
+                        <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+                      </div>
+                    </div>
+                    <Skeleton className="h-6 w-16" rounded="rounded-full" />
+                  </div>
+                  <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-200/70">
+                    <Skeleton className="h-4 w-24" rounded="rounded-md" />
+                    <Skeleton className="h-4 w-20" rounded="rounded-md" />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : (
             <>
               {/* Donor Cards Grid with Participation Bento Card */}
