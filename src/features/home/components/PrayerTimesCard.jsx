@@ -1,8 +1,10 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { themeService } from "../../../services/theme.service";
+import { useTranslation } from "../../../locales/i18n";
 
 const PrayerTimesCard = () => {
+  const { t } = useTranslation("home");
   const { data: prayerData } = useQuery({
     queryKey: ["prayerTimes"],
     queryFn: themeService.getPrayerTimes,
@@ -15,12 +17,12 @@ const PrayerTimesCard = () => {
   }
 
   const prayers = [
-    { name: "ফজর", time: prayerData?.fajr || "৫:১৫ AM", icon: "wb_twilight" },
-    { name: "যোহর", time: prayerData?.zuhr || "১:৩০ PM", icon: "light_mode" },
-    { name: "আসর", time: prayerData?.asr || "৪:৪৫ PM", icon: "wb_sunny" },
-    { name: "মাগরিব", time: prayerData?.maghrib || "৬:০৫ PM", icon: "nights_stay" },
-    { name: "এশা", time: prayerData?.isha || "৮:০০ PM", icon: "bedtime" },
-    { name: "জুমু'আ", time: prayerData?.jummah || "১:৩০ PM", icon: "mosque" },
+    { name: t("prayerTimes.fajr", "ফজর"), time: prayerData?.fajr || "৫:১৫ AM", icon: "wb_twilight" },
+    { name: t("prayerTimes.zuhr", "যোহর"), time: prayerData?.zuhr || "১:৩০ PM", icon: "light_mode" },
+    { name: t("prayerTimes.asr", "আসর"), time: prayerData?.asr || "৪:৪৫ PM", icon: "wb_sunny" },
+    { name: t("prayerTimes.maghrib", "মাগরিব"), time: prayerData?.maghrib || "৬:০৫ PM", icon: "nights_stay" },
+    { name: t("prayerTimes.isha", "এশা"), time: prayerData?.isha || "৮:০০ PM", icon: "bedtime" },
+    { name: t("prayerTimes.jummah", "জুমু'আ"), time: prayerData?.jummah || "১:৩০ PM", icon: "mosque" },
   ];
 
   return (
@@ -33,16 +35,17 @@ const PrayerTimesCard = () => {
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900 leading-snug">
-              দৈনিক জামা'আতের <span className="text-primary">সময়সূচি</span>
+              {t("prayerTimes.titlePrefix", "দৈনিক জামা'আতের ")}{" "}
+              <span className="text-primary">{t("prayerTimes.titleHighlight", "সময়সূচি")}</span>
             </h3>
             <p className="text-[11px] text-muted font-medium line-clamp-1">
-              {prayerData?.sub_title || "জামিয়া হুসাইনিয়া কেন্দ্রীয় মসজিদ"}
+              {prayerData?.sub_title || t("prayerTimes.defaultMosque", "জামিয়া হুসাইনিয়া কেন্দ্রীয় মসজিদ")}
             </p>
           </div>
         </div>
         <span className="hidden sm:inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-2.5 py-1 rounded-full shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          <span>জামা'আত</span>
+          <span>{t("prayerTimes.badge", "জামা'আত")}</span>
         </span>
       </div>
 

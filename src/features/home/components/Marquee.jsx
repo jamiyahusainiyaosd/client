@@ -1,14 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import homeService from "../services/home.services";
-
-const DEFAULT_ANNOUNCEMENTS = [
-  "জামিয়া হুসাইনিয়া মাদ্রাসায় আপনাকে স্বাগতম – কুরআন, সুন্নাহ ও সলফে সালেহীনের পথে দ্বীনি তালীমের সুবাস ছড়িয়ে দিতে আমরা প্রতিশ্রুতিবদ্ধ।",
-  "হিফয, নুরানী ও কিতাব বিভাগ সমূহে ভর্তি চলছে।",
-  "যেকোনো জরুরি প্রয়োজনে অফিস হটলাইনে যোগাযোগ করুন: +880 1751 699909",
-];
+import { useTranslation } from "../../../locales/i18n";
 
 const Marquee = () => {
+  const { t, isRTL } = useTranslation("home");
+
   const { data } = useQuery({
     queryKey: ["marqueeAnnouncements"],
     queryFn: homeService.getAnnouncements,
@@ -16,13 +13,17 @@ const Marquee = () => {
 
   const announcements = useMemo(() => {
     const rawList = data?.data || data?.results || data;
-    if (Array.isArray(rawList) && rawList.length > 0) {
+    if (Array.isArray(rawList) && rawList.length > 0 && !isRTL) {
       return rawList
         .map((item) => (typeof item === "string" ? item : item?.text))
         .filter(Boolean);
     }
-    return DEFAULT_ANNOUNCEMENTS;
-  }, [data]);
+    return [
+      t("marquee.default1", "জামিয়া হুসাইনিয়া মাদ্রাসায় আপনাকে স্বাগতম – কুরআন, সুন্নাহ ও সলফে সালেহীনের পথে দ্বীনি তালীমের সুবাস ছড়িয়ে দিতে আমরা প্রতিশ্রুতিবদ্ধ।"),
+      t("marquee.default2", "হিফয, নুরানী ও কিতাব বিভাগ সমূহে ভর্তি চলছে।"),
+      t("marquee.default3", "যেকোনো জরুরি প্রয়োজনে অফিস হটলাইনে যোগাযোগ করুন: +880 1751 699909"),
+    ];
+  }, [data, isRTL, t]);
 
   const animationDuration = Math.max(10, announcements.length * 3);
 
@@ -32,17 +33,20 @@ const Marquee = () => {
       <div className="absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-      {/* Left label */}
-      <div className="absolute left-0 inset-y-0 flex items-center z-20">
-        <div className="px-3 sm:px-4 py-0 h-full flex items-center gap-1.5 border-r border-slate-200/80 bg-primary text-white shadow-xs">
+      {/* Label */}
+      <div className="absolute left-0 rtl:left-auto rtl:right-0 inset-y-0 flex items-center z-20">
+        <div className="px-3 sm:px-4 py-0 h-full flex items-center gap-1.5 border-r rtl:border-r-0 rtl:border-l border-slate-200/80 bg-primary text-white shadow-xs">
           <span className="material-symbols-outlined text-[16px]">campaign</span>
           <span className="text-[11px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
-            ঘোষণা
+            {t("marquee.label", "ঘোষণা")}
           </span>
         </div>
       </div>
 
-      <div className="pl-24 sm:pl-28 py-3 overflow-hidden cursor-default" title="মাউস বা টাচ করে রাখলে থামবে">
+      <div
+        className="pl-24 sm:pl-28 rtl:pl-0 rtl:pr-24 sm:rtl:pr-28 py-3 overflow-hidden cursor-default"
+        title={t("marquee.pauseTitle", "মাউস বা টাচ করে রাখলে থামবে")}
+      >
         <div
           className="marquee-track whitespace-nowrap flex items-center group-hover:[animation-play-state:paused] active:[animation-play-state:paused]"
           style={{

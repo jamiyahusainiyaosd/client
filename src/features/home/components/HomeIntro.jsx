@@ -5,8 +5,10 @@ import { Link } from "react-router-dom";
 import teacherService from "../../teachers/services/teacher.services";
 import academicsServices from "../../academics/services/academics.services";
 import { toBengaliDigits } from "../../academics/utils/academicUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const HomeIntro = () => {
+  const { t, localizedPath, isRTL } = useTranslation("home");
   // Dynamic teachers count from live Backend API
   const { data: teachersData } = useQuery({
     queryKey: ["teachersList"],
@@ -59,8 +61,10 @@ const HomeIntro = () => {
   const cards = [
     {
       icon: Clock,
-      title: "ক্লাস সিডিউল",
-      body: (
+      title: t("intro.scheduleTitle", "ক্লাস সিডিউল"),
+      body: isRTL ? (
+        t("intro.scheduleBody", "সপ্তাহে ৬ দিন সকাল ৯:০০ থেকে দুপুর ১:৩০ পর্যন্ত। শুক্রবার ছুটি।")
+      ) : (
         <>
           সপ্তাহে ৬ দিন সকাল{" "}
           <span className="font-semibold text-primary">৯:০০</span> থেকে{" "}
@@ -71,13 +75,19 @@ const HomeIntro = () => {
     },
     {
       icon: BookOpen,
-      title: "পাঠ্য কর্মসূচি",
-      body: "হিফয, নুরানী, ইলমুত তাজবীদ, ইফতা, তাকমীলসহ বিভিন্ন মানের শিক্ষাক্রম।",
+      title: t("intro.curriculumTitle", "পাঠ্য কর্মসূচি"),
+      body: t(
+        "intro.curriculumBody",
+        "হিফয, নুরানী, ইলমুত তাজবীদ, ইফতা, তাকমীলসহ বিভিন্ন মানের শিক্ষাক্রম।"
+      ),
     },
     {
       icon: GraduationCap,
-      title: "পরিবেশ ও মনিটরিং",
-      body: "শান্তিপূর্ণ, শালীন পরিবেশে পাঠদান। তাহযীব–আখলাকের উপর বিশেষ গুরুত্ব।",
+      title: t("intro.environmentTitle", "পরিবেশ ও মনিটরিং"),
+      body: t(
+        "intro.environmentBody",
+        "শান্তিপূর্ণ, শালীন পরিবেশে পাঠদান। তাহযীব–আখলাকের উপর বিশেষ গুরুত্ব।"
+      ),
     },
   ];
 
@@ -110,8 +120,12 @@ const HomeIntro = () => {
             <span className="material-symbols-outlined text-[22px]">calendar_month</span>
           </div>
           <div>
-            <span className="block font-bold text-base sm:text-lg text-main">১৯৯৩ ইং</span>
-            <span className="block text-[11px] sm:text-xs text-muted">প্রতিষ্ঠাকাল</span>
+            <span className="block font-bold text-base sm:text-lg text-main">
+              {t("intro.establishedValue", "১৯৯৩ ইং")}
+            </span>
+            <span className="block text-[11px] sm:text-xs text-muted">
+              {t("intro.establishedLabel", "প্রতিষ্ঠাকাল")}
+            </span>
           </div>
         </div>
 
@@ -121,9 +135,11 @@ const HomeIntro = () => {
           </div>
           <div>
             <span className="block font-bold text-base sm:text-lg text-main">
-              {toBengaliDigits(studentCount)}+ ছাত্র
+              {isRTL ? `${studentCount}${t("intro.studentsSuffix", "+ ছাত্র")}` : `${toBengaliDigits(studentCount)}+ ছাত্র`}
             </span>
-            <span className="block text-[11px] sm:text-xs text-muted">দ্বীনি শিক্ষার্থী</span>
+            <span className="block text-[11px] sm:text-xs text-muted">
+              {t("intro.studentsLabel", "দ্বীনি শিক্ষার্থী")}
+            </span>
           </div>
         </div>
 
@@ -133,9 +149,11 @@ const HomeIntro = () => {
           </div>
           <div>
             <span className="block font-bold text-base sm:text-lg text-main">
-              {toBengaliDigits(teacherCount)} জন
+              {isRTL ? `${teacherCount}${t("intro.teachersSuffix", " জন")}` : `${toBengaliDigits(teacherCount)} জন`}
             </span>
-            <span className="block text-[11px] sm:text-xs text-muted">উস্তাদ ও কর্মচারী</span>
+            <span className="block text-[11px] sm:text-xs text-muted">
+              {t("intro.teachersLabel", "উস্তাদ ও কর্মচারী")}
+            </span>
           </div>
         </div>
 
@@ -144,8 +162,12 @@ const HomeIntro = () => {
             <span className="material-symbols-outlined text-[22px]">verified</span>
           </div>
           <div>
-            <span className="block font-bold text-base sm:text-lg text-main">১০০%</span>
-            <span className="block text-[11px] sm:text-xs text-muted">সুন্নাতি আদর্শ ও আমল</span>
+            <span className="block font-bold text-base sm:text-lg text-main">
+              {t("intro.sunnahValue", "১০০%")}
+            </span>
+            <span className="block text-[11px] sm:text-xs text-muted">
+              {t("intro.sunnahLabel", "সুন্নাতি আদর্শ ও আমল")}
+            </span>
           </div>
         </div>
       </div>
@@ -159,10 +181,11 @@ const HomeIntro = () => {
           </div>
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              জামিয়া হুসাইনিয়া <span className="text-primary">মাদ্রাসা</span>
+              {t("intro.aboutPrefix", "জামিয়া হুসাইনিয়া ")}{" "}
+              <span className="text-primary">{t("intro.aboutHighlight", "মাদ্রাসা")}</span>
             </h2>
             <p className="text-xs sm:text-sm text-muted font-medium mt-0.5">
-              হবিগঞ্জ জেলার ঐতিহ্যবাহী কওমি দ্বীনি শিক্ষা প্রতিষ্ঠান
+              {t("intro.aboutSubtitle", "হবিগঞ্জ জেলার ঐতিহ্যবাহী কওমি দ্বীনি শিক্ষা প্রতিষ্ঠান")}
             </p>
           </div>
         </div>
@@ -170,38 +193,42 @@ const HomeIntro = () => {
         {/* Body */}
         <div className="space-y-4 text-sm sm:text-base leading-relaxed text-body text-bengali">
           <p>
-            জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ, হবিগঞ্জ জেলার ঐতিহ্যবাহী ও
-            সুপরিচিত দ্বীনি শিক্ষা প্রতিষ্ঠানগুলোর অন্যতম। শায়েস্তাগঞ্জ সংলগ্ন
-            লস্করপুর একসময় তরফ রাজ্যের রাজধানী ছিল। বর্তমানেও শায়েস্তাগঞ্জ
-            রেলপথ ও সড়কপথে সিলেট বিভাগের অন্যতম প্রবেশদ্বার।
+            {t(
+              "intro.p1",
+              "জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ, হবিগঞ্জ জেলার ঐতিহ্যবাহী ও সুপরিচিত দ্বীনি শিক্ষা প্রতিষ্ঠানগুলোর অন্যতম। শায়েস্তাগঞ্জ সংলগ্ন লস্করপুর একসময় তরফ রাজ্যের রাজধানী ছিল। বর্তমানেও শায়েস্তাগঞ্জ রেলপথ ও সড়কপথে সিলেট বিভাগের অন্যতম প্রবেশদ্বার।"
+            )}
           </p>
           <p>
-            এত গুরুত্বপূর্ণ এলাকা হওয়া সত্ত্বেও আশির দশক পর্যন্ত বিশাল এ অঞ্চলে
-            কোনো কওমী মাদরাসা ছিল না। মুসলিম জনগোষ্ঠীর দ্বীনি ইলমের
-            প্রয়োজনীয়তা বিবেচনা করে এ অঞ্চলের বিশিষ্ট বুযুর্গ শায়েখ সৈয়দ
-            আহমদ (চাঁন মিয়া) রহ. নিজের জমি ওয়াক্‌ফ করে মাদরাসা প্রতিষ্ঠা করেন।
+            {t(
+              "intro.p2",
+              "এত গুরুত্বপূর্ণ এলাকা হওয়া সত্ত্বেও আশির দশক পর্যন্ত বিশাল এ অঞ্চলে কোনো কওমী মাদরাসা ছিল না। মুসলিম জনগোষ্ঠীর দ্বীনি ইলমের প্রয়োজনীয়তা বিবেচনা করে এ অঞ্চলের বিশিষ্ট বুযুর্গ শায়েখ সৈয়দ আহমদ (চাঁন মিয়া) রহ. নিজের জমি ওয়াক্‌ফ করে মাদরাসা প্রতিষ্ঠা করেন।"
+            )}
           </p>
           <p>
-            আওলাদে রাসূল (সা.) শায়খুল ইসলাম আল্লামা সাইয়্যেদ হুসাইন আহমদ
-            মাদানী রহ. এর নামানুসারে নামকরণ করা হয়{" "}
+            {t(
+              "intro.p3Start",
+              "আওলাদে রাসূল (সা.) শায়খুল ইসলাম আল্লামা সাইয়্যেদ হুসাইন আহমদ মাদানী রহ. এর নামানুসারে নামকরণ করা হয় "
+            )}
             <span className="font-semibold text-primary">
-              "জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ"
+              {t("intro.p3Name", "\"জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ\"")}
             </span>
-            । প্রতিষ্ঠালগ্ন থেকেই আলেম–উলামা ও সাধারণ মানুষের আস্থা অর্জন করে
-            প্রতিষ্ঠানটি আজ সুপ্রতিষ্ঠিত।
+            {t(
+              "intro.p3End",
+              "। প্রতিষ্ঠালগ্ন থেকেই আলেম–উলামা ও সাধারণ মানুষের আস্থা অর্জন করে প্রতিষ্ঠানটি আজ সুপ্রতিষ্ঠিত।"
+            )}
           </p>
         </div>
 
         <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between gap-2 sm:gap-4">
           <span className="text-[11px] sm:text-xs text-muted font-medium whitespace-nowrap truncate">
-            শায়েস্তাগঞ্জ নতুনব্রিজ সংলগ্ন, হবিগঞ্জ
+            {t("intro.location", "শায়েস্তাগঞ্জ নতুনব্রিজ সংলগ্ন, হবিগঞ্জ")}
           </span>
           <Link
-            to="/about"
+            to={localizedPath("/about")}
             className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-sm font-bold text-primary hover:text-primary-hover transition-colors whitespace-nowrap flex-shrink-0"
           >
-            <span>সম্পূর্ণ ইতিহাস পড়ুন</span>
-            <span className="material-symbols-outlined text-[15px] sm:text-[16px]">arrow_forward</span>
+            <span>{t("intro.readFullHistory", "সম্পূর্ণ ইতিহাস পড়ুন")}</span>
+            <span className="material-symbols-outlined text-[15px] sm:text-[16px] rtl:rotate-180">arrow_forward</span>
           </Link>
         </div>
       </div>

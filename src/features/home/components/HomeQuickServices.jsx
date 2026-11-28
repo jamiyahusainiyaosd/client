@@ -2,53 +2,56 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import admissionService from "../../admission/services/admission.services";
-
-const quickServices = [
-  {
-    title: "ভর্তি আবেদন",
-    subtitle: "নিয়মাবলী ও ফরম",
-    icon: "how_to_reg",
-    path: "/admission",
-    badge: "চলমান",
-    badgeColor: "bg-primary-fixed text-on-primary-fixed shadow-2xs",
-  },
-  {
-    title: "একাডেমিক বিভাগ",
-    subtitle: "নূরানী, হিফজ ও কিতাব",
-    icon: "menu_book",
-    path: "/academic",
-  },
-  {
-    title: "নোটিশ বোর্ড",
-    subtitle: "জরুরি নোটিশ ও বিজ্ঞপ্তি",
-    icon: "campaign",
-    path: "/notice",
-    badge: "নতুন",
-    badgeColor: "bg-amber-100 text-amber-800 border border-amber-200/60",
-  },
-  {
-    title: "পরীক্ষার ফলাফল",
-    subtitle: "সকল জামাতের রেজাল্ট",
-    icon: "assignment_turned_in",
-    path: "/results",
-  },
-  {
-    title: "সাবেক ছাত্রগণ",
-    subtitle: "প্রাক্তনীদের বিস্তারিত তালিকা",
-    icon: "groups",
-    path: "/former-students",
-  },
-  {
-    title: "অনলাইন অনুদান",
-    subtitle: "ছাত্রকল্যাণ ও লিল্লা ফান্ড",
-    icon: "volunteer_activism",
-    path: "/expatriateGrant",
-    badge: "দান",
-    badgeColor: "bg-primary-light text-primary border border-primary-border/60",
-  },
-];
+import { useTranslation } from "../../../locales/i18n";
 
 const HomeQuickServices = () => {
+  const { t, localizedPath, isRTL } = useTranslation("home");
+
+  const quickServices = [
+    {
+      title: t("quickServices.admissionTitle", "ভর্তি আবেদন"),
+      subtitle: t("quickServices.admissionSubtitle", "নিয়মাবলী ও ফরম"),
+      icon: "how_to_reg",
+      path: "/admission",
+      badge: t("quickServices.admissionOpen", "চলমান"),
+      badgeColor: "bg-primary-fixed text-on-primary-fixed shadow-2xs",
+    },
+    {
+      title: t("quickServices.academicTitle", "একাডেমিক বিভাগ"),
+      subtitle: t("quickServices.academicSubtitle", "নূরানী, হিফজ ও কিতাব"),
+      icon: "menu_book",
+      path: "/academic",
+    },
+    {
+      title: t("quickServices.noticeTitle", "নোটিশ বোর্ড"),
+      subtitle: t("quickServices.noticeSubtitle", "জরুরি নোটিশ ও বিজ্ঞপ্তি"),
+      icon: "campaign",
+      path: "/notice",
+      badge: t("quickServices.noticeBadge", "নতুন"),
+      badgeColor: "bg-amber-100 text-amber-800 border border-amber-200/60",
+    },
+    {
+      title: t("quickServices.resultsTitle", "পরীক্ষার ফলাফল"),
+      subtitle: t("quickServices.resultsSubtitle", "সকল জামাতের রেজাল্ট"),
+      icon: "assignment_turned_in",
+      path: "/results",
+    },
+    {
+      title: t("quickServices.formerTitle", "সাবেক ছাত্রগণ"),
+      subtitle: t("quickServices.formerSubtitle", "প্রাক্তনীদের বিস্তারিত তালিকা"),
+      icon: "groups",
+      path: "/former-students",
+    },
+    {
+      title: t("quickServices.donationTitle", "অনলাইন অনুদান"),
+      subtitle: t("quickServices.donationSubtitle", "ছাত্রকল্যাণ ও লিল্লা ফান্ড"),
+      icon: "volunteer_activism",
+      path: "/expatriateGrant",
+      badge: t("quickServices.donationBadge", "দান"),
+      badgeColor: "bg-primary-light text-primary border border-primary-border/60",
+    },
+  ];
+
   const { data: admissionStatus } = useQuery({
     queryKey: ["admissionStatus"],
     queryFn: admissionService.getStatus,
@@ -62,11 +65,14 @@ const HomeQuickServices = () => {
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
           <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-            প্রয়োজনীয় সেবা ও <span className="text-primary">দ্রুত নেভিগেশন</span>
+            {t("quickServices.headingPrefix", "প্রয়োজনীয় সেবা ও ")}{" "}
+            <span className="text-primary">
+              {t("quickServices.headingHighlight", "দ্রুত নেভিগেশন")}
+            </span>
           </h2>
         </div>
         <span className="text-xs text-muted hidden sm:inline-block">
-          সরাসরি সেবা নির্বাচন করুন
+          {t("quickServices.chooseDirect", "সরাসরি সেবা নির্বাচন করুন")}
         </span>
       </div>
 
@@ -78,10 +84,14 @@ const HomeQuickServices = () => {
 
           if (item.path === "/admission" && admissionStatus) {
             if (admissionStatus.is_open === false) {
-              badgeText = admissionStatus.badge_text_closed || "ভর্তি সমাপ্ত";
+              badgeText = isRTL
+                ? t("quickServices.admissionClosed", "ভর্তি সমাপ্ত")
+                : admissionStatus.badge_text_closed || "ভর্তি সমাপ্ত";
               badgeColor = "bg-amber-100 text-amber-800 border border-amber-200/60";
             } else {
-              badgeText = admissionStatus.badge_text_open || "চলমান";
+              badgeText = isRTL
+                ? t("quickServices.admissionOpen", "চলমান")
+                : admissionStatus.badge_text_open || "চলমান";
               badgeColor = "bg-primary-fixed text-on-primary-fixed shadow-2xs";
             }
           }
@@ -89,12 +99,12 @@ const HomeQuickServices = () => {
           return (
             <Link
               key={idx}
-              to={item.path}
+              to={localizedPath(item.path)}
               className="group relative bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-xs hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 active:scale-98 transition-all duration-200 flex flex-col justify-between"
             >
               {badgeText && (
                 <span
-                  className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold font-sans ${
+                  className={`absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold font-sans ${
                     badgeColor || "bg-slate-100 text-slate-700"
                   }`}
                 >

@@ -16,8 +16,10 @@ import {
   toBengaliNumber,
   toArabicNumber,
 } from "../utils/hijriCalendarUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const AcademicCalendarCard = () => {
+  const { t, isRTL } = useTranslation("home");
   // Current real-time today Hijri
   const [todayHijri, setTodayHijri] = useState(() => getHijriDate(new Date(), 0));
 
@@ -111,10 +113,14 @@ const AcademicCalendarCard = () => {
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900 leading-snug">
-              একাডেমিক <span className="text-primary">ক্যালেন্ডার</span> (হিজরি সন)
+              {t("calendar.titlePrefix", "একাডেমিক ")}{" "}
+              <span className="text-primary">{t("calendar.titleHighlight", "ক্যালেন্ডার")}</span>{" "}
+              {t("calendar.titleSuffix", "(হিজরি সন)")}
             </h3>
             <p className="text-[11px] text-muted font-medium line-clamp-1">
-              কওমি মাদরাসা শিক্ষা বর্ষপঞ্জি • التقويم الأكاديمي
+              {isRTL
+                ? t("calendar.subtitle", "التقويم الأكاديمي")
+                : "কওমি মাদরাসা শিক্ষা বর্ষপঞ্জি • التقويم الأكاديمي"}
             </p>
           </div>
         </div>

@@ -5,8 +5,10 @@ import { ChevronLeft, ChevronRight, Award, Trophy, Sparkles, ArrowRight, User } 
 import topAchieverService from "../../results/services/topAchiever.services";
 import TopAchieverModal from "../../topAchievers/components/TopAchieverModal";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const TopAchieversCarousel = () => {
+  const { t, localizedPath } = useTranslation("home");
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -93,27 +95,35 @@ const TopAchieversCarousel = () => {
           <div className="flex flex-wrap items-center gap-2 mb-2.5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              এ বছরের সেরা
+              {t("topAchievers.badge", "এ বছরের সেরা")}
             </span>
             <span className="text-secondary text-xs">•</span>
-            <span className="text-secondary text-xs font-medium">শীর্ষ মেধা ও গৌরব</span>
+            <span className="text-secondary text-xs font-medium">
+              {t("topAchievers.subLabel", "শীর্ষ মেধা ও গৌরব")}
+            </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            এ বছরের <span className="text-primary">সেরা কৃতি শিক্ষার্থী</span>
+            {t("topAchievers.headingPrefix", "এ বছরের ")}{" "}
+            <span className="text-primary">
+              {t("topAchievers.headingHighlight", "সেরা কৃতি শিক্ষার্থী")}
+            </span>
           </h2>
           <p className="text-xs sm:text-sm text-muted mt-1 max-w-2xl">
-            কেন্দ্রীয় বোর্ড পরীক্ষা ও বার্ষিক ইমতিহানে শীর্ষস্থান অর্জনকারী শিক্ষার্থীদের গৌরবোজ্জ্বল সাফল্য।
+            {t(
+              "topAchievers.subtitle",
+              "কেন্দ্রীয় বোর্ড পরীক্ষা ও বার্ষিক ইমতিহানে শীর্ষস্থান অর্জনকারী শিক্ষার্থীদের গৌরবোজ্জ্বল সাফল্য।"
+            )}
           </p>
         </div>
 
         {/* View All Link */}
         <div className="shrink-0">
           <Link
-            to="/top-achievers"
+            to={localizedPath("/top-achievers")}
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:text-primary-hover transition-colors py-1 group"
           >
-            <span>সকল সেরা ছাত্র</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <span>{t("topAchievers.viewAll", "সকল সেরা ছাত্র")}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
           </Link>
         </div>
       </div>

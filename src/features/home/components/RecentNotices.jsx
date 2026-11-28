@@ -6,8 +6,10 @@ import homeService from "../services/home.services";
 import RecentNotice from "./RecentNotice";
 import { Skeleton } from "../../../components/Skeleton";
 import Error from "../../../components/Error";
+import { useTranslation } from "../../../locales/i18n";
 
 const RecentNotices = () => {
+  const { t, localizedPath } = useTranslation("home");
   const { data, isPending, isError, error } = useQuery({
     queryKey: ["recentNotices"],
     queryFn: homeService.getLatestNotice,
@@ -21,16 +23,19 @@ const RecentNotices = () => {
         <div className="flex flex-wrap items-center gap-2 mb-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            লাইভ আপডেট
+            {t("notices.liveUpdate", "লাইভ আপডেট")}
           </span>
           <span className="text-secondary text-xs">•</span>
-          <span className="text-secondary text-xs font-medium">বিজ্ঞপ্তি ও এলান</span>
+          <span className="text-secondary text-xs font-medium">
+            {t("notices.subLabel", "বিজ্ঞপ্তি ও এলান")}
+          </span>
         </div>
         <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-          সাম্প্রতিক <span className="text-primary">নোটিশ</span>
+          {t("notices.headingPrefix", "সাম্প্রতিক ")}{" "}
+          <span className="text-primary">{t("notices.headingHighlight", "নোটিশ")}</span>
         </h2>
         <p className="text-sm text-muted mt-1">
-          মাদ্রাসার সর্বশেষ নোটিশ ও গুরুত্বপূর্ণ ঘোষণা
+          {t("notices.subtitle", "মাদ্রাসার সর্বশেষ নোটিশ ও গুরুত্বপূর্ণ ঘোষণা")}
         </p>
       </div>
 
@@ -66,10 +71,10 @@ const RecentNotices = () => {
               <Bell className="w-6 h-6 text-slate-400" />
             </div>
             <p className="text-sm font-medium text-slate-500">
-              এই মুহূর্তে কোনো নোটিশ পাওয়া যায়নি।
+              {t("notices.emptyTitle", "এই মুহূর্তে কোনো নোটিশ পাওয়া যায়নি।")}
             </p>
             <p className="text-xs text-slate-400 mt-1">
-              নতুন নোটিশ প্রকাশিত হলে এখানে দেখাবে।
+              {t("notices.emptySubtitle", "নতুন নোটিশ প্রকাশিত হলে এখানে দেখাবে।")}
             </p>
           </div>
         )}
@@ -91,11 +96,11 @@ const RecentNotices = () => {
         {!isPending && (
           <div className="px-4 py-3 border-t border-slate-100">
             <NavLink
-              to="/notice"
+              to={localizedPath("/notice")}
               className="flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-150 py-1 group"
             >
-              সকল নোটিশ দেখুন
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-150" />
+              {t("notices.viewAll", "সকল নোটিশ দেখুন")}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform duration-150" />
             </NavLink>
           </div>
         )}

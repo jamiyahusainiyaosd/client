@@ -1,13 +1,15 @@
 // RecentNotice.jsx
 import { useNavigate } from "react-router-dom";
 import Time from "../../../utils/formateData";
+import { useLanguage } from "../../../locales/i18n";
 
 export const RecentNotice = ({ id, title, created_at }) => {
   const navigate = useNavigate();
+  const { localizedPath } = useLanguage();
 
   return (
     <article
-      onClick={() => navigate(`/notice/${id}`)}
+      onClick={() => navigate(localizedPath(`/notice/${id}`))}
       className="group cursor-pointer flex items-start gap-4 p-3.5 sm:p-4 rounded-xl border border-transparent hover:border-slate-200/80 hover:bg-[#f8faff] active:bg-[#f1f3ff] transition-all duration-200"
     >
       {/* Icon */}
@@ -52,7 +54,7 @@ export const RecentNotice = ({ id, title, created_at }) => {
 
       {/* Arrow */}
       <svg
-        className="w-4 h-4 mt-1 flex-shrink-0 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200"
+        className="w-4 h-4 mt-1 flex-shrink-0 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all duration-200"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
