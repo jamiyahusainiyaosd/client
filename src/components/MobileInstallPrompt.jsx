@@ -74,7 +74,7 @@ const MobileInstallPrompt = () => {
       {/* MOBILE FLOATING BUTTON (Only on mobile: md:hidden)                        */}
       {/* ========================================================================= */}
       {!isDismissed && !isOpen && (
-        <div className="md:hidden fixed bottom-6 left-4 z-40 flex items-center shadow-xl rounded-full bg-slate-900 border border-slate-700/60 p-0.5">
+        <div className="md:hidden fixed bottom-20 left-4 z-40 flex items-center shadow-xl rounded-full bg-slate-900 border border-slate-700/60 p-0.5 print:hidden">
           <button
             type="button"
             onClick={() => setIsOpen(true)}

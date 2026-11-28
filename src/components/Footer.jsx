@@ -15,7 +15,7 @@ const Footer = () => {
   const { contact } = useContactSettings();
   return (
     <footer className="relative bg-white text-slate-700 overflow-hidden border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pb-8">
         {/* Footer Brand Header */}
         <div className="flex items-center gap-4 pb-8 mb-8 sm:mb-10 border-b border-slate-200/70">
           <img

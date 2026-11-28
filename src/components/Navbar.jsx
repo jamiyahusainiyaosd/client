@@ -421,7 +421,7 @@ const Navbar = () => {
 
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="h-9 w-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all lg:hidden"
+                className="h-9 w-9 hidden md:flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu size={18} />
