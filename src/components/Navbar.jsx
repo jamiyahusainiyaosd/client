@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import NavLogo from "/nav_logo.png";
 import admissionService from "../features/admission/services/admission.services";
 import { useContactSettings } from "../features/contactus/hooks/useContactSettings";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { stripLanguagePrefix, useTranslation } from "../locales/i18n";
 
 const Navbar = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -22,32 +24,33 @@ const Navbar = () => {
   });
 
   const { contact } = useContactSettings();
+  const { t, localizedPath, isRTL } = useTranslation("navbar");
 
   const location = useLocation();
-  const currentPath = location.pathname;
+  const currentPath = stripLanguagePrefix(location.pathname);
 
   const aboutTimeoutRef = useRef(null);
   const academicTimeoutRef = useRef(null);
 
   // মেনু ডাটা লিস্ট
   const aboutLinks = [
-    { to: "/about", label: "মাদ্রাসা সম্পর্কে" },
-    { to: "/photo-gallery", label: "ফটো গ্যালারি" },
-    { to: "/video-gallery", label: "ভিডিও গ্যালারি" },
-    { to: "/financial-report", label: "আর্থিক প্রতিবেদন" },
-    { to: "/former-students", label: "সাবেক ছাত্র" },
+    { to: "/about", label: t("aboutMadrasa", "মাদ্রাসা সম্পর্কে") },
+    { to: "/photo-gallery", label: t("photoGallery", "ফটো গ্যালারি") },
+    { to: "/video-gallery", label: t("videoGallery", "ভিডিও গ্যালারি") },
+    { to: "/financial-report", label: t("financialReport", "আর্থিক প্রতিবেদন") },
+    { to: "/former-students", label: t("formerStudents", "সাবেক ছাত্র") },
   ];
 
   const academicLinks = [
-    { to: "/academic", label: "একাডেমিক জামাত" },
-    { to: "/class-routine", label: "ক্লাস রুটিন" },
-    { to: "/exam-routine", label: "পরীক্ষার রুটিন" },
-    { to: "/holiday-calendar", label: "ছুটির তালিকা" },
-    { to: "/boarding-rules", label: "আবাসিক নীতিমালা" },
-    { to: "/meal-menu", label: "দৈনিক খাবার তালিকা" },
-    { to: "/co-curricular", label: "সহ-পাঠ্যক্রম" },
-    { to: "/results", label: "ফলাফল" },
-    { to: "/top-achievers", label: "এ বছরের সেরা" },
+    { to: "/academic", label: t("academicClasses", "একাডেমিক জামাত") },
+    { to: "/class-routine", label: t("classRoutine", "ক্লাস রুটিন") },
+    { to: "/exam-routine", label: t("examRoutine", "পরীক্ষার রুটিন") },
+    { to: "/holiday-calendar", label: t("holidayCalendar", "ছুটির তালিকা") },
+    { to: "/boarding-rules", label: t("boardingRules", "আবাসিক নীতিমালা") },
+    { to: "/meal-menu", label: t("mealMenu", "দৈনিক খাবার তালিকা") },
+    { to: "/co-curricular", label: t("coCurricular", "সহ-পাঠ্যক্রম") },
+    { to: "/results", label: t("results", "ফলাফল") },
+    { to: "/top-achievers", label: t("topAchievers", "এ বছরের সেরা") },
   ];
 
   // চেক করা ইউজার ড্রপডাউনের কোনো পেজে আছেন কি না
@@ -147,11 +150,11 @@ const Navbar = () => {
           <p className="flex items-center gap-2 text-xs">
             <span className="text-emerald-600">🕌</span>
             <span className="font-semibold tracking-wide text-slate-800">
-              জামিয়া হুসাইনিয়া মাদ্রাসা, শায়েস্তাগঞ্জ, হবিগঞ্জ
+              {t("institutionName", "জামিয়া হুসাইনিয়া মাদ্রাসা, শায়েস্তাগঞ্জ, হবিগঞ্জ")}
             </span>
             <span className="hidden sm:inline text-slate-300">—</span>
             <span className="hidden sm:inline text-slate-500 text-[11px]">
-              সুন্নতি ইলম, আমল ও আখলাকের সমন্বয়ে দ্বীনী শিক্ষা
+              {t("institutionTagline", "সুন্নতি ইলম, আমল ও আখলাকের সমন্বয়ে দ্বীনী শিক্ষা")}
             </span>
           </p>
           <div className="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-600 font-medium whitespace-nowrap">
@@ -184,7 +187,7 @@ const Navbar = () => {
           <div className="flex h-[68px] items-center gap-4">
             {/* Logo */}
             <NavLink
-              to="/"
+              to={localizedPath("/")}
               className="flex items-center gap-3 shrink-0 group"
               onClick={closeDrawer}
             >
@@ -198,10 +201,10 @@ const Navbar = () => {
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-[15px] font-bold text-slate-900 leading-tight">
-                  জামিয়া হুসাইনিয়া মাদ্রাসা
+                  {t("institutionTitle", "জামিয়া হুসাইনিয়া মাদ্রাসা")}
                 </h1>
                 <p className="text-[10px] text-slate-400 leading-tight">
-                  শায়েস্তাগঞ্জ, হবিগঞ্জ
+                  {t("madrasaShortLocation", "শায়েস্তাগঞ্জ, হবিগঞ্জ")}
                 </p>
               </div>
             </NavLink>
@@ -211,7 +214,7 @@ const Navbar = () => {
               <ul className="flex items-center gap-1">
                 <li>
                   <NavLink
-                    to="/"
+                    to={localizedPath("/")}
                     end
                     className={({ isActive }) =>
                       `px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
@@ -221,7 +224,7 @@ const Navbar = () => {
                       }`
                     }
                   >
-                    হোম
+                    {t("home", "হোম")}
                   </NavLink>
                 </li>
 
@@ -248,12 +251,12 @@ const Navbar = () => {
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                     }`}
                   >
-                    মাদ্রাসা সম্পর্কে
+                    {t("about", "মাদ্রাসা সম্পর্কে")}
                     <DropdownChevron open={aboutOpen} active={isAboutActive} />
                   </button>
 
                   <div
-                    className={`absolute left-0 top-full pt-1.5 z-50 origin-top-left transition-all duration-300 ease-out ${
+                    className={`absolute left-0 rtl:left-auto rtl:right-0 top-full pt-1.5 z-50 origin-top-left rtl:origin-top-right transition-all duration-300 ease-out ${
                       aboutOpen
                         ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible"
                         : "opacity-0 scale-95 -translate-y-2 pointer-events-none invisible"
@@ -263,7 +266,7 @@ const Navbar = () => {
                       {aboutLinks.map(({ to, label }) => (
                         <NavLink
                           key={to}
-                          to={to}
+                          to={localizedPath(to)}
                           end
                           onClick={() => setAboutOpen(false)}
                           className={({ isActive }) =>
@@ -304,12 +307,12 @@ const Navbar = () => {
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                     }`}
                   >
-                    একাডেমিক
+                    {t("academic", "একাডেমিক")}
                     <DropdownChevron open={academicOpen} active={isAcademicActive} />
                   </button>
 
                   <div
-                    className={`absolute left-0 top-full pt-1.5 z-50 origin-top-left transition-all duration-300 ease-out ${
+                    className={`absolute left-0 rtl:left-auto rtl:right-0 top-full pt-1.5 z-50 origin-top-left rtl:origin-top-right transition-all duration-300 ease-out ${
                       academicOpen
                         ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible"
                         : "opacity-0 scale-95 -translate-y-2 pointer-events-none invisible"
@@ -319,7 +322,7 @@ const Navbar = () => {
                       {academicLinks.map(({ to, label }) => (
                         <NavLink
                           key={to}
-                          to={to}
+                          to={localizedPath(to)}
                           end
                           onClick={() => setAcademicOpen(false)}
                           className={({ isActive }) =>
@@ -339,13 +342,13 @@ const Navbar = () => {
 
                 {/* Other Static Nav Links */}
                 {[
-                  { to: "/notice", label: "নোটিশ" },
-                  { to: "/teachers", label: "শিক্ষকবৃন্দ" },
-                  { to: "/contact", label: "যোগাযোগ" },
+                  { to: "/notice", label: t("notice", "নোটিশ") },
+                  { to: "/teachers", label: t("teachers", "শিক্ষকবৃন্দ") },
+                  { to: "/contact", label: t("contact", "যোগাযোগ") },
                 ].map(({ to, label }) => (
                   <li key={to}>
                     <NavLink
-                      to={to}
+                      to={localizedPath(to)}
                       className={({ isActive }) =>
                         `px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                           isActive
@@ -363,36 +366,37 @@ const Navbar = () => {
 
             {/* Right actions */}
             <div className="flex items-center gap-2 shrink-0 ml-auto">
+              <LanguageSwitcher />
               <NavLink
-                to="/admission"
-                className="hidden md:inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-950 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white transition-all duration-200 whitespace-nowrap shadow-xs"
+                to={localizedPath("/admission")}
+                className="hidden md:inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 whitespace-nowrap shadow-xs"
               >
-                <span>ভর্তি আবেদন</span>
+                <span>{t("admission", "ভর্তি আবেদন")}</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  className={`px-1.5 py-0.5 rounded-full text-[9.5px] font-bold leading-none ${
                     admissionStatus?.is_open === false
                       ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
                       : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                   }`}
                 >
                   {admissionStatus?.is_open === false
-                    ? admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"
-                    : admissionStatus?.badge_text_open || "চলমান"}
+                    ? (isRTL ? t("admissionClosed", "ভর্তি সমাপ্ত") : (admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"))
+                    : (isRTL ? t("admissionOpen", "চলমান") : (admissionStatus?.badge_text_open || "চলমান"))}
                 </span>
               </NavLink>
 
               <NavLink
-                to="/expatriateGrant"
+                to={localizedPath("/expatriateGrant")}
                 className={({ isActive }) =>
-                  `hidden lg:inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+                  `hidden lg:inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? "bg-emerald-50 border-emerald-300 text-emerald-800"
                       : "border-slate-300 bg-white hover:bg-slate-50 text-slate-800"
                   }`
                 }
               >
-                <HandHeart size={15} className="text-emerald-600" />
-                প্রবাসী অনুদান
+                <HandHeart size={13} className="text-emerald-600 shrink-0" />
+                {t("expatriateGrant", "প্রবাসী অনুদান")}
               </NavLink>
 
               {/* Mobile Install Button */}
@@ -446,7 +450,7 @@ const Navbar = () => {
         }`}
       >
         <div className="px-5 py-3.5 border-b border-slate-100 flex justify-between items-center">
-          <NavLink to="/" onClick={closeDrawer} className="flex items-center">
+          <NavLink to={localizedPath("/")} onClick={closeDrawer} className="flex items-center">
             <img
               src={NavLogo}
               alt="জামিয়া হুসাইনিয়া মাদ্রাসা"
@@ -465,7 +469,7 @@ const Navbar = () => {
           <ul className="space-y-1">
             <li>
               <NavLink
-                to="/"
+                to={localizedPath("/")}
                 end
                 onClick={closeDrawer}
                 className={({ isActive }) =>
@@ -476,7 +480,7 @@ const Navbar = () => {
                   }`
                 }
               >
-                হোম
+                {t("home", "হোম")}
               </NavLink>
             </li>
 
@@ -491,7 +495,7 @@ const Navbar = () => {
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <span>মাদ্রাসা সম্পর্কে</span>
+                <span>{t("about", "মাদ্রাসা সম্পর্কে")}</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ease-out ${
                     mobileAboutOpen ? "rotate-180 text-emerald-600" : "text-slate-400"
@@ -510,7 +514,7 @@ const Navbar = () => {
                     {aboutLinks.map(({ to, label }) => (
                       <NavLink
                         key={to}
-                        to={to}
+                        to={localizedPath(to)}
                         end
                         onClick={closeDrawer}
                         className={({ isActive }) =>
@@ -540,7 +544,7 @@ const Navbar = () => {
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <span>একাডেমিক</span>
+                <span>{t("academic", "একাডেমিক")}</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ease-out ${
                     mobileAcademicOpen ? "rotate-180 text-emerald-600" : "text-slate-400"
@@ -559,7 +563,7 @@ const Navbar = () => {
                     {academicLinks.map(({ to, label }) => (
                       <NavLink
                         key={to}
-                        to={to}
+                        to={localizedPath(to)}
                         end
                         onClick={closeDrawer}
                         className={({ isActive }) =>
@@ -579,13 +583,13 @@ const Navbar = () => {
             </li>
 
             {[
-              { to: "/notice", label: "নোটিশ" },
-              { to: "/teachers", label: "শিক্ষকবৃন্দ" },
-              { to: "/contact", label: "যোগাযোগ" },
+              { to: "/notice", label: t("notice", "নোটিশ") },
+              { to: "/teachers", label: t("teachers", "শিক্ষকবৃন্দ") },
+              { to: "/contact", label: t("contact", "যোগাযোগ") },
             ].map(({ to, label }) => (
               <li key={to}>
                 <NavLink
-                  to={to}
+                  to={localizedPath(to)}
                   onClick={closeDrawer}
                   className={({ isActive }) =>
                     `flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
@@ -614,15 +618,15 @@ const Navbar = () => {
             <span className="material-symbols-outlined text-[19px] text-emerald-600">
               install_mobile
             </span>
-            <span>মোবাইল অ্যাপ ইনস্টল</span>
+            <span>{t("installMobileApp", "মোবাইল অ্যাপ ইনস্টল")}</span>
           </button>
           <NavLink
-            to="/expatriateGrant"
+            to={localizedPath("/expatriateGrant")}
             onClick={closeDrawer}
             className="flex items-center justify-center gap-2 w-full rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition-all"
           >
             <HandHeart size={15} />
-            প্রবাসী অনুদান
+            {t("expatriateGrant", "প্রবাসী অনুদান")}
           </NavLink>
           <button
             type="button"
@@ -630,14 +634,14 @@ const Navbar = () => {
             className="flex items-center justify-center gap-2 w-full rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all active:scale-[0.98]"
           >
             <Share2 size={16} className="text-emerald-600" />
-            <span>ওয়েবসাইট শেয়ার করুন</span>
+            <span>{t("shareWebsite", "ওয়েবসাইট শেয়ার করুন")}</span>
           </button>
           <NavLink
-            to="/admission"
+            to={localizedPath("/admission")}
             onClick={closeDrawer}
             className="flex items-center justify-center gap-2 w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition-all shadow-xs"
           >
-            <span>ভর্তি আবেদন</span>
+            <span>{t("admission", "ভর্তি আবেদন")}</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 admissionStatus?.is_open === false
@@ -646,8 +650,8 @@ const Navbar = () => {
               }`}
             >
               {admissionStatus?.is_open === false
-                ? admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"
-                : admissionStatus?.badge_text_open || "চলমান"}
+                ? (isRTL ? t("admissionClosed", "ভর্তি সমাপ্ত") : (admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"))
+                : (isRTL ? t("admissionOpen", "চলমান") : (admissionStatus?.badge_text_open || "চলমান"))}
             </span>
           </NavLink>
         </div>
@@ -657,7 +661,7 @@ const Navbar = () => {
       {copiedToast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xl border border-slate-700 flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>ওয়েবসাইট লিংক কপি করা হয়েছে!</span>
+          <span>{t("linkCopied", "ওয়েবসাইট লিংক কপি করা হয়েছে!")}</span>
         </div>
       )}
     </header>

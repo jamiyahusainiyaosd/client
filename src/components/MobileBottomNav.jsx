@@ -8,30 +8,33 @@ import {
   LayoutGrid,
   X,
 } from "lucide-react";
+import { stripLanguagePrefix, useTranslation } from "../locales/i18n";
 
 const MORE_MENU_ITEMS = [
-  { to: "/results", label: "পরীক্ষার ফলাফল", icon: "fact_check" },
-  { to: "/teachers", label: "শিক্ষকমণ্ডলী", icon: "groups" },
-  { to: "/class-routine", label: "ক্লাস রুটিন", icon: "schedule" },
-  { to: "/exam-routine", label: "পরীক্ষার রুটিন", icon: "event_note" },
-  { to: "/top-achievers", label: "সেরা শিক্ষার্থী", icon: "emoji_events" },
-  { to: "/boarding-rules", label: "আবাসিক নীতিমালা", icon: "gavel" },
-  { to: "/meal-menu", label: "খাবার তালিকা", icon: "restaurant_menu" },
-  { to: "/co-curricular", label: "সহ-পাঠ্যক্রম", icon: "diversity_3" },
-  { to: "/holiday-calendar", label: "ছুটির তালিকা", icon: "calendar_month" },
-  { to: "/photo-gallery", label: "ফটো গ্যালারি", icon: "photo_library" },
-  { to: "/video-gallery", label: "ভিডিও গ্যালারি", icon: "video_library" },
-  { to: "/expatriate-grants", label: "প্রবাসী অনুদান", icon: "volunteer_activism" },
-  { to: "/financial-report", label: "আর্থিক প্রতিবেদন", icon: "account_balance" },
-  { to: "/former-students", label: "সাবেক ছাত্র", icon: "school" },
-  { to: "/about", label: "মাদ্রাসা সম্পর্কে", icon: "info" },
-  { to: "/contact", label: "যোগাযোগ", icon: "call" },
+  { to: "/results", key: "results", fallback: "পরীক্ষার ফলাফল", icon: "fact_check" },
+  { to: "/teachers", key: "teachers", fallback: "শিক্ষকমণ্ডলী", icon: "groups" },
+  { to: "/class-routine", key: "classRoutine", fallback: "ক্লাস রুটিন", icon: "schedule" },
+  { to: "/exam-routine", key: "examRoutine", fallback: "পরীক্ষার রুটিন", icon: "event_note" },
+  { to: "/top-achievers", key: "topAchievers", fallback: "সেরা শিক্ষার্থী", icon: "emoji_events" },
+  { to: "/boarding-rules", key: "boardingRules", fallback: "আবাসিক নীতিমালা", icon: "gavel" },
+  { to: "/meal-menu", key: "mealMenu", fallback: "খাবার তালিকা", icon: "restaurant_menu" },
+  { to: "/co-curricular", key: "coCurricular", fallback: "সহ-পাঠ্যক্রম", icon: "diversity_3" },
+  { to: "/holiday-calendar", key: "holidayCalendar", fallback: "ছুটির তালিকা", icon: "calendar_month" },
+  { to: "/photo-gallery", key: "photoGallery", fallback: "ফটো গ্যালারি", icon: "photo_library" },
+  { to: "/video-gallery", key: "videoGallery", fallback: "ভিডিও গ্যালারি", icon: "video_library" },
+  { to: "/expatriate-grants", key: "expatriateGrant", fallback: "প্রবাসী অনুদান", icon: "volunteer_activism" },
+  { to: "/financial-report", key: "financialReport", fallback: "আর্থিক প্রতিবেদন", icon: "account_balance" },
+  { to: "/former-students", key: "formerStudents", fallback: "সাবেক ছাত্র", icon: "school" },
+  { to: "/about", key: "aboutMadrasa", fallback: "মাদ্রাসা সম্পর্কে", icon: "info" },
+  { to: "/contact", key: "contact", fallback: "যোগাযোগ", icon: "call" },
 ];
 
 const MobileBottomNav = () => {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { t, localizedPath } = useTranslation("navbar");
+  const basePath = stripLanguagePrefix(pathname);
 
   // Close bottom sheet on route change
   useEffect(() => {
@@ -50,44 +53,44 @@ const MobileBottomNav = () => {
     };
   }, [isMoreOpen]);
 
-  const isHomeActive = pathname === "/";
+  const isHomeActive = basePath === "/";
   const isAcademicActive =
-    pathname.startsWith("/academic") ||
-    pathname === "/class-routine" ||
-    pathname === "/exam-routine";
-  const isAdmissionActive = pathname.startsWith("/admission");
-  const isNoticeActive = pathname.startsWith("/notice");
+    basePath.startsWith("/academic") ||
+    basePath === "/class-routine" ||
+    basePath === "/exam-routine";
+  const isAdmissionActive = basePath.startsWith("/admission");
+  const isNoticeActive = basePath.startsWith("/notice");
   const isMoreActive =
     isMoreOpen ||
     MORE_MENU_ITEMS.some(
       (item) =>
         item.to !== "/class-routine" &&
         item.to !== "/exam-routine" &&
-        (pathname === item.to || pathname.startsWith(`${item.to}/`))
+        (basePath === item.to || basePath.startsWith(`${item.to}/`))
     );
 
   const navItems = [
     {
-      to: "/",
-      label: "হোম",
+      to: localizedPath("/"),
+      label: t("home", "হোম"),
       icon: Home,
       active: isHomeActive && !isMoreOpen,
     },
     {
-      to: "/academic",
-      label: "একাডেমিক",
+      to: localizedPath("/academic"),
+      label: t("academic", "একাডেমিক"),
       icon: BookOpen,
       active: isAcademicActive && !isMoreOpen,
     },
     {
-      to: "/admission",
-      label: "ভর্তি",
+      to: localizedPath("/admission"),
+      label: t("admission", "ভর্তি"),
       icon: GraduationCap,
       active: isAdmissionActive && !isMoreOpen,
     },
     {
-      to: "/notice",
-      label: "নোটিশ",
+      to: localizedPath("/notice"),
+      label: t("notice", "নোটিশ"),
       icon: Bell,
       active: isNoticeActive && !isMoreOpen,
     },
@@ -95,7 +98,7 @@ const MobileBottomNav = () => {
 
   const handleMoreNavigate = (to) => {
     setIsMoreOpen(false);
-    navigate(to);
+    navigate(localizedPath(to));
   };
 
   return (
@@ -122,10 +125,10 @@ const MobileBottomNav = () => {
             <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
-                  সকল সেকশন ও সেবা
+                  {t("allSectionsTitle", "সকল সেকশন ও সেবা")}
                 </h3>
                 <p className="text-[11px] text-slate-500">
-                  প্রয়োজনীয় পেজ দ্রুত ভিজিট করুন
+                  {t("allSectionsSubtitle", "প্রয়োজনীয় পেজ দ্রুত ভিজিট করুন")}
                 </p>
               </div>
               <button
@@ -142,7 +145,7 @@ const MobileBottomNav = () => {
             <div className="overflow-y-auto p-3.5 grid grid-cols-3 gap-2">
               {MORE_MENU_ITEMS.map((item) => {
                 const isItemActive =
-                  pathname === item.to || pathname.startsWith(`${item.to}/`);
+                  basePath === item.to || basePath.startsWith(`${item.to}/`);
                 return (
                   <button
                     key={item.to}
@@ -166,7 +169,7 @@ const MobileBottomNav = () => {
                       </span>
                     </div>
                     <span className="text-[10px] font-semibold leading-tight line-clamp-2">
-                      {item.label}
+                      {t(item.key, item.fallback)}
                     </span>
                   </button>
                 );
@@ -243,7 +246,7 @@ const MobileBottomNav = () => {
                   : "font-medium text-slate-600"
               }`}
             >
-              আরও
+              {t("more", "আরও")}
             </span>
           </button>
         </div>

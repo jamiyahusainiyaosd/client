@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import { Outlet, useLocation } from "react-router-dom";
 import MobileInstallPrompt from "../components/MobileInstallPrompt";
 import MobileBottomNav from "../components/MobileBottomNav";
+import { LanguageProvider } from "../locales/i18n";
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
@@ -37,14 +38,14 @@ const Main = () => {
   }, [pathname]);
 
   return (
-    <>
+    <LanguageProvider>
       <Navbar />
       <Outlet />
       <Footer />
       <ScrollToTop />
       <MobileInstallPrompt />
       <MobileBottomNav />
-    </>
+    </LanguageProvider>
   );
 };
 

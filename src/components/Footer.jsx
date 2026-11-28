@@ -10,9 +10,11 @@ import {
 import NavLogo from "/nav_logo.png";
 import qrCodeImage from "/qr-code.png";
 import { useContactSettings } from "../features/contactus/hooks/useContactSettings";
+import { useTranslation } from "../locales/i18n";
 
 const Footer = () => {
   const { contact } = useContactSettings();
+  const { t, localizedPath } = useTranslation("footer");
   return (
     <footer className="relative bg-white text-slate-700 overflow-hidden border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pb-8">
@@ -25,13 +27,13 @@ const Footer = () => {
           />
           <div>
             <p className="text-base font-bold text-slate-900 leading-tight">
-              জামিয়া হুসাইনিয়া মাদ্রাসা
+              {t("institutionTitle", "জামিয়া হুসাইনিয়া মাদ্রাসা")}
             </p>
             <p className="text-xs text-emerald-700 mt-0.5 font-semibold">
-              শায়েস্তাগঞ্জ, হবিগঞ্জ, সিলেট
+              {t("location", "শায়েস্তাগঞ্জ, হবিগঞ্জ, সিলেট")}
             </p>
             <p className="text-xs text-slate-500 mt-1">
-              সুন্নতি ইলম, আমল ও আখলাকের সমন্বয়ে দ্বীনী শিক্ষা
+              {t("tagline", "সুন্নতি ইলম, আমল ও আখলাকের সমন্বয়ে দ্বীনী শিক্ষা")}
             </p>
           </div>
         </div>
@@ -41,7 +43,7 @@ const Footer = () => {
           {/* Important Links */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">
-              গুরুত্বপূর্ণ লিংকসমূহ
+              {t("importantLinks", "গুরুত্বপূর্ণ লিংকসমূহ")}
             </h3>
             <ul className="space-y-2 text-xs">
               {[
@@ -72,20 +74,20 @@ const Footer = () => {
             </ul>
 
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mt-5 mb-2.5 pt-3 border-t border-slate-200/70">
-              একাডেমিক ও রুটিন সেবা
+              {t("academicServices", "একাডেমিক ও রুটিন সেবা")}
             </h4>
             <ul className="space-y-2 text-xs">
               {[
-                ["ক্লাস রুটিন", "/class-routine"],
-                ["পরীক্ষার রুটিন", "/exam-routine"],
-                ["ছুটির তালিকা", "/holiday-calendar"],
-                ["আবাসিক নীতিমালা", "/boarding-rules"],
-                ["দৈনিক খাবার তালিকা", "/meal-menu"],
-                ["সহ-পাঠ্যক্রম", "/co-curricular"],
+                [t("classRoutine", "ক্লাস রুটিন"), "/class-routine"],
+                [t("examRoutine", "পরীক্ষার রুটিন"), "/exam-routine"],
+                [t("holidayCalendar", "ছুটির তালিকা"), "/holiday-calendar"],
+                [t("boardingRules", "আবাসিক নীতিমালা"), "/boarding-rules"],
+                [t("mealMenu", "দৈনিক খাবার তালিকা"), "/meal-menu"],
+                [t("coCurricular", "সহ-পাঠ্যক্রম"), "/co-curricular"],
               ].map(([label, path], idx) => (
                 <li key={idx}>
                   <Link
-                    to={path}
+                    to={localizedPath(path)}
                     className="group flex items-center gap-2 text-slate-600 hover:text-emerald-700 transition-colors duration-150"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 flex-shrink-0" />
@@ -99,7 +101,7 @@ const Footer = () => {
           {/* QR Code */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">
-              স্ক্যান করুন
+              {t("scanHere", "স্ক্যান করুন")}
             </h3>
             <div className="inline-block p-2 rounded-xl bg-slate-50 border border-slate-200/80 shadow-xs">
               <img
@@ -109,16 +111,16 @@ const Footer = () => {
               />
             </div>
             <p className="mt-2.5 text-xs text-slate-500 leading-relaxed">
-              ফেইসবুক পেজ ভিজিট করতে
+              {t("scanFacebookDesc1", "ফেইসবুক পেজ ভিজিট করতে")}
               <br />
-              QR কোড স্ক্যান করুন
+              {t("scanFacebookDesc2", "QR কোড স্ক্যান করুন")}
             </p>
           </div>
 
           {/* Contact */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">
-              যোগাযোগ
+              {t("contactUs", "যোগাযোগ")}
             </h3>
             <ul className="space-y-3 text-xs">
               <li>
@@ -182,7 +184,7 @@ const Footer = () => {
                     </span>
                     <span className="font-mono">{contact.whatsapp_number}</span>
                     <span className="text-[10px] text-emerald-600 font-semibold px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200">
-                      হোয়াটসঅ্যাপ
+                      {t("whatsapp", "হোয়াটসঅ্যাপ")}
                     </span>
                   </a>
                 </li>
@@ -206,7 +208,7 @@ const Footer = () => {
               <li className="pt-2 mt-1 border-t border-slate-200/70 space-y-2">
                 <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed shadow-xs">
                   <p className="text-slate-500 mb-1 font-medium">
-                    পূবালী ব্যাংক একাউন্ট
+                    {t("pubaliBank", "পূবালী ব্যাংক একাউন্ট")}
                   </p>
                   <p className="font-mono font-bold text-slate-900 tracking-wide">
                     3070101040683
@@ -219,14 +221,14 @@ const Footer = () => {
                   <div className="rounded-xl bg-pink-50/70 border border-pink-200/70 px-3.5 py-2 text-xs text-slate-700 shadow-xs flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-bold text-pink-700 block">
-                        বিকাশ ({contact.bkash_type_display || "পার্সোনাল"})
+                        {t("bkash", "বিকাশ")} ({contact.bkash_type_display || t("personal", "পার্সোনাল")})
                       </span>
                       <span className="font-mono font-bold text-slate-900">
                         {contact.bkash_number}
                       </span>
                     </div>
                     <span className="text-[10px] px-2 py-0.5 bg-pink-100 text-pink-700 rounded-full font-semibold">
-                      ফি / অনুদান
+                      {t("feeOrDonation", "ফি / অনুদান")}
                     </span>
                   </div>
                 )}
@@ -234,14 +236,14 @@ const Footer = () => {
                   <div className="rounded-xl bg-orange-50/70 border border-orange-200/70 px-3.5 py-2 text-xs text-slate-700 shadow-xs flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-bold text-orange-700 block">
-                        নগদ ({contact.nagad_type_display || "পার্সোনাল"})
+                        {t("nagad", "নগদ")} ({contact.nagad_type_display || t("personal", "পার্সোনাল")})
                       </span>
                       <span className="font-mono font-bold text-slate-900">
                         {contact.nagad_number}
                       </span>
                     </div>
                     <span className="text-[10px] px-2 py-0.5 bg-orange-100 text-orange-700 rounded-full font-semibold">
-                      ফি / অনুদান
+                      {t("feeOrDonation", "ফি / অনুদান")}
                     </span>
                   </div>
                 )}
@@ -252,7 +254,7 @@ const Footer = () => {
           {/* Social + Brand */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 font-mono">
-              ফলো করুন
+              {t("followUs", "ফলো করুন")}
             </h3>
             <div className="flex gap-2.5 mb-5">
               {[
@@ -277,11 +279,13 @@ const Footer = () => {
 
             <div className="rounded-xl bg-emerald-50/70 border border-emerald-100/80 p-4">
               <p className="text-emerald-800 text-xs font-bold uppercase tracking-wider mb-1.5 font-mono">
-                আমাদের লক্ষ্য
+                {t("ourMission", "আমাদের লক্ষ্য")}
               </p>
               <p className="text-xs text-slate-600 leading-relaxed">
-                কুরআন ও সুন্নাহভিত্তিক দ্বীনি শিক্ষার মাধ্যমে আদর্শ আলেম ও
-                আল্লাহভীরু মানুষ তৈরী করা।
+                {t(
+                  "ourMissionDesc",
+                  "কুরআন ও সুন্নাহভিত্তিক দ্বীনি শিক্ষার মাধ্যমে আদর্শ আলেম ও আল্লাহভীরু মানুষ তৈরী করা।"
+                )}
               </p>
             </div>
           </div>
@@ -290,11 +294,10 @@ const Footer = () => {
         {/* Bottom */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-slate-500 font-mono">
-            &copy; {new Date().getFullYear()} জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ,
-            হবিগঞ্জ
+            &copy; {new Date().getFullYear()} {t("copyright", "জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ, হবিগঞ্জ")}
           </p>
           <p className="text-xs text-slate-500">
-            সুন্নতি ইলম, আমল ও আখলাকের সমন্বয়ে দ্বীনী শিক্ষা
+            {t("tagline", "সুন্নতি ইলম, আমল ও আখলাকের সমন্বয়ে দ্বীনী শিক্ষা")}
           </p>
         </div>
       </div>
