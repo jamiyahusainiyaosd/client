@@ -1,14 +1,18 @@
 import AuditReportSheet from "./AuditReportSheet";
 import ProfitLossStatementSheet from "./ProfitLossStatementSheet";
+import { useTranslation } from "../../../locales/i18n";
 
 const FinancialReportCard = ({
   report,
   onViewFullDocument,
   onDownload,
 }) => {
+  const { t, isRTL } = useTranslation("financial");
   const isAudit = report.report_type === "audit_report" || report.id === "report-1";
   const isProfitLoss = report.report_type === "profit_loss" || report.id === "report-2";
-  const downloadBtnLabel = isAudit ? "অডিট রিপোর্ট ডাউনলোড করুন" : "আয়-ব্যয় বিবরণী ডাউনলোড করুন";
+  const downloadBtnLabel = isAudit
+    ? t("downloadAudit", "অডিট রিপোর্ট ডাউনলোড করুন")
+    : t("downloadProfitLoss", "আয়-ব্যয় বিবরণী ডাউনলোড করুন");
 
   return (
     <div
@@ -27,7 +31,7 @@ const FinancialReportCard = ({
               <span>
                 {report.created_at ||
                   report.finanicialReportCreate ||
-                  "২০ সেপ্টেম্বর, ২০২৬"}
+                  t("defaultDate", "২০ সেপ্টেম্বর, ২০২৬")}
               </span>
             </div>
           </div>
@@ -35,9 +39,9 @@ const FinancialReportCard = ({
           <button
             onClick={() => onViewFullDocument(report)}
             className="p-2 rounded-xl bg-white border border-slate-200/80 text-secondary hover:text-primary hover:bg-slate-50 transition-all cursor-pointer shadow-xs shrink-0"
-            title="সম্পূর্ণ বিবরণী বড় করে দেখুন"
+            title={t("viewFullDesc", "সম্পূর্ণ বিবরণী বড় করে দেখুন")}
             type="button"
-            aria-label="সম্পূর্ণ বিবরণী দেখুন"
+            aria-label={t("viewFullReportAria", "সম্পূর্ণ বিবরণী দেখুন")}
           >
             <span className="material-symbols-outlined text-[18px]">open_in_full</span>
           </button>
@@ -46,7 +50,7 @@ const FinancialReportCard = ({
         <p className="text-xs sm:text-sm text-secondary mt-2.5 leading-relaxed">
           {report.description ||
             report.finanicialReportDescription ||
-            "প্রতিষ্ঠানের সমন্বিত আয়-ব্যয়, তহবিল ব্যবস্থাপনা ও চার্টার্ড অ্যাকাউন্ট্যান্টস দ্বারা সত্যায়িত অডিট রিপোর্ট।"}
+            t("defaultReportDesc", "প্রতিষ্ঠানের সমন্বিত আয়-ব্যয়, তহবিল ব্যবস্থাপনা ও চার্টার্ড অ্যাকাউন্ট্যান্টস দ্বারা সত্যায়িত অডিট রিপোর্ট।")}
         </p>
 
         {/* Document Sheet Render */}
@@ -83,8 +87,8 @@ const FinancialReportCard = ({
           className="text-primary hover:text-primary/80 text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap shrink-0"
           type="button"
         >
-          <span className="whitespace-nowrap">পূর্ণাঙ্গ প্রিভিউ</span>
-          <span className="material-symbols-outlined text-[14px] sm:text-[15px]">arrow_forward</span>
+          <span className="whitespace-nowrap">{t("fullPreview", "পূর্ণাঙ্গ প্রিভিউ")}</span>
+          <span className={`material-symbols-outlined text-[14px] sm:text-[15px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
         </button>
       </div>
     </div>

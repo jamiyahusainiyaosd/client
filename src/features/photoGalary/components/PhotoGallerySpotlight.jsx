@@ -1,4 +1,7 @@
+import { useTranslation } from "../../../locales/i18n";
+
 const PhotoGallerySpotlight = ({ onOpenLightbox, spotlightItem }) => {
+  const { t } = useTranslation("gallery");
   const defaultSpotlight = {
     id: 0,
     title: "জামিয়া হুসাইনিয়া প্রাঙ্গণ ও তোরণ",
@@ -31,7 +34,7 @@ const PhotoGallerySpotlight = ({ onOpenLightbox, spotlightItem }) => {
             <div className="absolute bottom-4 left-4 right-4 text-white flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0 flex-1 mr-2">
                 <span className="px-3 py-1 bg-primary text-white rounded-full font-label-sm text-xs font-semibold shadow-xs whitespace-nowrap shrink-0">
-                  {item.badge || "ফিচার্ড ফটো"}
+                  {item.badge || t("featuredPhoto", "ফিচার্ড ফটো")}
                 </span>
                 <span className="font-headline-sm text-sm sm:text-base font-bold truncate text-white min-w-0">
                   {item.title}
@@ -41,7 +44,7 @@ const PhotoGallerySpotlight = ({ onOpenLightbox, spotlightItem }) => {
                 className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md hover:bg-primary text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-xs"
                 onClick={() => onOpenLightbox && onOpenLightbox(item.id)}
                 type="button"
-                aria-label="বড় করে দেখুন"
+                aria-label={t("viewFull", "বড় করে দেখুন")}
               >
                 <span className="material-symbols-outlined text-[18px]">zoom_in</span>
               </button>
@@ -52,9 +55,9 @@ const PhotoGallerySpotlight = ({ onOpenLightbox, spotlightItem }) => {
           <div className="lg:col-span-5 flex flex-col gap-3 sm:gap-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold">
-                ফিচার্ড অ্যালবাম
+                {t("featuredAlbum", "ফিচার্ড অ্যালবাম")}
               </span>
-              <span className="text-secondary font-label-sm text-xs">• শায়েস্তাগঞ্জ নতুনব্রিজ সংলগ্ন</span>
+              <span className="text-secondary font-label-sm text-xs">{t("shaistaganjNewbridge", "• শায়েস্তাগঞ্জ নতুনব্রিজ সংলগ্ন")}</span>
             </div>
             <h2 className="font-headline-lg text-xl sm:text-2xl lg:text-3xl text-on-surface font-bold leading-tight">
               {item.title || "মনোরম সবুজ ক্যাম্পাস ও ইলমী পরিবেশ"}
@@ -64,13 +67,13 @@ const PhotoGallerySpotlight = ({ onOpenLightbox, spotlightItem }) => {
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
               <span className="px-3 py-1.5 rounded-xl bg-white text-primary border border-slate-200/70 font-label-sm text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs">
-                <span className="material-symbols-outlined text-[16px]">park</span> প্রাকৃতিক আঙিনা
+                <span className="material-symbols-outlined text-[16px]">park</span> {t("naturalCourtyard", "প্রাকৃতিক আঙিনা")}
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-white text-primary border border-slate-200/70 font-label-sm text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs">
-                <span className="material-symbols-outlined text-[16px]">menu_book</span> দ্বীনী তালীম
+                <span className="material-symbols-outlined text-[16px]">menu_book</span> {t("religiousTeaching", "দ্বীনী তালীম")}
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-white text-primary border border-slate-200/70 font-label-sm text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs">
-                <span className="material-symbols-outlined text-[16px]">history_edu</span> ঐতিহাসিক স্থাপনা
+                <span className="material-symbols-outlined text-[16px]">history_edu</span> {t("historicBuilding", "ঐতিহাসিক স্থাপনা")}
               </span>
             </div>
           </div>

@@ -1,7 +1,9 @@
 import React from "react";
 import { ShieldCheck, HeartHandshake, CheckCircle2 } from "lucide-react";
+import { useTranslation } from "../../../locales/i18n";
 
 const MealRulesList = ({ rules = [] }) => {
+  const { t } = useTranslation("meal");
   if (!rules || rules.length === 0) return null;
 
   return (
@@ -12,10 +14,10 @@ const MealRulesList = ({ rules = [] }) => {
         </div>
         <div>
           <h2 className="text-base sm:text-lg font-bold text-main">
-            ডাইনিং ও আহার সংক্রান্ত সুন্নতি নীতিমালা
+            {t("rulesTitle", "ডাইনিং ও আহার সংক্রান্ত সুন্নতি নীতিমালা")}
           </h2>
           <p className="text-xs text-slate-500">
-            খাবার গ্রহণকালে আবাসিক শিক্ষার্থীদের অবশ্য পালনীয় আদব ও নির্দেশনা
+            {t("rulesSubtitle", "খাবার গ্রহণকালে আবাসিক শিক্ষার্থীদের অবশ্য পালনীয় আদব ও নির্দেশনা")}
           </p>
         </div>
       </div>

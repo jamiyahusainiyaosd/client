@@ -7,5 +7,12 @@
   "savedReportsLabel": "تقارير أصلية محفوظة",
   "savedWord": "محفوظة",
   "transparencyValue": "١٠٠٪",
-  "transparencyLabel": "الشفافية والمساءلة"
+  "transparencyLabel": "الشفافية والمساءلة",
+  "downloadAudit": "تحميل تقرير التدقيق",
+  "downloadProfitLoss": "تحميل بيان الإيرادات والمصروفات",
+  "defaultDate": "20 سبتمبر 2026",
+  "viewFullDesc": "عرض البيان الكامل بالحجم الكبير",
+  "viewFullReportAria": "عرض البيان الكامل",
+  "defaultReportDesc": "تقرير الإيرادات والمصروفات الموحد وإدارة الصناديق وتقرير التدقيق المعتمد من المحاسبين القانونيين.",
+  "fullPreview": "معاينة كاملة"
 }

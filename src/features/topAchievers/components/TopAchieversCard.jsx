@@ -9,26 +9,28 @@ import {
   Hash,
   Star,
 } from "lucide-react";
+import { useTranslation } from "../../../locales/i18n";
 
-const getCategoryLabel = (category) => {
+const getCategoryLabel = (category, t) => {
   switch (category) {
     case "national":
-      return "জাতীয় মেধা";
+      return t("labelNational", "জাতীয় মেধা");
     case "division":
-      return "বিভাগীয় মেধা";
+      return t("labelDivision", "বিভাগীয় মেধা");
     case "district":
-      return "জেলা মেধা";
+      return t("labelDistrict", "জেলা মেধা");
     case "madrasa":
-      return "বার্ষিক মেধা";
+      return t("labelMadrasa", "বার্ষিক মেধা");
     default:
-      return "শীর্ষ মেধা";
+      return t("labelTop", "শীর্ষ মেধা");
   }
 };
 
 const TopAchieversCard = ({ student, onSelect }) => {
+  const { t, isRTL } = useTranslation("achievers");
   const isNational = student.category === "national";
   const categoryLabel =
-    student.category_display || getCategoryLabel(student.category);
+    student.category_display || getCategoryLabel(student.category, t);
 
   return (
     <article className="group site-card-alt bg-[#f1f3ff] hover:border-primary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full p-4 sm:p-5 rounded-2xl border border-slate-200/80">
@@ -41,7 +43,7 @@ const TopAchieversCard = ({ student, onSelect }) => {
           </span>
 
           <span className="inline-block px-2.5 py-0.5 rounded-md bg-white text-slate-600 text-[10px] sm:text-[11px] font-semibold font-sans border border-slate-200/80 shrink-0 shadow-2xs">
-            {student.academic_year || "২০২৬"}
+            {student.academic_year || t("defaultYear", "২০২৬")}
           </span>
         </div>
 
@@ -78,7 +80,7 @@ const TopAchieversCard = ({ student, onSelect }) => {
             <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/85 to-transparent p-1 text-center">
               <span className="text-[10px] font-bold text-amber-300 flex items-center justify-center gap-1">
                 <Star className="w-2.5 h-2.5 fill-amber-300" />
-                জাতীয় মেধা
+                {t("labelNational", "জাতীয় মেধা")}
               </span>
             </div>
           )}
@@ -128,7 +130,7 @@ const TopAchieversCard = ({ student, onSelect }) => {
         <span className="text-[11px] text-muted flex items-center gap-1 truncate">
           <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span className="truncate">
-            {student.address || "শায়েস্তাগঞ্জ, হবিগঞ্জ"}
+            {student.address || t("defaultAddress", "শায়েস্তাগঞ্জ, হবিগঞ্জ")}
           </span>
         </span>
 
@@ -137,8 +139,8 @@ const TopAchieversCard = ({ student, onSelect }) => {
           onClick={() => onSelect(student)}
           className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-white hover:bg-primary py-1.5 px-3 rounded-xl bg-white border border-slate-200/80 transition-all cursor-pointer text-xs shrink-0 shadow-2xs active:scale-95"
         >
-          <span>বিস্তারিত</span>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <span>{t("detailsBtn", "বিস্তারিত")}</span>
+          <ChevronRight className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />
         </button>
       </div>
     </article>

@@ -1,11 +1,13 @@
 import PropTypes from "prop-types";
 import { useEffect } from "react";
+import { useTranslation } from "../../../locales/i18n";
 
 const VideoPlayerModal = ({
   isOpen = true,
   video,
   onClose
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   useEffect(() => {
     if (!isOpen) return;
 
@@ -80,18 +82,18 @@ const VideoPlayerModal = ({
   const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 
   const categoryNameMap = {
-    all: "সব ভিডিও",
-    nurani: "নূরানী ও আমলি মশক",
-    seminar: "বক্তব্য ও সেমিনার",
-    practical: "আমলি প্রশিক্ষণ",
-    general: "ক্যাম্পাস ও অন্যান্য"
+    all: t("videoAll", "সব ভিডিও"),
+    nurani: t("videoNurani", "নূরানী ও আমলি মশক"),
+    seminar: t("videoSeminar", "বক্তব্য ও সেমিনার"),
+    practical: t("videoPractical", "আমলি প্রশিক্ষণ"),
+    general: t("videoCategoryGeneral", "ক্যাম্পাস ও অন্যান্য")
   };
 
   const categoryLabel =
     video.badgeText ||
     categoryNameMap[video.category] ||
     video.category ||
-    "ভিডিও গ্যালারি";
+    t("videoGalleryFallback", "ভিডিও গ্যালারি");
 
   const isValidPoster =
     video.poster &&
@@ -150,7 +152,7 @@ const VideoPlayerModal = ({
               className="w-full h-full object-contain bg-black"
               src={directUrl}
             >
-              আপনার ব্রাউজার ভিডিওটি চালাতে সক্ষম নয়।
+              {t("browserUnsupported", "আপনার ব্রাউজার ভিডিওটি চালাতে সক্ষম নয়।")}
             </video>
           ) : isYouTube ? (
             <iframe
@@ -179,7 +181,7 @@ const VideoPlayerModal = ({
                   {video.title}
                 </p>
                 <span className="font-body-sm text-xs sm:text-sm text-slate-400">
-                  শায়েস্তাগঞ্জ, হবিগঞ্জ — জামিয়া হুসাইনিয়া মিডিয়া
+                  {t("mediaFooter", "শায়েস্তাগঞ্জ, হবিগঞ্জ — জামিয়া হুসাইনিয়া মিডিয়া")}
                 </span>
               </div>
 
@@ -217,8 +219,8 @@ const VideoPlayerModal = ({
               onClick={onClose}
               type="button"
             >
-              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
-              <span>ফিরে যান</span>
+              <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_back</span>
+              <span>{t("goBack", "ফিরে যান")}</span>
             </button>
           </div>
           {video.desc && (

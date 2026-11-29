@@ -9,6 +9,7 @@ import {
 } from "../utils/noticeUtils";
 import { SkeletonDetailPage } from "../../../components/Skeleton";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
+import { useTranslation } from "../../../locales/i18n";
 
 // Secure Canvas Signature Component: Renders image bitmap on in-memory canvas
 // DevTools DOM Inspector sees ONLY <canvas>, NO <img> tag, and NO image URL to hover/download!
@@ -77,6 +78,7 @@ const ProtectedSignature = ({ className }) => {
 
 const NoticeDetails = () => {
   const { id } = useParams();
+  const { t, isRTL, localizedPath } = useTranslation("notice");
   const [copied, setCopied] = useState(false);
   const { contact } = useContactSettings();
 
@@ -212,19 +214,19 @@ ${description}
             campaign
           </span>
           <h2 className="text-xl font-bold text-slate-800 mb-2">
-            নোটিশটি পাওয়া যায়নি
+            {t("notFoundTitle", "নোটিশটি পাওয়া যায়নি")}
           </h2>
           <p className="text-slate-500 text-sm mb-4">
-            এই নোটিশটি সরানো হয়েছে বা লিঙ্কটি সঠিক নয়।
+            {t("notFoundDesc", "এই নোটিশটি সরানো হয়েছে বা লিঙ্কটি সঠিক নয়।")}
           </p>
           <Link
-            to="/notice"
+            to={localizedPath("/notice")}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-container transition-colors"
           >
-            <span className="material-symbols-outlined text-[18px]">
+            <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
               arrow_back
             </span>
-            <span>সকল নোটিশে ফিরে যান</span>
+            <span>{t("backToAllNotices", "সকল নোটিশে ফিরে যান")}</span>
           </Link>
         </div>
       </div>
@@ -291,20 +293,20 @@ ${description}
             className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 mb-4 sm:mb-5 flex-wrap"
           >
             <Link
-              to="/"
+              to={localizedPath("/")}
               className="hover:text-primary transition-colors flex items-center gap-1 font-medium"
             >
               <span className="material-symbols-outlined text-[16px]">
                 home
               </span>
-              <span>হোম</span>
+              <span>{t("home", "হোম")}</span>
             </Link>
             <span className="text-slate-400">/</span>
             <Link
-              to="/notice"
+              to={localizedPath("/notice")}
               className="hover:text-primary transition-colors font-medium"
             >
-              নোটিশ
+              {t("noticesBreadcrumb", "নোটিশ")}
             </Link>
             <span className="text-slate-400">/</span>
             <span className="text-slate-900 font-bold truncate max-w-[200px] sm:max-w-none">
@@ -325,13 +327,13 @@ ${description}
             </div>
 
             <Link
-              to="/notice"
+              to={localizedPath("/notice")}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200/80 transition-colors shadow-xs shrink-0 self-start sm:self-center"
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
                 arrow_back
               </span>
-              <span>সকল নোটিশে ফিরে যান</span>
+              <span>{t("backToAllNotices", "সকল নোটিশে ফিরে যান")}</span>
             </Link>
           </div>
 
@@ -350,7 +352,7 @@ ${description}
                       {categoryLabel}
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
-                      সার্কুলার কোড: JH-NOT-
+                      {t("circularCodePrefix", "সার্কুলার কোড: JH-NOT-")}
                       {String(notice.id || "001").slice(0, 8)}
                     </span>
                   </div>
@@ -359,14 +361,14 @@ ${description}
                       <span className="material-symbols-outlined text-[16px] text-primary">
                         calendar_today
                       </span>
-                      <span>প্রকাশ: {notice.formattedDate}</span>
+                      <span>{t("publishedLabel", "প্রকাশ:")} {notice.formattedDate}</span>
                     </span>
                     <span className="hidden sm:inline text-slate-300">•</span>
                     <span className="flex items-center gap-1 text-slate-700">
                       <span className="material-symbols-outlined text-[16px] text-primary">
                         verified
                       </span>
-                      <span>জামিয়া হুসাইনিয়া কেন্দ্রীয় প্রশাসন</span>
+                      <span>{t("centralAdmin", "জামিয়া হুসাইনিয়া কেন্দ্রীয় প্রশাসন")}</span>
                     </span>
                   </div>
                 </div>
@@ -400,10 +402,10 @@ ${description}
                       </div>
                       <div className="min-w-0">
                         <p className="text-[11px] sm:text-xs font-bold text-slate-900 truncate">
-                          অফিসিয়াল প্রশাসনিক অনুলিপি
+                          {t("officialCopyTitle", "অফিসিয়াল প্রশাসনিক অনুলিপি")}
                         </p>
                         <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">
-                          জামিয়া হুসাইনিয়া
+                          {t("madrasaShort", "জামিয়া হুসাইনিয়া")}
                         </p>
                       </div>
                     </div>
@@ -413,31 +415,31 @@ ${description}
                         type="button"
                         onClick={handlePrint}
                         className="no-print inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] sm:text-xs font-semibold border border-slate-200/80 shadow-2xs transition-colors cursor-pointer active:scale-95"
-                        title="শুধুমাত্র এই নোটিশটি প্রিন্ট করুন"
+                        title={t("printThisTitle", "শুধুমাত্র এই নোটিশটি প্রিন্ট করুন")}
                       >
                         <span className="material-symbols-outlined text-[14px] sm:text-[15px]">
                           print
                         </span>
-                        <span className="hidden sm:inline">প্রিন্ট</span>
+                        <span className="hidden sm:inline">{t("printBtn", "প্রিন্ট")}</span>
                       </button>
                       <button
                         type="button"
                         onClick={handleShare}
                         className="no-print inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer active:scale-95"
-                        title="অনুলিপি শেয়ার বা কপি করুন"
+                        title={t("shareThisTitle", "অনুলিপি শেয়ার বা কপি করুন")}
                       >
                         <span className="material-symbols-outlined text-[14px] sm:text-[15px]">
                           {copied ? "check" : "share"}
                         </span>
                         <span className="hidden sm:inline">
-                          {copied ? "কপি হয়েছে" : "শেয়ার"}
+                          {copied ? t("copiedBtn", "কপি হয়েছে") : t("shareBtn", "শেয়ার")}
                         </span>
                       </button>
                       <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] sm:text-xs font-bold flex items-center gap-1 shrink-0">
                         <span className="material-symbols-outlined text-[12px] sm:text-[14px]">
                           verified
                         </span>
-                        <span>অনুমোদিত</span>
+                        <span>{t("approvedBadge", "অনুমোদিত")}</span>
                       </span>
                     </div>
                   </div>
@@ -450,18 +452,18 @@ ${description}
                   {/* Notice Body Description */}
                   <div className="text-xs sm:text-base text-slate-800 leading-relaxed font-normal whitespace-pre-line min-h-[120px] sm:min-h-[140px]">
                     {notice.description ||
-                      "জামিয়া হুসাইনিয়া মাদ্রাসার সকল শিক্ষক, শিক্ষার্থীবৃন্দ ও অভিভাবকগণের সদয় অবগতির জন্য জানানো যাচ্ছে যে, উপরোক্ত বিষয়ে উল্লেখিত সিদ্ধান্ত অনুযায়ী সংশ্লিষ্ট সকল কার্যক্রম যথানিয়মে পরিচালিত হবে। যেকোনো প্রয়োজনে মাদ্রাসা কার্যালয়ে সরাসরি যোগাযোগ করার জন্য অনুরোধ করা হলো।"}
+                      t("defaultFullNotice", "জামিয়া হুসাইনিয়া মাদ্রাসার সকল শিক্ষক, শিক্ষার্থীবৃন্দ ও অভিভাবকগণের সদয় অবগতির জন্য জানানো যাচ্ছে যে, উপরোক্ত বিষয়ে উল্লেখিত সিদ্ধান্ত অনুযায়ী সংশ্লিষ্ট সকল কার্যক্রম যথানিয়মে পরিচালিত হবে। যেকোনো প্রয়োজনে মাদ্রাসা কার্যালয়ে সরাসরি যোগাযোগ করার জন্য অনুরোধ করা হলো।")}
                   </div>
 
                   {/* Signatures & Seal Box */}
                   <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-6">
                     <div className="text-[11px] sm:text-xs text-slate-500 leading-snug w-full sm:w-auto sm:flex-1">
                       <p className="font-semibold text-slate-700">
-                        কর্তৃপক্ষের আদেশক্রমে,
+                        {t("byOrderOfAuthority", "কর্তৃপক্ষের আদেশক্রমে,")}
                       </p>
-                      <p className="mt-0.5">শিক্ষা সচিব ও পরীক্ষা নিয়ন্ত্রক</p>
+                      <p className="mt-0.5">{t("eduSecretary", "শিক্ষা সচিব ও পরীক্ষা নিয়ন্ত্রক")}</p>
                       <p className="mt-0.5">
-                        জামিয়া হুসাইনিয়া মাদ্রাসা, শায়েস্তাগঞ্জ, হবিগঞ্জ
+                        {t("madrasaFullLocation", "জামিয়া হুসাইনিয়া মাদ্রাসা, শায়েস্তাগঞ্জ, হবিগঞ্জ")}
                       </p>
                     </div>
 
@@ -473,21 +475,21 @@ ${description}
               {/* Bottom Nav Links */}
               <div className="notice-bottom-nav no-print flex items-center justify-between pt-2">
                 <Link
-                  to="/notice"
+                  to={localizedPath("/notice")}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#f1f3ff] hover:bg-slate-100 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200/80 transition-colors shadow-xs"
                 >
-                  <span className="material-symbols-outlined text-[18px]">
+                  <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
                     arrow_back
                   </span>
-                  <span>সকল নোটিশে ফিরে যান</span>
+                  <span>{t("backToAllNotices", "সকল নোটিশে ফিরে যান")}</span>
                 </Link>
 
                 <Link
-                  to="/results"
+                  to={localizedPath("/results")}
                   className="inline-flex items-center gap-1.5 text-primary hover:underline font-semibold text-xs sm:text-sm"
                 >
-                  <span>প্রকাশিত ফলাফল দেখুন</span>
-                  <span className="material-symbols-outlined text-[16px]">
+                  <span>{t("viewPublishedResults", "প্রকাশিত ফলাফল দেখুন")}</span>
+                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>
                     arrow_forward
                   </span>
                 </Link>
@@ -506,17 +508,16 @@ ${description}
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
-                      শিক্ষা সচিব কার্যালয়
+                      {t("eduOfficeTitle", "শিক্ষা সচিব কার্যালয়")}
                     </h3>
                     <p className="text-[11px] text-slate-500">
-                      জরুরি অনুসন্ধান ও তথ্য
+                      {t("eduOfficeSub", "জরুরি অনুসন্ধান ও তথ্য")}
                     </p>
                   </div>
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  নোটিশ সংক্রান্ত কোনো অস্পষ্টতা বা বিস্তারিত তথ্যের জন্য
-                  মাদ্রাসার শিক্ষা সচিবের সাথে সরাসরি যোগাযোগ করুন।
+                  {t("eduOfficeDesc", "নোটিশ সংক্রান্ত কোনো অস্পষ্টতা বা বিস্তারিত তথ্যের জন্য মাদ্রাসার শিক্ষা সচিবের সাথে সরাসরি যোগাযোগ করুন।")}
                 </p>
 
                 <div className="bg-white rounded-xl p-3.5 border border-slate-200/70 flex flex-col gap-2.5 shadow-xs text-xs sm:text-sm">
@@ -559,7 +560,7 @@ ${description}
                       </span>
                     </div>
                     <h3 className="text-base font-bold text-slate-900">
-                      সাম্প্রতিক নোটিশসমূহ
+                      {t("recentNoticesTitle", "সাম্প্রতিক নোটিশসমূহ")}
                     </h3>
                   </div>
 
@@ -567,7 +568,7 @@ ${description}
                     {recentNotices.map((item) => (
                       <Link
                         key={item.id}
-                        to={`/notice/${item.id}`}
+                        to={localizedPath(`/notice/${item.id}`)}
                         className="bg-white p-3 rounded-xl border border-slate-200/70 hover:border-primary/40 hover:shadow-sm transition-all flex flex-col gap-1 group"
                       >
                         <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-1">

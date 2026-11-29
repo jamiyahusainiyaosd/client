@@ -1,7 +1,9 @@
 import React from "react";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
+import { useTranslation } from "../../../locales/i18n";
 
 const AdmissionStatsBanner = () => {
+  const { t } = useTranslation("admission");
   const { contact } = useContactSettings();
   return (
     <section className="max-w-7xl mx-auto px-margin py-space-sm w-full">
@@ -15,10 +17,10 @@ const AdmissionStatsBanner = () => {
           </div>
           <div>
             <span className="font-headline-sm text-headline-sm text-on-surface block font-mono">
-              ৯+ বিভাগ
+              {t("stat1Title", "৯+ বিভাগ")}
             </span>
             <span className="font-body-sm text-body-sm text-secondary">
-              নূরানী থেকে কিতাব বিভাগ
+              {t("stat1Desc", "নূরানী থেকে কিতাব বিভাগ")}
             </span>
           </div>
         </div>
@@ -30,10 +32,10 @@ const AdmissionStatsBanner = () => {
           </div>
           <div>
             <span className="font-headline-sm text-headline-sm text-on-surface block font-mono">
-              সুশৃঙ্খল আবাসন
+              {t("stat2Title", "সুশৃঙ্খল আবাসন")}
             </span>
             <span className="font-body-sm text-body-sm text-secondary">
-              নিরাপদ ও স্বাস্থ্যসম্মত পরিবেশ
+              {t("stat2Desc", "নিরাপদ ও স্বাস্থ্যসম্মত পরিবেশ")}
             </span>
           </div>
         </div>
@@ -47,10 +49,10 @@ const AdmissionStatsBanner = () => {
           </div>
           <div>
             <span className="font-headline-sm text-headline-sm text-on-surface block font-mono">
-              ২০০০ ৳ খোরাকি
+              {t("stat3Title", "২০০০ ৳ খোরাকি")}
             </span>
             <span className="font-body-sm text-body-sm text-secondary">
-              পুষ্টিকর ৩ বেলার আহার
+              {t("stat3Desc", "পুষ্টিকর ৩ বেলার আহার")}
             </span>
           </div>
         </div>
@@ -64,7 +66,7 @@ const AdmissionStatsBanner = () => {
           </div>
           <div>
             <span className="font-headline-sm text-headline-sm text-on-surface block font-mono">
-              সহায়তা কেন্দ্র
+              {t("stat4Title", "সহায়তা কেন্দ্র")}
             </span>
             <span className="font-body-sm text-body-sm text-secondary font-mono">
               {contact.primary_phone}

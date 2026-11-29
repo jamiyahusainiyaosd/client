@@ -1,15 +1,17 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import { formatDonationAmount } from "../utils/donorUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const DonorCard = ({ donor }) => {
+  const { t } = useTranslation("grants");
   const [copied, setCopied] = useState(false);
   const [imgError, setImgError] = useState(false);
 
   const {
-    name = "সম্মানিত দাতা",
-    member_type = "প্রবাসী",
-    status = "সক্রীয়",
+    name = t("defaultName", "সম্মানিত দাতা"),
+    member_type = t("defaultType", "প্রবাসী"),
+    status = t("defaultStatus", "সক্রীয়"),
     address = "",
     mobile = "",
     chadar_amount = null,
@@ -51,7 +53,7 @@ const DonorCard = ({ donor }) => {
             )}
             <span
               className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary border-2 border-white flex items-center justify-center shadow-xs"
-              title="সক্রিয় শুভাকাঙ্ক্ষী"
+              title={t("activeWellWisher", "সক্রিয় শুভাকাঙ্ক্ষী")}
             >
               <span className="material-symbols-outlined text-white text-[12px]">
                 check
@@ -63,11 +65,11 @@ const DonorCard = ({ donor }) => {
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
               <span className="inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-primary-light text-primary border border-primary-border/60 shadow-xs">
-                {member_type || "প্রবাসী"}
+                {member_type || t("defaultType", "প্রবাসী")}
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium text-primary bg-white border border-primary-border/60 shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                <span>{status || "সক্রীয়"}</span>
+                <span>{status || t("defaultStatus", "সক্রীয়")}</span>
               </span>
             </div>
 
@@ -75,7 +77,7 @@ const DonorCard = ({ donor }) => {
               {name}
             </h2>
             <p className="text-xs text-muted mt-1 line-clamp-1 font-medium">
-              দ্বীনি শিক্ষার সম্মানিত পৃষ্ঠপোষক ও হিতাকাঙ্ক্ষী
+              {t("patronSubtitle", "দ্বীনি শিক্ষার সম্মানিত পৃষ্ঠপোষক ও হিতাকাঙ্ক্ষী")}
             </p>
           </div>
         </div>
@@ -89,10 +91,10 @@ const DonorCard = ({ donor }) => {
             </span>
             <div className="truncate flex-1">
               <span className="text-slate-400 block text-[10px]">
-                বর্তমান অবস্থান / প্রবাস
+                {t("currentLocation", "বর্তমান অবস্থান / প্রবাস")}
               </span>
               <span className="font-semibold text-slate-800 truncate block">
-                {address || "সৌদি প্রবাসী"}
+                {address || t("defaultAddress", "সৌদি প্রবাসী")}
               </span>
             </div>
           </div>
@@ -105,13 +107,13 @@ const DonorCard = ({ donor }) => {
               </span>
               <div>
                 <span className="text-slate-400 block text-[10px]">
-                  যোগাযোগ নম্বর
+                  {t("contactNumber", "যোগাযোগ নম্বর")}
                 </span>
                 <span
                   className="font-semibold text-slate-800"
                   dir="ltr"
                 >
-                  {mobile || "তথ্য নেই"}
+                  {mobile || t("noData", "তথ্য নেই")}
                 </span>
               </div>
             </div>
@@ -120,13 +122,13 @@ const DonorCard = ({ donor }) => {
               <button
                 type="button"
                 onClick={handleCopy}
-                title="নম্বর কপি করুন"
+                title={t("copyNumber", "নম্বর কপি করুন")}
                 className="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-50 text-slate-600 hover:bg-primary/10 hover:text-primary border border-slate-200/80 transition-all flex items-center gap-1 shadow-xs cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px]">
                   {copied ? "check" : "content_copy"}
                 </span>
-                <span>{copied ? "কপি হয়েছে" : "কপি"}</span>
+                <span>{copied ? t("copied", "কপি হয়েছে") : t("copy", "কপি")}</span>
               </button>
             )}
           </div>
@@ -138,7 +140,7 @@ const DonorCard = ({ donor }) => {
             </span>
             <div>
               <span className="text-slate-400 block text-[10px]">
-                মাসিক / বার্ষিক অনুদান
+                {t("donationLabel", "মাসিক / বার্ষিক অনুদান")}
               </span>
               <span className="font-bold text-slate-800 text-xs">
                 {displayAmount}
@@ -154,10 +156,10 @@ const DonorCard = ({ donor }) => {
           <span className="material-symbols-outlined text-[14px] text-slate-400">
             format_quote
           </span>
-          দ্বীনি খেদমতে নিবেদিতপ্রাণ শুভাকাঙ্ক্ষী
+          {t("footerNote", "দ্বীনি খেদমতে নিবেদিতপ্রাণ শুভাকাঙ্ক্ষী")}
         </span>
         <span className="text-[11px] text-emerald-700 font-medium">
-          জাযাকুমুল্লাহু খাইরান
+          {t("jazakallah", "জাযাকুমুল্লাহু খাইরান")}
         </span>
       </div>
     </article>

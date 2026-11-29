@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "../../../locales/i18n";
 
 const PhotoGalleryLightbox = ({
   isOpen = true,
@@ -10,6 +11,7 @@ const PhotoGalleryLightbox = ({
   onNext,
   onPrev,
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   const displayItems = items && items.length > 0 ? items : images || [];
 
   const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
@@ -60,19 +62,19 @@ const PhotoGalleryLightbox = ({
             </span>
           )}
           <span className="font-headline-sm text-xs sm:text-base md:text-lg font-bold truncate text-white min-w-0">
-            {currentItem.title || "ছবি"}
+            {currentItem.title || t("photoLabel", "ছবি")}
           </span>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <span className="font-label-sm text-xs sm:text-sm text-slate-300 bg-white/10 px-2.5 sm:px-3 py-1 rounded-full whitespace-nowrap shrink-0">
-            ছবি {toBn(currentIdx + 1)} / {toBn(displayItems.length)}
+            {t("photoLabel", "ছবি")} {isRTL ? currentIdx + 1 : toBn(currentIdx + 1)} / {isRTL ? displayItems.length : toBn(displayItems.length)}
           </span>
           <button
             className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white transition-all cursor-pointer shadow-sm shrink-0"
             onClick={onClose}
-            title="বন্ধ করুন"
+            title={t("closeBtn", "বন্ধ করুন")}
             type="button"
-            aria-label="বন্ধ করুন"
+            aria-label={t("closeBtn", "বন্ধ করুন")}
           >
             <span className="material-symbols-outlined text-[20px] sm:text-[24px]">close</span>
           </button>
@@ -88,9 +90,9 @@ const PhotoGalleryLightbox = ({
           <button
             className="absolute left-1 sm:left-2 md:-left-4 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-primary text-white flex items-center justify-center transition-all z-20 cursor-pointer shadow-lg active:scale-90 border border-white/20"
             onClick={onPrev}
-            title="আগের ছবি"
+            title={t("prevPhoto", "আগের ছবি")}
             type="button"
-            aria-label="আগের ছবি"
+            aria-label={t("prevPhoto", "আগের ছবি")}
           >
             <span className="material-symbols-outlined text-[28px]">chevron_left</span>
           </button>
@@ -112,9 +114,9 @@ const PhotoGalleryLightbox = ({
           <button
             className="absolute right-1 sm:right-2 md:-right-4 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-primary text-white flex items-center justify-center transition-all z-20 cursor-pointer shadow-lg active:scale-90 border border-white/20"
             onClick={onNext}
-            title="পরবর্তী ছবি"
+            title={t("nextPhoto", "পরবর্তী ছবি")}
             type="button"
-            aria-label="পরবর্তী ছবি"
+            aria-label={t("nextPhoto", "পরবর্তী ছবি")}
           >
             <span className="material-symbols-outlined text-[28px]">chevron_right</span>
           </button>

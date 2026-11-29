@@ -10,5 +10,21 @@
   "professionLabel": "الخدمة ومجالات العمل",
   "batchSpanLabel": "نطاق الدفعات",
   "regionValue": "حبيب جنج وسيلهيت",
-  "regionLabel": "المنطقة الرئيسية"
+  "regionLabel": "المنطقة الرئيسية",
+  "noFormerFound": "لم يتم العثور على بيانات لأي خريج",
+  "noFormerHint": "يرجى المحاولة مرة أخرى باستخدام الاسم الصحيح أو الدفعة أو رقم الهاتف.",
+  "showAllList": "عرض القائمة الكاملة",
+  "passYear": "سنة التخرج",
+  "viewDetails": "عرض التفاصيل الكاملة",
+  "searchPlaceholder": "ابحث بالاسم أو رقم الجوال أو العنوان أو سنة التخرج...",
+  "allBatches": "جميع الدفعات",
+  "totalPrefix": "إجمالي ",
+  "totalSuffix": " خريجاً تم العثور عليهم",
+  "sortedBy": "الترتيب: حسب أحدث دفعة",
+  "verifiedProfile": "ملف موثق",
+  "modalTitle": "تفاصيل الخريج",
+  "close": "إغلاق",
+  "address": "العنوان",
+  "contact": "التواصل",
+  "madrasaFamily": "أسرة الجامعة الحسينية مدرسة"
 }

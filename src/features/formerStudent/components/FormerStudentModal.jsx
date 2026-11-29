@@ -2,8 +2,10 @@ import { useEffect } from "react";
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/bengaliUtils";
 import StudentAvatar from "./StudentAvatar";
+import { useTranslation } from "../../../locales/i18n";
 
 const FormerStudentModal = ({ isOpen, student, onClose }) => {
+  const { t, isRTL } = useTranslation("former");
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!isOpen) return;
@@ -43,11 +45,11 @@ const FormerStudentModal = ({ isOpen, student, onClose }) => {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
             <span className="font-label-md text-sm sm:text-base text-primary font-semibold">
-              সাবেক ছাত্রের বিস্তারিত তথ্য
+              {t("modalTitle", "সাবেক ছাত্রের বিস্তারিত তথ্য")}
             </span>
           </div>
           <button
-            aria-label="বন্ধ করুন"
+            aria-label={t("close", "বন্ধ করুন")}
             className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
@@ -86,10 +88,10 @@ const FormerStudentModal = ({ isOpen, student, onClose }) => {
               <div className="flex items-center justify-between py-2 border-b border-slate-200/60">
                 <span className="text-slate-600 font-body-sm text-xs sm:text-sm flex items-center gap-2">
                   <span className="material-symbols-outlined text-[18px] text-primary">school</span>
-                  পাশের সাল
+                  {t("passYear", "পাশের সাল")}
                 </span>
                 <span className="text-slate-900 font-semibold font-body-sm text-xs sm:text-sm">
-                  {toBengaliDigits(student.pass_year)} ({student.pass_year})
+                  {isRTL ? student.pass_year : `${toBengaliDigits(student.pass_year)} (${student.pass_year})`}
                 </span>
               </div>
             )}
@@ -98,7 +100,7 @@ const FormerStudentModal = ({ isOpen, student, onClose }) => {
               <div className="flex items-center justify-between py-2 border-b border-slate-200/60">
                 <span className="text-slate-600 font-body-sm text-xs sm:text-sm flex items-center gap-2">
                   <span className="material-symbols-outlined text-[18px] text-primary">location_on</span>
-                  ঠিকানা
+                  {t("address", "ঠিকানা")}
                 </span>
                 <span className="text-slate-800 font-medium font-body-sm text-xs sm:text-sm">
                   {student.address}
@@ -110,7 +112,7 @@ const FormerStudentModal = ({ isOpen, student, onClose }) => {
               <div className="flex items-center justify-between py-2">
                 <span className="text-slate-600 font-body-sm text-xs sm:text-sm flex items-center gap-2">
                   <span className="material-symbols-outlined text-[18px] text-primary">phone_android</span>
-                  যোগাযোগ
+                  {t("contact", "যোগাযোগ")}
                 </span>
                 <span className="text-slate-800 font-semibold font-body-sm text-xs sm:text-sm tracking-wide">
                   {student.mobile}
@@ -123,14 +125,14 @@ const FormerStudentModal = ({ isOpen, student, onClose }) => {
         {/* Modal Footer */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
           <span className="text-slate-500 font-label-sm text-xs">
-            জামিয়া হুসাইনিয়া মাদ্রাসা পরিবার
+            {t("madrasaFamily", "জামিয়া হুসাইনিয়া মাদ্রাসা পরিবার")}
           </span>
           <button
             className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium text-xs sm:text-sm transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
-            বন্ধ করুন
+            {t("close", "বন্ধ করুন")}
           </button>
         </div>
       </div>

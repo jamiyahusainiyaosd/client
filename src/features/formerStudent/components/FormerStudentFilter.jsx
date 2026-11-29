@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/bengaliUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const FormerStudentFilter = ({
   searchQuery,
@@ -9,6 +10,7 @@ const FormerStudentFilter = ({
   availableYears = ["2024", "2023", "2021", "2020", "2015", "2010"],
   resultCount = 6,
 }) => {
+  const { t, isRTL } = useTranslation("former");
   return (
     <div className="bg-[#f1f3ff] border border-slate-200/80 p-4 sm:p-5 rounded-2xl shadow-xs mb-8">
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
@@ -20,7 +22,7 @@ const FormerStudentFilter = ({
           <input
             className="w-full pl-11 pr-4 py-2.5 sm:py-3 bg-white border border-slate-200 text-slate-800 placeholder-slate-400 font-body-md text-sm sm:text-base rounded-xl focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 transition-all shadow-xs"
             id="alumniSearchInput"
-            placeholder="নাম, মোবাইল নম্বর, ঠিকানা বা পাশের সাল দিয়ে খুঁজুন..."
+            placeholder={t("searchPlaceholder", "নাম, মোবাইল নম্বর, ঠিকানা বা পাশের সাল দিয়ে খুঁজুন...")}
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -38,7 +40,7 @@ const FormerStudentFilter = ({
             onClick={() => onSelectYear("all")}
             type="button"
           >
-            সব ব্যাচ
+            {t("allBatches", "সব ব্যাচ")}
           </button>
           {availableYears.map((yr) => (
             <button
@@ -51,7 +53,7 @@ const FormerStudentFilter = ({
               onClick={() => onSelectYear(String(yr))}
               type="button"
             >
-              {toBengaliDigits(yr)}
+              {isRTL ? yr : toBengaliDigits(yr)}
             </button>
           ))}
         </div>
@@ -62,13 +64,13 @@ const FormerStudentFilter = ({
         <div className="flex items-center gap-2">
           <span className="inline-block w-2 h-2 rounded-full bg-primary"></span>
           <span id="resultCountLabel">
-            মোট {toBengaliDigits(resultCount)} জন সাবেক ছাত্র পাওয়া গেছে
+            {isRTL ? `${t("totalPrefix", "মোট ")}${resultCount}${t("totalSuffix", " জন সাবেক ছাত্র পাওয়া গেছে")}` : `মোট ${toBengaliDigits(resultCount)} জন সাবেক ছাত্র পাওয়া গেছে`}
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-slate-500">সাজানো: সর্বশেষ ব্যাচানুযায়ী</span>
+          <span className="text-slate-500">{t("sortedBy", "সাজানো: সর্বশেষ ব্যাচানুযায়ী")}</span>
           <span className="text-slate-300">•</span>
-          <span className="text-primary font-medium">যাচাইকৃত প্রোফাইল</span>
+          <span className="text-primary font-medium">{t("verifiedProfile", "যাচাইকৃত প্রোফাইল")}</span>
         </div>
       </div>
     </div>

@@ -9,10 +9,12 @@ import DonorAppealBanner from "./DonorAppealBanner";
 import Pagination from "../../../components/Pagination";
 import { Skeleton } from "../../../components/Skeleton";
 import { getDonorCountry } from "../utils/donorUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const ITEMS_PER_PAGE = 8;
 
 const AllDonors = () => {
+  const { t } = useTranslation("grants");
   const [searchParams, setSearchParams] = useSearchParams();
   const rawPage = searchParams.get("page");
   const currentPage = Math.max(1, Number(rawPage) || 1);
@@ -194,10 +196,10 @@ const AllDonors = () => {
                     search_off
                   </span>
                   <p className="text-slate-700 font-semibold text-base">
-                    কোনো প্রবাসী দাতার তথ্য পাওয়া যায়নি
+                    {t("noDonorsFound", "কোনো প্রবাসী দাতার তথ্য পাওয়া যায়নি")}
                   </p>
                   <p className="text-slate-500 text-xs sm:text-sm mt-1">
-                    অন্য কোনো নাম বা দেশ নির্বাচন করে আবার চেষ্টা করুন।
+                    {t("noDonorsHint", "অন্য কোনো নাম বা দেশ নির্বাচন করে আবার চেষ্টা করুন।")}
                   </p>
                   <button
                     type="button"
@@ -207,7 +209,7 @@ const AllDonors = () => {
                     }}
                     className="mt-4 px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary/90 transition cursor-pointer"
                   >
-                    সকল দাতা দেখুন
+                    {t("viewAllDonors", "সকল দাতা দেখুন")}
                   </button>
                 </div>
               )}

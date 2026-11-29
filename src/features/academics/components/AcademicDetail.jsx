@@ -10,6 +10,7 @@ import {
   getCurriculumDetails,
 } from "../utils/academicUtils";
 import academicsServices from "../services/academics.services";
+import { useTranslation } from "../../../locales/i18n";
 
 const AcademicDetail = ({
   id,
@@ -27,6 +28,7 @@ const AcademicDetail = ({
   customFeatures = [],
   customRoutines = [],
 }) => {
+  const { t, isRTL, localizedPath } = useTranslation("academic");
   const [toastMessage] = useState("");
 
   const studentCount = Number(classStudentCount) || 0;
@@ -102,17 +104,17 @@ const AcademicDetail = ({
           >
             <Link
               className="hover:text-primary transition-colors flex items-center gap-1"
-              to="/"
+              to={localizedPath("/")}
             >
               <span className="material-symbols-outlined text-[16px]">home</span>
-              <span>হোম</span>
+              <span>{t("home", "হোম")}</span>
             </Link>
             <span className="text-slate-400">/</span>
             <Link
               className="hover:text-primary transition-colors"
-              to="/academic"
+              to={localizedPath("/academic")}
             >
-              একাডেমিক
+              {t("academic", "একাডেমিক")}
             </Link>
             <span className="text-slate-400">/</span>
             <span className="text-slate-800 font-semibold truncate max-w-[200px] sm:max-w-xs">
@@ -130,7 +132,7 @@ const AcademicDetail = ({
                     {derivedLevel}
                   </span>
                   <span className="inline-flex items-center bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-lg text-xs font-bold">
-                    {admissionStatus}
+                    {admissionStatus === "ভর্তি চলমান" ? t("admissionOngoing", "ভর্তি চলমান") : admissionStatus}
                   </span>
                   <span className="inline-flex items-center bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
                     {code}
@@ -142,7 +144,7 @@ const AcademicDetail = ({
                 </h1>
 
                 <p className="text-xs sm:text-sm lg:text-base text-slate-600 max-w-3xl leading-relaxed">
-                  {classTitle} — জামিয়া হুসাইনিয়া মাদ্রাসা, শায়েস্তাগঞ্জ, হবিগঞ্জ
+                  {classTitle} {t("madrasaLocation", "— জামিয়া হুসাইনিয়া মাদ্রাসা, শায়েস্তাগঞ্জ, হবিগঞ্জ")}
                 </p>
               </div>
 
@@ -150,10 +152,10 @@ const AcademicDetail = ({
               <div className="flex items-center gap-2.5 shrink-0 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                 <Link
                   className="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#f1f3ff] hover:bg-primary hover:text-white text-primary text-xs sm:text-sm font-semibold border border-slate-200/80 transition-colors shadow-xs active:scale-98"
-                  to="/academic"
+                  to={localizedPath("/academic")}
                 >
-                  <span className="material-symbols-outlined text-[16px]">arrow_back</span>
-                  <span>সকল বিভাগ</span>
+                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_back</span>
+                  <span>{t("allDepts", "সকল বিভাগ")}</span>
                 </Link>
               </div>
             </div>
@@ -175,10 +177,10 @@ const AcademicDetail = ({
                   </div>
                   <div>
                     <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                      বিভাগের মূল বিবরণ ও পাঠ্য উদ্দেশ্য
+                      {t("deptOverviewTitle", "বিভাগের মূল বিবরণ ও পাঠ্য উদ্দেশ্য")}
                     </h2>
                     <p className="text-xs text-slate-500">
-                      {derivedLevel} বিভাগীয় বিশেষ কারিকুলাম
+                      {isRTL ? `${t("deptCurriculumSub", "বিভাগীয় বিশেষ কারিকুলাম")} (${derivedLevel})` : `${derivedLevel} বিভাগীয় বিশেষ কারিকুলাম`}
                     </p>
                   </div>
                 </div>
@@ -191,7 +193,7 @@ const AcademicDetail = ({
                     </span>
                     <p className="font-medium">
                       {classDescription ||
-                        "এই জামাতে দ্বীনি শিক্ষার ঐতিহ্যবাহী কারিকুলাম অনুযায়ী শিক্ষার্থীদের সঠিক ইলম ও আমলের বুনিয়াদ গড়ে তোলা হয়।"}
+                        t("defaultClassDesc", "এই জামাতে দ্বীনি শিক্ষার ঐতিহ্যবাহী কারিকুলাম অনুযায়ী শিক্ষার্থীদের সঠিক ইলম ও আমলের বুনিয়াদ গড়ে তোলা হয়।")}
                     </p>
                   </div>
                 </div>
@@ -199,7 +201,7 @@ const AcademicDetail = ({
                 {/* Dynamic Curricular Features */}
                 <div className="flex flex-col gap-3 pt-1">
                   <span className="text-xs sm:text-sm font-bold text-slate-900">
-                    প্রধান বৈশিষ্ট্য ও বিষয়সূচি:
+                    {t("keyFeaturesTitle", "প্রধান বৈশিষ্ট্য ও বিষয়সূচি:")}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {curriculum.features.map((feat, idx) => (
@@ -235,10 +237,10 @@ const AcademicDetail = ({
                     </div>
                     <div>
                       <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                        দৈনিক সময়সূচি ও পাঠ পরিক্রমা
+                        {t("dailyRoutineTitle", "দৈনিক সময়সূচি ও পাঠ পরিক্রমা")}
                       </h2>
                       <p className="text-xs text-slate-500">
-                        {className}র সুশৃঙ্খল রুটিন
+                        {isRTL ? `${t("routineSub", "সুশৃঙ্খল রুটিন:")} ${className}` : `${className}র সুশৃঙ্খল রুটিন`}
                       </p>
                     </div>
                   </div>
@@ -272,7 +274,7 @@ const AcademicDetail = ({
               {/* Teachers / Supervision Card */}
               <div className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs flex flex-col gap-4">
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                  বিভাগীয় জিম্মাদার ও শিক্ষকবৃন্দ
+                  {t("teachersSupervisionTitle", "বিভাগীয় জিম্মাদার ও শিক্ষকবৃন্দ")}
                 </h2>
                 <div className="flex flex-col sm:flex-row items-center gap-4 bg-white p-4 sm:p-5 rounded-xl border border-slate-200/70 shadow-xs">
                   <div className="w-14 h-14 rounded-2xl bg-[#f1f3ff] text-primary flex items-center justify-center shrink-0 border border-slate-200/70 shadow-xs">
@@ -280,7 +282,7 @@ const AcademicDetail = ({
                   </div>
                   <div className="flex flex-col text-center sm:text-left">
                     <span className="text-sm sm:text-base font-bold text-slate-900">
-                      মুহতামিম ও যোগ্য শিক্ষকমণ্ডলীর তত্ত্বাবধানে পরিচালিত
+                      {t("teachersSupervisionHead", "মুহতামিম ও যোগ্য শিক্ষকমণ্ডলীর তত্ত্বাবধানে পরিচালিত")}
                     </span>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                       {teacherNote || curriculum.teacherNote}
@@ -288,10 +290,10 @@ const AcademicDetail = ({
                     <div className="mt-2.5">
                       <Link
                         className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
-                        to="/teachers"
+                        to={localizedPath("/teachers")}
                       >
-                        <span>শিক্ষক তালিকা দেখুন</span>
-                        <span className="material-symbols-outlined text-[14px]">
+                        <span>{t("viewTeachersList", "শিক্ষক তালিকা দেখুন")}</span>
+                        <span className={`material-symbols-outlined text-[14px] ${isRTL ? "rotate-180" : ""}`}>
                           arrow_forward
                         </span>
                       </Link>
@@ -307,7 +309,7 @@ const AcademicDetail = ({
               <div className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-                    নির্ধারিত আসন সংখ্যা
+                    {t("allocatedSeats", "নির্ধারিত আসন সংখ্যা")}
                   </span>
                   <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/70 text-primary flex items-center justify-center shadow-xs">
                     <span className="material-symbols-outlined text-[18px]">
@@ -319,9 +321,9 @@ const AcademicDetail = ({
                 <div className="bg-white rounded-xl p-3.5 border border-slate-200/70 shadow-xs">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-2xl sm:text-3xl font-bold text-slate-900">
-                      {seatCount > 0 ? toBengaliDigits(seatCount) : "উন্মুক্ত"}
+                      {seatCount > 0 ? (isRTL ? seatCount : toBengaliDigits(seatCount)) : t("openSeats", "উন্মুক্ত")}
                     </span>
-                    <span className="text-xs text-slate-500 font-medium">টি আসন</span>
+                    <span className="text-xs text-slate-500 font-medium">{t("seatsUnit", "টি আসন")}</span>
                   </div>
 
                   {seatCount > 0 && (
@@ -334,9 +336,9 @@ const AcademicDetail = ({
                         />
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2 font-medium">
-                        <span>{toBengaliDigits(studentCount)} জন ভর্তি</span>
+                        <span>{isRTL ? `${studentCount} ${t("enrolledPrefix", "জন ভর্তি")}` : `${toBengaliDigits(studentCount)} জন ভর্তি`}</span>
                         <span className="text-primary font-bold">
-                          {toBengaliDigits(remainingSeats)}টি আসন খালি
+                          {isRTL ? `${remainingSeats} ${t("vacantSuffix", "টি আসন খালি")}` : `${toBengaliDigits(remainingSeats)}টি আসন খালি`}
                         </span>
                       </div>
                     </>
@@ -348,7 +350,7 @@ const AcademicDetail = ({
               <div className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-                    অধ্যয়নরত ছাত্র সংখ্যা
+                    {t("enrolledStudents", "অধ্যয়নরত ছাত্র সংখ্যা")}
                   </span>
                   <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/70 text-primary flex items-center justify-center shadow-xs">
                     <span className="material-symbols-outlined text-[18px]">groups</span>
@@ -358,12 +360,12 @@ const AcademicDetail = ({
                 <div className="bg-white rounded-xl p-3.5 border border-slate-200/70 shadow-xs">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">
-                      {toBengaliDigits(studentCount)}
+                      {isRTL ? studentCount : toBengaliDigits(studentCount)}
                     </span>
-                    <span className="text-xs text-slate-500 font-medium">জন শিক্ষার্থী</span>
+                    <span className="text-xs text-slate-500 font-medium">{t("studentsUnit", "জন শিক্ষার্থী")}</span>
                   </div>
                   <p className="text-xs text-slate-500 mt-1">
-                    {derivedLevel} বিভাগ (চলতি শিক্ষাবর্ষ)
+                    {derivedLevel} ({t("currentSession", "চলতি শিক্ষাবর্ষ")})
                   </p>
                 </div>
               </div>
@@ -373,7 +375,7 @@ const AcademicDetail = ({
                 <div className="bg-[#f1f3ff] rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col gap-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-                      তথ্য হালনাগাদ
+                      {t("lastUpdated", "তথ্য হালনাগাদ")}
                     </span>
                     <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/70 text-slate-500 flex items-center justify-center shadow-xs">
                       <span className="material-symbols-outlined text-[18px]">history</span>
@@ -395,17 +397,17 @@ const AcademicDetail = ({
               {/* Admission CTA Box */}
               <div className="bg-emerald-50 rounded-2xl border border-emerald-200/80 p-5 shadow-xs flex flex-col gap-3">
                 <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">
-                  ভর্তি সংক্রান্ত
+                  {t("admissionRelated", "ভর্তি সংক্রান্ত")}
                 </span>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  {className} জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।
+                  {isRTL ? t("admissionCtaDesc", "এই জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।") : `${className} জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।`}
                 </p>
                 <Link
-                  to="/admission"
+                  to={localizedPath("/admission")}
                   className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary/95 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors active:scale-98"
                 >
-                  <span>ভর্তি আবেদন</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <span>{t("applyAdmission", "ভর্তি আবেদন")}</span>
+                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
                 </Link>
               </div>
             </div>
@@ -417,18 +419,18 @@ const AcademicDetail = ({
               <div className="flex items-center justify-between gap-3 mb-6">
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-                    অন্যান্য একাডেমিক ক্লাসসমূহ
+                    {t("otherClassesTitle", "অন্যান্য একাডেমিক ক্লাসসমূহ")}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500">
-                    জামিয়া হুসাইনিয়া মাদ্রাসার অন্যান্য চলমান জামাত ও কোর্সসমূহ
+                    {t("otherClassesDesc", "জামিয়া হুসাইনিয়া মাদ্রাসার অন্যান্য চলমান জামাত ও কোর্সসমূহ")}
                   </p>
                 </div>
                 <Link
                   className="hidden sm:inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline"
-                  to="/academic"
+                  to={localizedPath("/academic")}
                 >
-                  <span>সকল বিভাগ দেখুন</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <span>{t("viewAllDepts", "সকল বিভাগ দেখুন")}</span>
+                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
                 </Link>
               </div>
 
@@ -444,7 +446,7 @@ const AcademicDetail = ({
                           {item.level || getCategoryForClass(item.class_name)}
                         </span>
                         <span className="text-[11px] text-slate-500 font-medium">
-                          {toBengaliDigits(item.student_count || 0)} জন ছাত্র
+                          {isRTL ? `${item.student_count || 0} ${t("studentsCountUnit", "জন ছাত্র")}` : `${toBengaliDigits(item.student_count || 0)} জন ছাত্র`}
                         </span>
                       </div>
 
@@ -459,10 +461,10 @@ const AcademicDetail = ({
                     <div className="mt-4 pt-3 border-t border-slate-200/70">
                       <Link
                         className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white hover:bg-primary hover:text-white text-primary text-xs font-semibold border border-slate-200/80 shadow-xs transition-colors active:scale-98"
-                        to={`/academic/${item.id}`}
+                        to={localizedPath(`/academic/${item.id}`)}
                       >
-                        <span>বিস্তারিত দেখুন</span>
-                        <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                        <span>{t("viewDetails", "বিস্তারিত দেখুন")}</span>
+                        <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
                       </Link>
                     </div>
                   </div>

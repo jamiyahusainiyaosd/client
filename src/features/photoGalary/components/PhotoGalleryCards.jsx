@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const PhotoGalleryCards = ({
   items = [],
@@ -7,6 +8,7 @@ const PhotoGalleryCards = ({
   onOpenLightbox,
   isLoading = false
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   if (isLoading) {
     return (
       <div
@@ -44,8 +46,8 @@ const PhotoGalleryCards = ({
         <div className="w-14 h-14 rounded-2xl bg-[#f1f3ff] text-primary flex items-center justify-center mx-auto mb-3 shadow-xs">
           <span className="material-symbols-outlined text-[30px]">image_not_supported</span>
         </div>
-        <h3 className="font-headline-sm text-lg font-bold text-slate-900">কোনো ছবি পাওয়া যায়নি</h3>
-        <p className="text-secondary text-sm mt-1">অনুগ্রহ করে অন্য কোনো বিভাগ নির্বাচন করুন।</p>
+        <h3 className="font-headline-sm text-lg font-bold text-slate-900">{t("noPhotosFound", "কোনো ছবি পাওয়া যায়নি")}</h3>
+        <p className="text-secondary text-sm mt-1">{t("selectOtherCategory", "অনুগ্রহ করে অন্য কোনো বিভাগ নির্বাচন করুন।")}</p>
       </div>
     );
   }
@@ -87,7 +89,7 @@ const PhotoGalleryCards = ({
                     onOpenLightbox && onOpenLightbox(item.id);
                   }}
                   type="button"
-                  aria-label="বড় করে দেখুন"
+                  aria-label={t("viewFull", "বড় করে দেখুন")}
                 >
                   <span className="material-symbols-outlined text-[20px]">fullscreen</span>
                 </button>
@@ -117,14 +119,14 @@ const PhotoGalleryCards = ({
           <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-secondary font-label-sm text-xs">
             <span className="flex items-center gap-1.5 text-slate-500 font-medium">
               <span className="material-symbols-outlined text-[16px] text-primary">{item.icon || "photo_camera"}</span>
-              {item.tag || "প্রাঙ্গণ দৃশ্য"}
+              {item.tag || t("campusView", "প্রাঙ্গণ দৃশ্য")}
             </span>
             <button
               className="text-primary hover:underline flex items-center gap-1 cursor-pointer font-bold"
               onClick={() => onOpenLightbox && onOpenLightbox(item.id)}
               type="button"
             >
-              বড় করে দেখুন <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              {t("viewFull", "বড় করে দেখুন")} <span className={`material-symbols-outlined text-[15px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
             </button>
           </div>
         </div>

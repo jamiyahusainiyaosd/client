@@ -14,5 +14,21 @@
   "catNational": "الأوائل على مستوى البلاد",
   "catDivision": "الأوائل على مستوى الإقليم",
   "catDistrict": "الأوائل على مستوى المديرية",
-  "catMadrasa": "الامتحان الداخلي بالمدرسة"
+  "catMadrasa": "الامتحان الداخلي بالمدرسة",
+  "labelNational": "التفوق الوطني",
+  "labelDivision": "التفوق الإقليمي",
+  "labelDistrict": "تفوق المديرية",
+  "labelMadrasa": "التفوق السنوي",
+  "labelTop": "أعلى تفوق",
+  "defaultYear": "2026",
+  "defaultAddress": "شايستاجنج، حبيب جنج",
+  "detailsBtn": "التفاصيل",
+  "closeBtn": "إغلاق",
+  "academicYearPrefix": "العام الدراسي:",
+  "examAndBoard": "الامتحان والمجلس التعليمي",
+  "resultOrGrade": "النتيجة / التقدير",
+  "defaultScore": "ممتاز (درجة الشرف)",
+  "rollNumber": "رقم الجلوس",
+  "guardianName": "اسم الأب / ولي الأمر",
+  "quoteTitle": "مشاعر ونصيحة الطالب المتفوق:"
 }

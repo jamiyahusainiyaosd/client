@@ -6,6 +6,7 @@ import boardingService from "../services/boarding.services";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
 import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBengaliNumber = (num) => {
   const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -15,6 +16,7 @@ const toBengaliNumber = (num) => {
 const ITEMS_PER_PAGE = 8;
 
 const BoardingRulesList = () => {
+  const { t, isRTL } = useTranslation("boarding");
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
@@ -70,15 +72,15 @@ const BoardingRulesList = () => {
     return rawList.map((item) => ({
       id: item.rule_number || item.id,
       category: item.category,
-      categoryLabel: item.category_label || item.category || "সাধারণ আচরণ",
+      categoryLabel: item.category_label || item.category || t("defaultCategory", "সাধারণ আচরণ"),
       rule: item.rule_text,
-      importance: item.importance || "বাধ্যতামূলক",
+      importance: item.importance || t("defaultImportance", "বাধ্যতামূলক"),
     }));
-  }, [apiRules]);
+  }, [apiRules, t]);
 
   // Dynamically extract categories from rules
   const categories = useMemo(() => {
-    const cats = [{ id: "all", label: "সকল নীতিমালা" }];
+    const cats = [{ id: "all", label: t("allRules", "সকল নীতিমালা") }];
     const seen = new Set();
     rules.forEach((r) => {
       if (r.category && !seen.has(r.category)) {
@@ -176,20 +178,20 @@ const BoardingRulesList = () => {
           <div className="text-center flex flex-col items-center">
             <div className="h-10"></div>
             <div className="w-32 border-t border-slate-500 mb-1"></div>
-            <p className="font-semibold text-slate-800">নাজেমে দারুল ইক্বামাহ</p>
-            <p className="text-[7.5pt] text-slate-500">ছাত্রাবাস সুপার</p>
+            <p className="font-semibold text-slate-800">{t("wardenTitle", "নাজেমে দারুল ইক্বামাহ")}</p>
+            <p className="text-[7.5pt] text-slate-500">{t("wardenSubtitle", "ছাত্রাবাস সুপার")}</p>
           </div>
           <div className="text-center flex flex-col items-center">
             <div className="h-10 flex items-end justify-center mb-0.5">
               <img
                 src="/signature_transparent.webp"
-                alt="মুহতামিমের স্বাক্ষর"
+                alt={t("muhtamimSignatureAlt", "মুহতামিমের স্বাক্ষর")}
                 className="h-9 w-auto object-contain"
               />
             </div>
             <div className="w-32 border-t border-slate-500 mb-1"></div>
-            <p className="font-bold text-slate-900">মুহতামিম</p>
-            <p className="text-[7.5pt] text-slate-500">জামিয়া হুসাইনিয়া মাদরাসা</p>
+            <p className="font-bold text-slate-900">{t("muhtamimTitle", "মুহতামিম")}</p>
+            <p className="text-[7.5pt] text-slate-500">{t("madrasaName", "জামিয়া হুসাইনিয়া মাদরাসা")}</p>
           </div>
         </div>
       </div>
@@ -235,7 +237,7 @@ const BoardingRulesList = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="নীতিমালা খুঁজুন..."
+              placeholder={t("searchPlaceholder", "নীতিমালা খুঁজুন...")}
               className="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200/80 bg-white placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-2xs"
             />
           </div>
@@ -244,18 +246,18 @@ const BoardingRulesList = () => {
         {/* Rules Count & Note */}
         <div className="flex items-center justify-between text-xs text-slate-500 px-1">
           <span>
-            প্রদর্শিত হচ্ছে:{" "}
+            {t("showingPrefix", "প্রদর্শিত হচ্ছে:")}{" "}
             <strong className="text-slate-800 font-bold">
-              {toBengaliNumber(filteredRules.length)}টি
+              {isRTL ? filteredRules.length : `${toBengaliNumber(filteredRules.length)}টি`}
             </strong>{" "}
-            নীতিমালা
+            {t("rulesSuffix", "নীতিমালা")}
           </span>
           {searchQuery && (
             <button
               onClick={() => handleSearchChange("")}
               className="text-primary hover:underline font-semibold cursor-pointer"
             >
-              সার্চ মুছুন
+              {t("clearSearch", "সার্চ মুছুন")}
             </button>
           )}
         </div>
@@ -325,7 +327,7 @@ const BoardingRulesList = () => {
                           : "bg-white text-slate-900 border border-slate-200/80"
                       }`}
                     >
-                      {toBengaliNumber(globalIndex)}
+                      {isRTL ? globalIndex : toBengaliNumber(globalIndex)}
                     </div>
 
                     {/* Rule Content */}
@@ -358,10 +360,10 @@ const BoardingRulesList = () => {
           <div className="p-8 text-center bg-[#f1f3ff] rounded-2xl border border-slate-200/80 shadow-xs">
             <AlertCircle className="w-8 h-8 text-slate-400 mx-auto mb-2" />
             <p className="text-sm font-semibold text-slate-700">
-              কোনো নীতিমালা পাওয়া যায়নি
+              {t("noRulesFound", "কোনো নীতিমালা পাওয়া যায়নি")}
             </p>
             <p className="text-xs text-slate-500 mt-1">
-              অনুগ্রহ করে অন্য কি-ওয়ার্ড দিয়ে সার্চ করুন।
+              {t("noRulesHint", "অনুগ্রহ করে অন্য কি-ওয়ার্ড দিয়ে সার্চ করুন।")}
             </p>
           </div>
         )}

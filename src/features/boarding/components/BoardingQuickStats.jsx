@@ -1,6 +1,7 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import boardingService from "../services/boarding.services";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBengaliNumber = (num) => {
   const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -8,6 +9,7 @@ const toBengaliNumber = (num) => {
 };
 
 const BoardingQuickStats = () => {
+  const { t, isRTL } = useTranslation("boarding");
   const { data: apiRules } = useQuery({
     queryKey: ["boardingRules", "all"],
     queryFn: () => boardingService.getAllRules("all"),
@@ -26,27 +28,27 @@ const BoardingQuickStats = () => {
 
   const stats = [
     {
-      number: `${toBengaliNumber(totalRules)}+`,
-      label: "মোট আবাসিক নীতিমালা",
-      desc: "কর্তৃপক্ষ কর্তৃক জারিকৃত সক্রিয় বিধিমালা",
+      number: `${isRTL ? totalRules : toBengaliNumber(totalRules)}+`,
+      label: t("stat1Label", "মোট আবাসিক নীতিমালা"),
+      desc: t("stat1Desc", "কর্তৃপক্ষ কর্তৃক জারিকৃত সক্রিয় বিধিমালা"),
       icon: "verified_user",
     },
     {
-      number: `${toBengaliNumber(categoryCount)}টি`,
-      label: "শৃঙ্খলা বিভাগ",
-      desc: "সাধারণ, মেস, নামাজ, ছুটি ও বিশেষ নিষেধ",
+      number: isRTL ? `${categoryCount}` : `${toBengaliNumber(categoryCount)}টি`,
+      label: t("stat2Label", "শৃঙ্খলা বিভাগ"),
+      desc: t("stat2Desc", "সাধারণ, মেস, নামাজ, ছুটি ও বিশেষ নিষেধ"),
       icon: "category",
     },
     {
-      number: "২৪ ঘণ্টা",
-      label: "সুন্নতি অনুশাসন",
-      desc: "তাকবীরে উলা ও নৈশ তাকরারের পাবন্দি",
+      number: t("stat3Number", "২৪ ঘণ্টা"),
+      label: t("stat3Label", "সুন্নতি অনুশাসন"),
+      desc: t("stat3Desc", "তাকবীরে উলা ও নৈশ তাকরারের পাবন্দি"),
       icon: "schedule",
     },
     {
-      number: "১০০%",
-      label: "নিরাপদ পরিবেশ",
-      desc: "পরিপূর্ণ সিসিটিভি ও নিগরান তত্ত্বাবধান",
+      number: t("stat4Number", "১০০%"),
+      label: t("stat4Label", "নিরাপদ পরিবেশ"),
+      desc: t("stat4Desc", "পরিপূর্ণ সিসিটিভি ও নিগরান তত্ত্বাবধান"),
       icon: "shield",
     },
   ];

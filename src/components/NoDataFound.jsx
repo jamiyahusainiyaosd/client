@@ -1,4 +1,8 @@
+import { useTranslation } from "../locales/i18n";
+
 const NoDataFound = () => {
+  const { t } = useTranslation("common");
+
   return (
     <div className="flex items-center justify-center min-h-[47.5vh] px-4">
       <div className="flex flex-col items-center gap-5 text-center max-w-sm">
@@ -25,10 +29,10 @@ const NoDataFound = () => {
         {/* Text */}
         <div className="space-y-1.5">
           <h3 className="text-base font-semibold text-slate-700 ">
-            কোনো তথ্য পাওয়া যায়নি
+            {t("noDataTitle", "কোনো তথ্য পাওয়া যায়নি")}
           </h3>
           <p className="text-sm text-slate-400  leading-relaxed">
-            এই মুহূর্তে প্রদর্শনের জন্য কোনো ডেটা উপলব্ধ নেই।
+            {t("noDataDesc", "এই মুহূর্তে প্রদর্শনের জন্য কোনো ডেটা উপলব্ধ নেই।")}
           </p>
         </div>
       </div>

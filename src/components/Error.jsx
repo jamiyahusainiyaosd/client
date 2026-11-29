@@ -1,4 +1,8 @@
+import { useTranslation } from "../locales/i18n";
+
 const Error = ({ errorMessage }) => {
+  const { t } = useTranslation("common");
+
   return (
     <div className="flex items-center justify-center min-h-[47.5vh] px-4">
       <div className="flex flex-col items-center gap-5 text-center max-w-sm">
@@ -25,7 +29,7 @@ const Error = ({ errorMessage }) => {
         {/* Text */}
         <div className="space-y-1.5">
           <h3 className="text-base font-semibold text-slate-700 ">
-            কিছু একটা সমস্যা হয়েছে
+            {t("errorTitle", "কিছু একটা সমস্যা হয়েছে")}
           </h3>
           {errorMessage && (
             <p className="text-sm text-red-500  leading-relaxed">
@@ -39,7 +43,7 @@ const Error = ({ errorMessage }) => {
           onClick={() => window.location.reload()}
           className="text-xs text-slate-400  hover:text-emerald-600  transition-colors underline underline-offset-2"
         >
-          পুনরায় চেষ্টা করুন
+          {t("tryAgain", "পুনরায় চেষ্টা করুন")}
         </button>
       </div>
     </div>

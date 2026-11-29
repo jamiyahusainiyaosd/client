@@ -1,6 +1,7 @@
 import React from "react";
 import { useSearchParams } from "react-router-dom";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { useTranslation } from "../locales/i18n";
 
 const toBengaliNumber = (num) => {
   const bengaliDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -26,6 +27,7 @@ const Pagination = ({
   extraNote = "",
   syncUrl = true,
 }) => {
+  const { t, isRTL } = useTranslation("common");
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "", 10);
   const activePage = Math.max(1, Number(page ?? currentPage ?? (isNaN(urlPage) ? 1 : urlPage)));
@@ -101,19 +103,19 @@ const Pagination = ({
       {/* Left count */}
       {showDetails && (
         <div className="font-body-sm text-body-sm text-secondary">
-          Showing{" "}
+          {t("showing", "Showing")}{" "}
           <span className="font-semibold text-on-surface font-mono">
-            {useBengaliDigits ? toBengaliNumber(start) : start}
+            {useBengaliDigits && !isRTL ? toBengaliNumber(start) : start}
           </span>{" "}
-          to{" "}
+          {t("to", "to")}{" "}
           <span className="font-semibold text-on-surface font-mono">
-            {useBengaliDigits ? toBengaliNumber(end) : end}
+            {useBengaliDigits && !isRTL ? toBengaliNumber(end) : end}
           </span>{" "}
-          of{" "}
+          {t("of", "of")}{" "}
           <span className="font-semibold text-on-surface font-mono">
-            {useBengaliDigits ? toBengaliNumber(count || end) : count || end}
+            {useBengaliDigits && !isRTL ? toBengaliNumber(count || end) : count || end}
           </span>{" "}
-          results
+          {t("results", "results")}
           {extraNote ? ` ${extraNote}` : ""}
         </div>
       )}
@@ -123,12 +125,12 @@ const Pagination = ({
         {/* Previous button */}
         <button
           type="button"
-          aria-label="Previous Page"
+          aria-label={t("previousPage", "Previous Page")}
           disabled={activePage <= 1}
           onClick={() => handlePageClick(activePage - 1)}
           className="w-9 h-9 rounded-lg bg-surface-container-low text-secondary flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
-          <FiChevronLeft size={16} />
+          {isRTL ? <FiChevronRight size={16} /> : <FiChevronLeft size={16} />}
         </button>
 
         {/* Page buttons */}
@@ -156,7 +158,7 @@ const Pagination = ({
                   : "bg-surface-container-low text-on-surface hover:bg-surface-container"
               }`}
             >
-              {useBengaliDigits ? toBengaliNumber(p) : p}
+              {useBengaliDigits && !isRTL ? toBengaliNumber(p) : p}
             </button>
           );
         })}
@@ -164,12 +166,12 @@ const Pagination = ({
         {/* Next button */}
         <button
           type="button"
-          aria-label="Next Page"
+          aria-label={t("nextPage", "Next Page")}
           disabled={activePage >= calculatedTotalPages}
           onClick={() => handlePageClick(activePage + 1)}
           className="w-9 h-9 rounded-lg bg-surface-container-low text-secondary flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
-          <FiChevronRight size={16} />
+          {isRTL ? <FiChevronLeft size={16} /> : <FiChevronRight size={16} />}
         </button>
       </div>
     </div>

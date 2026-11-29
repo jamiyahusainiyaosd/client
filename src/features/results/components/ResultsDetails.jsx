@@ -11,9 +11,11 @@ import {
 } from "../utils/resultsUtils";
 import { getAcademicYear } from "../../../utils/academicYear";
 import { SkeletonDetailPage } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const ResultsDetails = () => {
   const { id } = useParams();
+  const { t, isRTL, localizedPath } = useTranslation("results");
 
   const [currentZoom, setCurrentZoom] = useState(1);
   const [copied, setCopied] = useState(false);
@@ -80,7 +82,7 @@ const ResultsDetails = () => {
     const formattedDate =
       apiData.resultCreatedAt || apiData.latest_update
         ? Time(apiData.latest_update || apiData.resultCreatedAt)
-        : "সম্প্রতি প্রকাশিত";
+        : t("recentlyPublished", "সম্প্রতি প্রকাশিত");
 
     return {
       ...dynamicMeta,
@@ -232,19 +234,19 @@ const ResultsDetails = () => {
             assignment_late
           </span>
           <h2 className="text-xl font-bold text-slate-800 mb-2">
-            ফলাফল পাওয়া যায়নি
+            {t("notFoundTitle", "ফলাফল পাওয়া যায়নি")}
           </h2>
           <p className="text-slate-500 text-sm mb-4">
-            এই জামাতের ফলাফল এখনো প্রকাশিত হয়নি বা লিঙ্কটি সঠিক নয়।
+            {t("notFoundDesc", "এই জামাতের ফলাফল এখনো প্রকাশিত হয়নি বা লিঙ্কটি সঠিক নয়।")}
           </p>
           <Link
-            to="/results"
+            to={localizedPath("/results")}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-container transition-colors"
           >
-            <span className="material-symbols-outlined text-[18px]">
+            <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
               arrow_back
             </span>
-            <span>ফলাফল তালিকায় ফিরে যান</span>
+            <span>{t("backToResultsList", "ফলাফল তালিকায় ফিরে যান")}</span>
           </Link>
         </div>
       </div>
@@ -309,20 +311,20 @@ const ResultsDetails = () => {
             className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 mb-4 sm:mb-5 flex-wrap"
           >
             <Link
-              to="/"
+              to={localizedPath("/")}
               className="hover:text-primary transition-colors flex items-center gap-1 font-medium"
             >
               <span className="material-symbols-outlined text-[16px]">
                 home
               </span>
-              <span>হোম</span>
+              <span>{t("home", "হোম")}</span>
             </Link>
             <span className="text-slate-400">/</span>
             <Link
-              to="/results"
+              to={localizedPath("/results")}
               className="hover:text-primary transition-colors font-medium"
             >
-              ফলাফল তালিকা
+              {t("resultsListBreadcrumb", "ফলাফল তালিকা")}
             </Link>
             <span className="text-slate-400">/</span>
             <span className="text-slate-900 font-bold truncate max-w-[200px] sm:max-w-none">
@@ -343,13 +345,13 @@ const ResultsDetails = () => {
             </div>
 
             <Link
-              to="/results"
+              to={localizedPath("/results")}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200/80 transition-colors shadow-xs shrink-0 self-start sm:self-center"
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
                 arrow_back
               </span>
-              <span>ফলাফল তালিকায় ফিরে যান</span>
+              <span>{t("backToResultsList", "ফলাফল তালিকায় ফিরে যান")}</span>
             </Link>
           </div>
 
@@ -376,7 +378,7 @@ const ResultsDetails = () => {
                       <span className="material-symbols-outlined text-[16px] text-primary">
                         calendar_today
                       </span>
-                      <span>প্রকাশ: {item.publishDate}</span>
+                      <span>{t("publishedPrefix", "প্রকাশ:")} {item.publishDate}</span>
                     </span>
                     <span className="hidden sm:inline text-slate-300">•</span>
                     <span className="flex items-center gap-1">
@@ -399,7 +401,7 @@ const ResultsDetails = () => {
                   <span className="material-symbols-outlined text-[18px]">
                     print
                   </span>
-                  <span>প্রিন্ট</span>
+                  <span>{t("printBtn", "প্রিন্ট")}</span>
                 </button>
 
                 <button
@@ -411,7 +413,7 @@ const ResultsDetails = () => {
                   <span className="material-symbols-outlined text-[18px]">
                     {copied ? "check" : "share"}
                   </span>
-                  <span>{copied ? "কপি হয়েছে" : "শেয়ার"}</span>
+                  <span>{copied ? t("copiedBtn", "কপি হয়েছে") : t("shareBtn", "শেয়ার")}</span>
                 </button>
 
                 <button
@@ -427,7 +429,7 @@ const ResultsDetails = () => {
                   <span className="material-symbols-outlined text-[18px]">
                     download
                   </span>
-                  <span>মার্কশীট ডাউনলোড</span>
+                  <span>{t("downloadMarksheet", "মার্কশীট ডাউনলোড")}</span>
                 </button>
               </div>
             </div>
@@ -443,10 +445,10 @@ const ResultsDetails = () => {
               </div>
               <div className="min-w-0">
                 <p className="text-xs text-slate-500 truncate">
-                  মোট পরীক্ষার্থী
+                  {t("totalExaminees", "মোট পরীক্ষার্থী")}
                 </p>
                 <p className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                  {toBengaliDigits(item.totalStudents)} জন
+                  {isRTL ? `${item.totalStudents}${t("personsSuffix", " জন")}` : `${toBengaliDigits(item.totalStudents)} জন`}
                 </p>
               </div>
             </div>
@@ -459,10 +461,10 @@ const ResultsDetails = () => {
               </div>
               <div className="min-w-0">
                 <p className="text-xs text-slate-500 truncate">
-                  উত্তীর্ণ ছাত্র
+                  {t("passedStudents", "উত্তীর্ণ ছাত্র")}
                 </p>
                 <p className="text-base sm:text-lg font-bold text-emerald-800 mt-0.5">
-                  {toBengaliDigits(item.passedStudents)} জন সফল
+                  {isRTL ? `${item.passedStudents}${t("passedSuffix", " জন সফল")}` : `${toBengaliDigits(item.passedStudents)} জন সফল`}
                 </p>
               </div>
             </div>
@@ -474,9 +476,9 @@ const ResultsDetails = () => {
                 </span>
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-slate-500 truncate">পাসের হার</p>
+                <p className="text-xs text-slate-500 truncate">{t("passRateLabel", "পাসের হার")}</p>
                 <p className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                  {toBengaliDigits(item.passRate)}
+                  {isRTL ? item.passRate : toBengaliDigits(item.passRate)}
                 </p>
               </div>
             </div>
@@ -488,7 +490,7 @@ const ResultsDetails = () => {
                 </span>
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-slate-500 truncate">সনদ স্ট্যাটাস</p>
+                <p className="text-xs text-slate-500 truncate">{t("certStatusLabel", "সনদ স্ট্যাটাস")}</p>
                 <p className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
                   {item.certificateStatus}
                 </p>
@@ -514,7 +516,7 @@ const ResultsDetails = () => {
                       description
                     </span>
                     <span className="text-sm font-bold text-slate-900">
-                      অফিসিয়াল একাডেমিক মার্কশীট পত্র
+                      {t("officialMarksheetTitle", "অফিসিয়াল একাডেমিক মার্কশীট পত্র")}
                     </span>
                   </div>
 
@@ -534,11 +536,11 @@ const ResultsDetails = () => {
                     <button
                       type="button"
                       onClick={handleResetZoom}
-                      title="রিসেট জুম"
+                      title={t("resetZoomTitle", "রিসেট জুম")}
                       className="text-xs font-bold text-slate-700 px-2 py-1 bg-white border border-slate-200/80 rounded-lg min-w-[48px] text-center shadow-xs"
                       id="zoomLevel"
                     >
-                      {toBengaliDigits(Math.round(currentZoom * 100))}%
+                      {isRTL ? Math.round(currentZoom * 100) : toBengaliDigits(Math.round(currentZoom * 100))}%
                     </button>
                     <button
                       type="button"
@@ -561,7 +563,7 @@ const ResultsDetails = () => {
                       <span className="material-symbols-outlined text-[16px]">
                         fullscreen
                       </span>
-                      <span className="hidden sm:inline">পূর্ণস্ক্রিন</span>
+                      <span className="hidden sm:inline">{t("fullscreenBtn", "পূর্ণস্ক্রিন")}</span>
                     </button>
                   </div>
                 </div>
@@ -570,7 +572,7 @@ const ResultsDetails = () => {
                 {imageList.length > 1 && (
                   <div className="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-white/60 border-b border-slate-200/70 overflow-x-auto no-print">
                     <span className="text-xs text-slate-500 font-semibold shrink-0">
-                      পৃষ্ঠা নির্বাচন:
+                      {t("selectPageLabel", "পৃষ্ঠা নির্বাচন:")}
                     </span>
                     {imageList.map((_, idx) => (
                       <button
@@ -582,7 +584,7 @@ const ResultsDetails = () => {
                             : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/70"
                           }`}
                       >
-                        পৃষ্ঠা {toBengaliDigits(idx + 1)}
+                        {t("pagePrefix", "পৃষ্ঠা")} {isRTL ? idx + 1 : toBengaliDigits(idx + 1)}
                       </button>
                     ))}
                   </div>
@@ -608,7 +610,7 @@ const ResultsDetails = () => {
                       <span className="material-symbols-outlined text-[14px]">
                         verified
                       </span>
-                      <span>ভেরিফাইড কপি</span>
+                      <span>{t("verifiedCopy", "ভেরিফাইড কপি")}</span>
                     </div>
 
                     {/* Marksheet Image or Dynamic Placeholder */}
@@ -636,12 +638,10 @@ const ResultsDetails = () => {
                           {item.examSession}
                         </p>
                         <div className="mt-4 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
-                          ✓ ফলাফল কেন্দ্রীয় দপ্তরে সংরক্ষিত ও অনুমোদিত
+                          {t("savedInCentralOffice", "✓ ফলাফল কেন্দ্রীয় দপ্তরে সংরক্ষিত ও অনুমোদিত")}
                         </div>
                         <p className="text-xs text-slate-500 mt-4 leading-relaxed max-w-md">
-                          উক্ত জামাতের রেজাল্ট শীটের ডিজিটাল ইলেকট্রনিক কপি
-                          বর্তমানে প্রক্রিয়াধীন রয়েছে। মূল সনদ ও গ্রেডশীটের জন্য
-                          মাদ্রাসার প্রধান অফিসে সরাসরি যোগাযোগ করুন।
+                          {t("digitalCopyPendingDesc", "উক্ত জামাতের রেজাল্ট শীটের ডিজিটাল ইলেকট্রনিক কপি বর্তমানে প্রক্রিয়াধীন রয়েছে। মূল সনদ ও গ্রেডশীটের জন্য মাদ্রাসার প্রধান অফিসে সরাসরি যোগাযোগ করুন।")}
                         </p>
                       </div>
                     )}
@@ -653,14 +653,14 @@ const ResultsDetails = () => {
                           lock
                         </span>
                         <span>
-                          ডিজিটাল ট্র্যাকিং আইডি:{" "}
+                          {t("trackingIdLabel", "ডিজিটাল ট্র্যাকিং আইডি:")}{" "}
                           <strong className="text-slate-800">
                             JH-2026-{String(item.id || "001").slice(0, 8)}
                           </strong>
                         </span>
                       </span>
                       <span className="font-semibold text-primary">
-                        জামিয়া হুসাইনিয়া
+                        {t("madrasaShort", "জামিয়া হুসাইনিয়া")}
                       </span>
                     </div>
                   </div>
@@ -669,8 +669,7 @@ const ResultsDetails = () => {
                 {/* Marksheet Bottom Info Bar */}
                 <div className="bg-white px-4 sm:px-5 py-3.5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
                   <p className="text-xs text-slate-600 text-center sm:text-left">
-                    কোনো কারণে রেজাল্ট বুঝতে সমস্যা হলে বা পিডিএফ কপি পেতে নিচের
-                    বাটনটি ব্যবহার করুন।
+                    {t("pdfHelpText", "কোনো কারণে রেজাল্ট বুঝতে সমস্যা হলে বা পিডিএফ কপি পেতে নিচের বাটনটি ব্যবহার করুন।")}
                   </p>
                   <button
                     type="button"
@@ -685,7 +684,7 @@ const ResultsDetails = () => {
                     <span className="material-symbols-outlined text-[16px]">
                       file_download
                     </span>
-                    <span>পিডিএফ সংগ্রহ</span>
+                    <span>{t("collectPdf", "পিডিএফ সংগ্রহ")}</span>
                   </button>
                 </div>
               </div>
@@ -702,7 +701,7 @@ const ResultsDetails = () => {
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-slate-900">
-                    পরীক্ষার বিষয় ও পাঠ্যক্রম
+                    {t("examSubjectsTitle", "পরীক্ষার বিষয় ও পাঠ্যক্রম")}
                   </h3>
                 </div>
 
@@ -739,7 +738,7 @@ const ResultsDetails = () => {
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-slate-900">
-                    অফিসিয়াল গ্রেডিং স্কেল
+                    {t("gradingScaleTitle", "অফিসিয়াল গ্রেডিং স্কেল")}
                   </h3>
                 </div>
 
@@ -750,11 +749,11 @@ const ResultsDetails = () => {
                         A+
                       </span>
                       <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-1.5 py-0.5 rounded">
-                        মুমতাজ
+                        {t("gradeMumtaz", "মুমতাজ")}
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      ৮০% — ১০০%
+                      {isRTL ? "80% — 100%" : "৮০% — ১০০%"}
                     </span>
                   </div>
 
@@ -764,11 +763,11 @@ const ResultsDetails = () => {
                         A
                       </span>
                       <span className="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">
-                        জায়্যিদ জিদ্দান
+                        {t("gradeJayyidJiddan", "জায়্যিদ জিদ্দান")}
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      ৭০% — ৭৯%
+                      {isRTL ? "70% — 79%" : "৭০% — ৭৯%"}
                     </span>
                   </div>
 
@@ -778,11 +777,11 @@ const ResultsDetails = () => {
                         B
                       </span>
                       <span className="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">
-                        জায়্যিদ
+                        {t("gradeJayyid", "জায়্যিদ")}
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      ৬০% — ৬৯%
+                      {isRTL ? "60% — 69%" : "৬০% — ৬৯%"}
                     </span>
                   </div>
 
@@ -792,11 +791,11 @@ const ResultsDetails = () => {
                         C
                       </span>
                       <span className="bg-slate-100 text-slate-600 text-[10px] font-bold px-1.5 py-0.5 rounded">
-                        মাকবুল
+                        {t("gradeMaqbul", "মাকবুল")}
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      ৪০% — ৫৯%
+                      {isRTL ? "40% — 59%" : "৪০% — ৫৯%"}
                     </span>
                   </div>
                 </div>
@@ -811,22 +810,20 @@ const ResultsDetails = () => {
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-slate-900">
-                    পরীক্ষা দপ্তর ও অনুসন্ধান
+                    {t("examOfficeTitle", "পরীক্ষা দপ্তর ও অনুসন্ধান")}
                   </h3>
                 </div>
 
                 <div className="bg-white rounded-xl p-3.5 border border-slate-200/70 text-xs sm:text-sm text-slate-600 leading-relaxed shadow-xs flex flex-col gap-2">
                   <p>
-                    মার্কশীট যাচাই, পুনর্মূল্যায়ন বা অফিসিয়াল সত্যায়িত অনুলিপি
-                    গ্রহণের জন্য মাদ্রাসার কেন্দ্রীয় পরীক্ষা নিয়ন্ত্রক অফিসে
-                    সরাসরি যোগাযোগ করুন।
+                    {t("examOfficeDesc", "মার্কশীট যাচাই, পুনর্মূল্যায়ন বা অফিসিয়াল সত্যায়িত অনুলিপি গ্রহণের জন্য মাদ্রাসার কেন্দ্রীয় পরীক্ষা নিয়ন্ত্রক অফিসে সরাসরি যোগাযোগ করুন।")}
                   </p>
                   <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-primary font-bold">
                     <span className="material-symbols-outlined text-[16px]">
                       call
                     </span>
                     <span>
-                      হেল্পলাইন: {item.helpline || "+880 1751 699909"}
+                      {t("helplineLabel", "হেল্পলাইন:")} {item.helpline || "+880 1751 699909"}
                     </span>
                   </div>
                 </div>

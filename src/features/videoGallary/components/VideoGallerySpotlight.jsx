@@ -1,10 +1,12 @@
 import VideoThumbnail from "./VideoThumbnail";
+import { useTranslation } from "../../../locales/i18n";
 
 const VideoGallerySpotlight = ({
   spotlightVideo,
   onOpenVideoModal,
   onShare
 }) => {
+  const { t } = useTranslation("gallery");
   const defaultVideo = {
     title: "মাসআলার আলোকে দুই রাকাআত নামাজের প্রদর্শনী, নূরানী বিভাগের ছাত্রদের।",
     duration: "০৬:১৬ মিনিট",
@@ -51,7 +53,7 @@ const VideoGallerySpotlight = ({
             {/* Live Duration Pill */}
             <div className="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2 text-white shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-              <span className="font-label-sm text-xs font-semibold">ফিচার্ড ভিডিও</span>
+              <span className="font-label-sm text-xs font-semibold">{t("featuredVideo", "ফিচার্ড ভিডিও")}</span>
             </div>
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg text-white font-label-sm text-xs flex items-center gap-1 font-mono">
               <span className="material-symbols-outlined text-[14px]">schedule</span>
@@ -60,7 +62,7 @@ const VideoGallerySpotlight = ({
 
             {/* Central Play Action Button */}
             <button
-              aria-label="ভিডিও প্লে করুন"
+              aria-label={t("playBtn", "ভিডিও প্লে করুন")}
               className="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300 cursor-pointer"
               type="button"
             >
@@ -87,11 +89,11 @@ const VideoGallerySpotlight = ({
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span className="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm text-xs font-bold shadow-xs">
-                  {video.department || video.badgeText || "নূরানী ও আমলি মশক"}
+                  {video.department || video.badgeText || t("videoNurani", "নূরানী ও আমলি মশক")}
                 </span>
                 <span className="text-secondary font-label-sm text-xs flex items-center gap-1">
                   <span className="material-symbols-outlined text-[15px]">calendar_today</span>
-                  {video.year || "চলতি শিক্ষাবর্ষ"}
+                  {video.year || t("currentYear", "চলতি শিক্ষাবর্ষ")}
                 </span>
               </div>
               <h2 className="font-headline-lg text-xl sm:text-2xl lg:text-3xl text-on-surface font-bold leading-tight mb-3">
@@ -106,10 +108,10 @@ const VideoGallerySpotlight = ({
             <div className="pt-2 border-t border-slate-200/70">
               <div className="flex flex-wrap gap-2 mb-4">
                 <span className="px-3 py-1.5 rounded-xl bg-white text-primary border border-slate-200/70 font-label-sm text-xs font-semibold flex items-center gap-1.5 shadow-xs">
-                  <span className="material-symbols-outlined text-[16px]">verified</span> {video.branch || "নূরানী বিভাগ"}
+                  <span className="material-symbols-outlined text-[16px]">verified</span> {video.branch || t("nuraniDept", "নূরানী বিভাগ")}
                 </span>
                 <span className="px-3 py-1.5 rounded-xl bg-white text-primary border border-slate-200/70 font-label-sm text-xs font-semibold flex items-center gap-1.5 shadow-xs">
-                  <span className="material-symbols-outlined text-[16px]">location_on</span> {video.location || "শায়েস্তাগঞ্জ"}
+                  <span className="material-symbols-outlined text-[16px]">location_on</span> {video.location || t("shaistaganj", "শায়েস্তাগঞ্জ")}
                 </span>
               </div>
 
@@ -120,14 +122,14 @@ const VideoGallerySpotlight = ({
                   type="button"
                 >
                   <span className="material-symbols-outlined text-[20px]">play_circle</span>
-                  <span>ভিডিওটি দেখুন</span>
+                  <span>{t("watchThisVideo", "ভিডিওটি দেখুন")}</span>
                 </button>
                 <button
                   className="bg-white text-slate-700 hover:text-primary border border-slate-200/80 p-2.5 rounded-xl transition-colors cursor-pointer shadow-xs"
                   onClick={() => onShare && onShare(video.title)}
-                  title="লিংক কপি করুন"
+                  title={t("copyLink", "লিংক কপি করুন")}
                   type="button"
-                  aria-label="শেয়ার করুন"
+                  aria-label={t("shareBtn", "শেয়ার করুন")}
                 >
                   <span className="material-symbols-outlined text-[20px]">share</span>
                 </button>

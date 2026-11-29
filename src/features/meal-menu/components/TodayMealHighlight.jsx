@@ -1,5 +1,6 @@
 import React from "react";
 import { Sunrise, Sun, Moon, Calendar, Sparkles } from "lucide-react";
+import { useTranslation } from "../../../locales/i18n";
 
 const getTodayKey = () => {
   const dayIndex = new Date().getDay(); // 0 is Sunday, 6 is Saturday
@@ -16,6 +17,7 @@ const getTodayKey = () => {
 };
 
 const TodayMealHighlight = ({ mealMenus = [] }) => {
+  const { t } = useTranslation("meal");
   const todayKey = getTodayKey();
   const todayMenu = mealMenus.find((m) => m.day_key === todayKey) || mealMenus[0];
 
@@ -31,14 +33,14 @@ const TodayMealHighlight = ({ mealMenus = [] }) => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">আজকের খাবার মেনু</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{t("todayMenuBadge", "আজকের খাবার মেনু")}</span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-slate-800 border border-slate-200 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                লাইভ আপডেট
+                {t("liveUpdate", "লাইভ আপডেট")}
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-              {todayMenu.day_name} — পরিবেশন তালিকা
+              {todayMenu.day_name} {t("servingListSuffix", "— পরিবেশন তালিকা")}
             </h3>
           </div>
         </div>
@@ -57,13 +59,13 @@ const TodayMealHighlight = ({ mealMenus = [] }) => {
         <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center gap-2 text-amber-700 text-xs font-bold mb-2">
             <Sunrise className="w-4 h-4 text-amber-600" />
-            <span>সকালের নাস্তা</span>
+            <span>{t("breakfast", "সকালের নাস্তা")}</span>
           </div>
           <p className="text-sm font-bold text-slate-900 leading-snug">
             {todayMenu.breakfast}
           </p>
           <span className="inline-block mt-2 text-[11px] text-slate-500 font-medium">
-            সময়: সকাল ৭:৩০ – ৮:০০
+            {t("breakfastTime", "সময়: সকাল ৭:৩০ – ৮:০০")}
           </span>
         </div>
 
@@ -71,13 +73,13 @@ const TodayMealHighlight = ({ mealMenus = [] }) => {
         <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center gap-2 text-amber-700 text-xs font-bold mb-2">
             <Sun className="w-4 h-4 text-amber-600" />
-            <span>দুপুরের আহার (প্রধান)</span>
+            <span>{t("lunch", "দুপুরের আহার (প্রধান)")}</span>
           </div>
           <p className="text-sm font-bold text-slate-950 leading-snug">
             {todayMenu.lunch}
           </p>
           <span className="inline-block mt-2 text-[11px] text-slate-500 font-medium">
-            সময়: দুপুর ১:১৫ – ২:০০
+            {t("lunchTime", "সময়: দুপুর ১:১৫ – ২:০০")}
           </span>
         </div>
 
@@ -85,13 +87,13 @@ const TodayMealHighlight = ({ mealMenus = [] }) => {
         <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center gap-2 text-slate-700 text-xs font-bold mb-2">
             <Moon className="w-4 h-4 text-slate-600" />
-            <span>রাতের খাবার</span>
+            <span>{t("dinner", "রাতের খাবার")}</span>
           </div>
           <p className="text-sm font-bold text-slate-900 leading-snug">
             {todayMenu.dinner}
           </p>
           <span className="inline-block mt-2 text-[11px] text-slate-500 font-medium">
-            সময়: রাত ৮:৪৫ – ৯:৩০
+            {t("dinnerTime", "সময়: রাত ৮:৪৫ – ৯:৩০")}
           </span>
         </div>
       </div>

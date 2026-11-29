@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/bengaliUtils";
 import StudentAvatar from "./StudentAvatar";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const FormerStudentCards = ({
   students = [],
@@ -9,6 +10,7 @@ const FormerStudentCards = ({
   onResetFilters,
   isLoading = false,
 }) => {
+  const { t, isRTL } = useTranslation("former");
   if (isLoading) {
     return (
       <div
@@ -55,10 +57,10 @@ const FormerStudentCards = ({
           </span>
         </div>
         <h3 className="font-headline-sm text-lg font-bold text-slate-900">
-          কোন সাবেক ছাত্রের তথ্য মেলেনি
+          {t("noFormerFound", "কোন সাবেক ছাত্রের তথ্য মেলেনি")}
         </h3>
         <p className="text-secondary text-sm mt-1">
-          অনুগ্রহ করে সঠিক নাম, ব্যাচ বা ফোন নম্বর দিয়ে পুনরায় চেষ্টা করুন।
+          {t("noFormerHint", "অনুগ্রহ করে সঠিক নাম, ব্যাচ বা ফোন নম্বর দিয়ে পুনরায় চেষ্টা করুন।")}
         </p>
         <button
           className="mt-5 px-5 py-2.5 bg-primary text-white rounded-xl font-medium text-sm cursor-pointer hover:bg-primary/90 transition-colors shadow-xs"
@@ -66,7 +68,7 @@ const FormerStudentCards = ({
           onClick={onResetFilters}
           type="button"
         >
-          সকল তালিকা প্রদর্শন করুন
+          {t("showAllList", "সকল তালিকা প্রদর্শন করুন")}
         </button>
       </div>
     );
@@ -116,7 +118,7 @@ const FormerStudentCards = ({
 
                 {student.pass_year && (
                   <span className="px-2.5 py-1 rounded-lg bg-white text-primary border border-primary-border/60 text-xs font-semibold shrink-0 shadow-xs">
-                    {passYearBengali}
+                    {isRTL ? student.pass_year : passYearBengali}
                   </span>
                 )}
               </div>
@@ -151,9 +153,9 @@ const FormerStudentCards = ({
                       school
                     </span>
                     <span className="text-body-sm text-xs sm:text-sm text-slate-600">
-                      পাশের সাল:{" "}
+                      {t("passYear", "পাশের সাল")}:{" "}
                       <strong className="text-slate-900 font-semibold">
-                        {passYearBengali || student.pass_year}
+                        {isRTL ? student.pass_year : passYearBengali || student.pass_year}
                       </strong>
                     </span>
                   </div>
@@ -168,8 +170,8 @@ const FormerStudentCards = ({
                 onClick={() => onOpenDetails(student)}
                 type="button"
               >
-                <span>বিস্তারিত তথ্য দেখুন</span>
-                <span className="material-symbols-outlined text-[18px]">
+                <span>{t("viewDetails", "বিস্তারিত তথ্য দেখুন")}</span>
+                <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
                   arrow_forward
                 </span>
               </button>

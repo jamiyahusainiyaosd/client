@@ -1,5 +1,6 @@
 import React from "react";
 import { Coffee, Utensils, MoonStar, Clock, Sparkles } from "lucide-react";
+import { useTranslation } from "../../../locales/i18n";
 
 const getIcon = (iconName, index) => {
   if (index === 0 || iconName === "free_breakfast" || iconName?.includes("breakfast")) {
@@ -18,6 +19,7 @@ const getBadgeStyle = (index) => {
 };
 
 const MealTimingCards = ({ timings = [] }) => {
+  const { t: tr } = useTranslation("meal");
   if (!timings || timings.length === 0) return null;
 
   return (
@@ -25,10 +27,10 @@ const MealTimingCards = ({ timings = [] }) => {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-base sm:text-lg font-bold text-main">
-            খাবার পরিবেশন সময়সূচি
+            {tr("timingTitle", "খাবার পরিবেশন সময়সূচি")}
           </h2>
           <p className="text-xs text-slate-500">
-            আবাসিক ডাইনিং হলে সুশৃঙ্খলভাবে ৩ বেলা খাবার বিতরণের সময়
+            {tr("timingSubtitle", "আবাসিক ডাইনিং হলে সুশৃঙ্খলভাবে ৩ বেলা খাবার বিতরণের সময়")}
           </p>
         </div>
       </div>
@@ -55,13 +57,13 @@ const MealTimingCards = ({ timings = [] }) => {
               </h3>
 
               <p className="mt-1.5 text-xs text-slate-600 leading-relaxed font-normal">
-                {t.details || "নির্ধারিত সময়ে ডাইনিং হলে উপস্থিত হয়ে খাবার গ্রহণ আবশ্যক।"}
+                {t.details || tr("timingDefaultDetails", "নির্ধারিত সময়ে ডাইনিং হলে উপস্থিত হয়ে খাবার গ্রহণ আবশ্যক।")}
               </p>
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500">
-              <span>পর্ব ০{idx + 1}</span>
-              <span className="text-emerald-700 font-medium">আবাসিক ডাইনিং হল</span>
+              <span>{tr("phaseLabel", "পর্ব")} ০{idx + 1}</span>
+              <span className="text-emerald-700 font-medium">{tr("diningHallLabel", "আবাসিক ডাইনিং হল")}</span>
             </div>
           </div>
         ))}

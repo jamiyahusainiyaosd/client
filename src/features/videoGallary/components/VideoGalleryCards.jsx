@@ -1,5 +1,6 @@
 import VideoThumbnail from "./VideoThumbnail";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const VideoGalleryCards = ({
   videos = [],
@@ -8,6 +9,7 @@ const VideoGalleryCards = ({
   onShare,
   isLoading = false
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   if (isLoading) {
     return (
       <div
@@ -43,8 +45,8 @@ const VideoGalleryCards = ({
         <div className="w-14 h-14 rounded-2xl bg-[#f1f3ff] text-primary flex items-center justify-center mx-auto mb-3 shadow-xs">
           <span className="material-symbols-outlined text-[30px]">videocam_off</span>
         </div>
-        <h3 className="font-headline-sm text-lg font-bold text-slate-900">কোনো ভিডিও পাওয়া যায়নি</h3>
-        <p className="text-secondary text-sm mt-1">অনুগ্রহ করে অন্য কোনো বিভাগ নির্বাচন করুন।</p>
+        <h3 className="font-headline-sm text-lg font-bold text-slate-900">{t("noVideosFound", "কোনো ভিডিও পাওয়া যায়নি")}</h3>
+        <p className="text-secondary text-sm mt-1">{t("selectOtherCategory", "অনুগ্রহ করে অন্য কোনো বিভাগ নির্বাচন করুন।")}</p>
       </div>
     );
   }
@@ -83,18 +85,18 @@ const VideoGalleryCards = ({
                   <span className="material-symbols-outlined text-[15px]">
                     {video.badgeIcon || "videocam"}
                   </span>
-                  <span>{video.badgeText || "ভিডিও"}</span>
+                  <span>{video.badgeText || t("videoBadge", "ভিডিও")}</span>
                 </div>
 
                 {/* Duration Badge */}
                 <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-md text-white font-label-sm text-xs px-2.5 py-1 rounded-md flex items-center gap-1 font-mono">
                   <span className="material-symbols-outlined text-[13px]">timer</span>
-                  <span>{video.duration || "ভিডিও"}</span>
+                  <span>{video.duration || t("videoBadge", "ভিডিও")}</span>
                 </div>
 
                 {/* Central Play Action Button */}
                 <button
-                  aria-label="প্লে করুন"
+                  aria-label={t("playBtn", "প্লে করুন")}
                   className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-primary/95 transition-all cursor-pointer"
                   onClick={() => onOpenVideoModal(video)}
                   type="button"
@@ -110,7 +112,7 @@ const VideoGalleryCards = ({
               >
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-primary font-label-sm text-xs font-semibold">
-                    {video.subBadge || "জামিয়া হুসাইনিয়া আর্কাইভ"}
+                    {video.subBadge || t("archiveDefault", "জামিয়া হুসাইনিয়া আর্কাইভ")}
                   </span>
                 </div>
                 <h3 className="font-headline-sm text-base sm:text-lg font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-2">
@@ -128,7 +130,7 @@ const VideoGalleryCards = ({
             <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-secondary font-label-sm text-xs">
               <span className="flex items-center gap-1 text-slate-500 font-medium">
                 <span className="material-symbols-outlined text-[15px] text-primary">location_on</span>
-                {video.location || "শায়েস্তাগঞ্জ"}
+                {video.location || t("shaistaganj", "শায়েস্তাগঞ্জ")}
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -136,14 +138,14 @@ const VideoGalleryCards = ({
                   onClick={() => onOpenVideoModal(video)}
                   type="button"
                 >
-                  ভিডিও দেখুন <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                  {t("watchVideo", "ভিডিও দেখুন")} <span className={`material-symbols-outlined text-[15px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
                 </button>
                 <button
                   className="p-1 rounded text-slate-400 hover:text-primary transition-colors cursor-pointer"
                   onClick={() => onShare && onShare(video.title)}
-                  title="শেয়ার করুন"
+                  title={t("shareBtn", "শেয়ার করুন")}
                   type="button"
-                  aria-label="শেয়ার করুন"
+                  aria-label={t("shareBtn", "শেয়ার করুন")}
                 >
                   <span className="material-symbols-outlined text-[16px]">share</span>
                 </button>

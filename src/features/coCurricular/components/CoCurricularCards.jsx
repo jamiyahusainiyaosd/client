@@ -5,10 +5,12 @@ import { Search, Clock, MapPin, User, CheckCircle2, Sparkles, AlertCircle, Refre
 import coCurricularService from "../services/coCurricular.services";
 import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
+import { useTranslation } from "../../../locales/i18n";
 
 const ITEMS_PER_PAGE = 6;
 
 const CoCurricularCards = () => {
+  const { t } = useTranslation("cocurricular");
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
@@ -51,7 +53,7 @@ const CoCurricularCards = () => {
 
   const categories = useMemo(() => {
     const raw = Array.isArray(apiAllActivities) ? apiAllActivities : apiAllActivities?.results || [];
-    const cats = [{ id: "all", label: "সকল কার্যক্রম" }];
+    const cats = [{ id: "all", label: t("allActivities", "সকল কার্যক্রম") }];
     const seen = new Set();
     raw.forEach((a) => {
       if (a.category && !seen.has(a.category)) {
@@ -164,7 +166,7 @@ const CoCurricularCards = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="কার্যক্রম বা উস্তাদের নাম..."
+              placeholder={t("searchPlaceholder", "কার্যক্রম বা উস্তাদের নাম...")}
               className="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200/80 bg-white placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-2xs"
             />
           </div>
@@ -176,14 +178,14 @@ const CoCurricularCards = () => {
         <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-amber-800">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>সার্ভার থেকে সরাসরি কার্যক্রম লোড হতে বিঘ্ন ঘটেছে।</span>
+            <span>{t("loadError", "সার্ভার থেকে সরাসরি কার্যক্রম লোড হতে বিঘ্ন ঘটেছে।")}</span>
           </div>
           <button
             onClick={() => refetch()}
             className="inline-flex items-center gap-1 text-xs font-semibold text-amber-900 bg-amber-200/70 hover:bg-amber-200 px-3 py-1 rounded-lg transition-colors cursor-pointer"
           >
             <RefreshCw className="w-3 h-3" />
-            পুনরায় চেষ্টা
+            {t("retry", "পুনরায় চেষ্টা")}
           </button>
         </div>
       )}
@@ -272,7 +274,7 @@ const CoCurricularCards = () => {
                   </div>
                   <div className="col-span-1 sm:col-span-2 flex items-center gap-1.5 text-slate-600 pt-1 text-[11px] border-t border-slate-100">
                     <User className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="truncate font-medium">দায়িত্বে: {act.mentor}</span>
+                    <span className="truncate font-medium">{t("inCharge", "দায়িত্বে:")} {act.mentor}</span>
                   </div>
                 </div>
               </div>
@@ -294,7 +296,7 @@ const CoCurricularCards = () => {
         <div className="p-8 text-center bg-[#f1f3ff] rounded-2xl border border-slate-200/80 shadow-xs">
           <AlertCircle className="w-8 h-8 text-slate-400 mx-auto mb-2" />
           <p className="text-sm font-semibold text-slate-700">
-            কোনো কার্যক্রম পাওয়া যায়নি
+            {t("noActivitiesFound", "কোনো কার্যক্রম পাওয়া যায়নি")}
           </p>
         </div>
       )}
