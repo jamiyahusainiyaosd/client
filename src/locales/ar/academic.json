@@ -74,5 +74,8 @@
   "viewAllDepts": "عرض جميع الأقسام",
   "studentsCountUnit": "طالباً",
   "viewDetails": "عرض التفاصيل",
-  "admissionOngoing": "القبول مستمر"
+  "admissionOngoing": "القبول مستمر",
+  "classNotFoundTitle": "لم يتم العثور على بيانات الفصل",
+  "classNotFoundDesc": "لم يتم العثور على سجل للفصل المطلوب في النظام.",
+  "backToAllClasses": "العودة إلى قائمة جميع الفصول"
 }

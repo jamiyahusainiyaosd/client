@@ -567,13 +567,13 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-semibold mb-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                  <span>ভর্তি তথ্য ও শর্তাবলী</span>
+                  <span>{t("modalInfoBadge", "ভর্তি তথ্য ও শর্তাবলী")}</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">
                   {selectedDetailItem.ClassName}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                  {selectedDetailItem.class_level || "সাধারণ কওমি দ্বীনি বিভাগ"}
+                  {selectedDetailItem.class_level || t("modalDefaultLevel", "সাধারণ কওমি দ্বীনি বিভাগ")}
                 </p>
               </div>
 
@@ -581,7 +581,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                 type="button"
                 onClick={() => setSelectedDetailItem(null)}
                 className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition cursor-pointer shrink-0"
-                title="বন্ধ করুন (Esc)"
+                title={t("closeEsc", "বন্ধ করুন (Esc)")}
               >
                 <span className="material-symbols-outlined text-[20px]">
                   close
@@ -595,25 +595,25 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80 shadow-xs">
                   <span className="text-xs text-emerald-800 font-semibold block">
-                    সর্বমোট নতুন ভর্তি ফি
+                    {t("totalNewFee", "সর্বমোট নতুন ভর্তি ফি")}
                   </span>
                   <span className="text-2xl font-extrabold text-primary block mt-1">
                     {formatFee(selectedDetailItem.new_total_fee)}
                   </span>
                   <span className="text-[11px] text-slate-500 mt-0.5 block">
-                    (ফরম ফি + ভর্তি ফি + আনুষঙ্গিক খরচ)
+                    {t("totalNewFeeBreakdown", "(ফরম ফি + ভর্তি ফি + আনুষঙ্গিক খরচ)")}
                   </span>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#f8f9ff] border border-slate-200/80 shadow-xs">
                   <span className="text-xs text-slate-700 font-semibold block">
-                    সর্বমোট পুনঃভর্তি ফি (পুরাতন ছাত্র)
+                    {t("totalOldFee", "সর্বমোট পুনঃভর্তি ফি (পুরাতন ছাত্র)")}
                   </span>
                   <span className="text-2xl font-extrabold text-slate-900 block mt-1">
                     {formatFee(selectedDetailItem.old_total_fee)}
                   </span>
                   <span className="text-[11px] text-slate-500 mt-0.5 block">
-                    (ফরম ফি + পুরাতন ভর্তি ফি)
+                    {t("totalOldFeeBreakdown", "(ফরম ফি + পুরাতন ভর্তি ফি)")}
                   </span>
                 </div>
               </div>
@@ -624,13 +624,13 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                   <span className="material-symbols-outlined text-[16px] text-primary">
                     receipt_long
                   </span>
-                  <span>ফি কাঠামোর পুঙ্খানুপুঙ্খ হিসাব</span>
+                  <span>{t("feeBreakdownTitle", "ফি কাঠামোর পুঙ্খানুপুঙ্খ হিসাব")}</span>
                 </h4>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                   <div className="bg-white p-3 rounded-xl border border-slate-200/70 shadow-xs">
                     <span className="text-[11px] text-slate-400 block">
-                      ভর্তি ফরম ফি
+                      {t("formFeeLabel", "ভর্তি ফরম ফি")}
                     </span>
                     <span className="font-bold text-slate-800 text-sm mt-0.5 block">
                       {formatFee(selectedDetailItem.form_fee)}
@@ -639,7 +639,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
 
                   <div className="bg-white p-3 rounded-xl border border-slate-200/70 shadow-xs">
                     <span className="text-[11px] text-slate-400 block">
-                      নতুন ভর্তি ফি
+                      {t("newAdmissionFeeLabel", "নতুন ভর্তি ফি")}
                     </span>
                     <span className="font-bold text-slate-800 text-sm mt-0.5 block">
                       {formatFee(selectedDetailItem.new_admission_fee)}
@@ -648,7 +648,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
 
                   <div className="bg-white p-3 rounded-xl border border-slate-200/70 shadow-xs">
                     <span className="text-[11px] text-slate-400 block">
-                      পুরাতন ভর্তি ফি
+                      {t("oldAdmissionFeeLabel", "পুরাতন ভর্তি ফি")}
                     </span>
                     <span className="font-bold text-slate-800 text-sm mt-0.5 block">
                       {formatFee(selectedDetailItem.old_admission_fee)}
@@ -657,7 +657,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
 
                   <div className="bg-white p-3 rounded-xl border border-slate-200/70 shadow-xs">
                     <span className="text-[11px] text-slate-400 block">
-                      অতিরিক্ত / বিবিধ ফি
+                      {t("additionalFeeLabel", "অতিরিক্ত / বিবিধ ফি")}
                     </span>
                     <span className="font-bold text-slate-800 text-sm mt-0.5 block">
                       {formatFee(selectedDetailItem.additional_fee)}
@@ -667,10 +667,10 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
 
                 <div className="mt-3 p-3 bg-white rounded-xl border border-slate-200/70 flex items-center justify-between text-xs">
                   <span className="text-slate-600 font-medium">
-                    মাসিক খোরাকি ও অনাবাসিক ব্যবস্থা:
+                    {t("monthlyMealNonRes", "মাসিক খোরাকি ও অনাবাসিক ব্যবস্থা:")}
                   </span>
                   <span className="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-                    {selectedDetailItem.monthly_fee || "আবাসিক"}
+                    {selectedDetailItem.monthly_fee || t("boardingDefault", "আবাসিক")}
                   </span>
                 </div>
               </div>
@@ -682,21 +682,21 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                     <span className="material-symbols-outlined text-[16px] text-primary">
                       calendar_month
                     </span>
-                    <span>ভর্তির কার্যক্রমের সময়সীমা</span>
+                    <span>{t("admissionTimeline", "ভর্তির কার্যক্রমের সময়সীমা")}</span>
                   </span>
                   <div className="space-y-1 text-slate-700">
                     <div>
-                      <span className="text-slate-400">শুরুর তারিখ: </span>
+                      <span className="text-slate-400">{t("startDateLabel", "শুরুর তারিখ:")} </span>
                       <span className="font-semibold font-mono">
                         {selectedDetailItem.admission_start_date ||
-                          "ঘোষণা করা হবে"}
+                          t("toBeAnnounced", "ঘোষণা করা হবে")}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400">শেষের তারিখ: </span>
+                      <span className="text-slate-400">{t("endDateLabel", "শেষের তারিখ:")} </span>
                       <span className="font-semibold font-mono">
                         {selectedDetailItem.admission_end_date ||
-                          "আসন খালি থাকা সাপেক্ষে"}
+                          t("untilSeatsFilled", "আসন খালি থাকা সাপেক্ষে")}
                       </span>
                     </div>
                   </div>
@@ -708,7 +708,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                       <span className="material-symbols-outlined text-[16px] text-primary">
                         event_seat
                       </span>
-                      <span>বর্তমান আসন স্থিতি</span>
+                      <span>{t("currentSeatStatus", "বর্তমান আসন স্থিতি")}</span>
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${
@@ -726,13 +726,13 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                       />
                       <span>
                         {selectedDetailItem.seat_availability !== false
-                          ? "ভর্তি কার্যক্রম চলমান (আসন খালি আছে)"
-                          : "আসন পূর্ণ হয়েছে"}
+                          ? t("admissionOngoingOpen", "ভর্তি কার্যক্রম চলমান (আসন খালি আছে)")
+                          : t("seatsFilledMsg", "আসন পূর্ণ হয়েছে")}
                       </span>
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-400 mt-2">
-                    আসন সীমিত থাকায় দ্রুত যোগাযোগ করার অনুরোধ করা হলো।
+                    {t("limitedSeatsNote", "আসন সীমিত থাকায় দ্রুত যোগাযোগ করার অনুরোধ করা হলো।")}
                   </p>
                 </div>
               </div>
@@ -743,11 +743,11 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                   <span className="material-symbols-outlined text-[18px] text-primary">
                     assignment
                   </span>
-                  <span>আবশ্যকীয় কাগজপত্র ও নথিপত্র</span>
+                  <span>{t("requiredDocsTitle", "আবশ্যকীয় কাগজপত্র ও নথিপত্র")}</span>
                 </span>
                 <p className="text-slate-700 leading-relaxed bg-white p-3 rounded-xl border border-emerald-200/60">
                   {selectedDetailItem.required_documents ||
-                    "১. শিক্ষার্থীর অনলাইন জন্ম নিবন্ধন সনদের মূল কপি ও ফটোকপি। ২. পাসপোর্ট সাইজ রঙিন ছবি (২ কপি)। ৩. পূর্বের মাদ্রাসার প্রশংসাপত্র বা ছাড়পত্র। ৪. পিতা/মাতার জাতীয় পরিচয়পত্রের (NID) ফটোকপি।"}
+                    t("requiredDocsDefault", "১. শিক্ষার্থীর অনলাইন জন্ম নিবন্ধন সনদের মূল কপি ও ফটোকপি। ২. পাসপোর্ট সাইজ রঙিন ছবি (২ কপি)। ৩. পূর্বের মাদ্রাসার প্রশংসাপত্র বা ছাড়পত্র। ৪. পিতা/মাতার জাতীয় পরিচয়পত্রের (NID) ফটোকপি।")}
                 </p>
               </div>
 
@@ -757,7 +757,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                   <span className="material-symbols-outlined text-[16px] text-primary">
                     call
                   </span>
-                  <span>ভর্তি সহায়তায় সরাসরি কল করুন:</span>
+                  <span>{t("callForAdmissionHelp", "ভর্তি সহায়তায় সরাসরি কল করুন:")}</span>
                   <a
                     href={`tel:${contact.primary_phone}`}
                     className="font-bold text-slate-800 font-mono hover:text-primary"
@@ -772,7 +772,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                     onClick={() => setSelectedDetailItem(null)}
                     className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary/90 transition shadow-xs cursor-pointer"
                   >
-                    বুঝেছি, ধন্যবাদ
+                    {t("understoodThanks", "বুঝেছি, ধন্যবাদ")}
                   </button>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useTranslation } from "../../../locales/i18n";
 
 /**
  * Checks if the poster URL is a valid, real poster and not a generic mock/dummy URL
@@ -30,6 +31,7 @@ const VideoThumbnail = ({
   className = "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",
   seekTime = 0.5
 }) => {
+  const { t } = useTranslation("gallery");
   const [hasLoaded, setHasLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const videoRef = useRef(null);
@@ -86,7 +88,7 @@ const VideoThumbnail = ({
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 bg-slate-900 p-4">
           <span className="material-symbols-outlined text-3xl mb-1 text-slate-600">videocam</span>
-          <span className="text-xs text-slate-400 font-label-sm">ভিডিও প্রিভিউ</span>
+          <span className="text-xs text-slate-400 font-label-sm">{t("videoPreview", "ভিডিও প্রিভিউ")}</span>
         </div>
       )}
     </div>

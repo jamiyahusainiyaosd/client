@@ -4,9 +4,11 @@ import AcademicDetail from "../features/academics/components/AcademicDetail";
 import academicsServices from "../features/academics/services/academics.services";
 import PageTitle from "../utils/PageTitle";
 import { SkeletonDetailPage } from "../components/Skeleton";
+import { useTranslation } from "../locales/i18n";
 
 const AcademicDetailPage = () => {
   const { id } = useParams();
+  const { t, localizedPath } = useTranslation("academic");
 
   const { data, isLoading } = useQuery({
     queryKey: [`academicDetail${id}`],
@@ -33,17 +35,17 @@ const AcademicDetailPage = () => {
             menu_book
           </span>
           <h2 className="text-xl font-bold text-slate-800">
-            ক্লাসের তথ্য পাওয়া যায়নি
+            {t("classNotFoundTitle", "ক্লাসের তথ্য পাওয়া যায়নি")}
           </h2>
           <p className="text-slate-600 mt-1 mb-6 text-sm">
-            অনুরোধকৃত ক্লাসটির কোনো রেকর্ড সিস্টেমে পাওয়া যায়নি।
+            {t("classNotFoundDesc", "অনুরোধকৃত ক্লাসটির কোনো রেকর্ড সিস্টেমে পাওয়া যায়নি।")}
           </p>
           <Link
-            to="/academic"
+            to={localizedPath("/academic")}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors text-sm shadow-sm"
           >
             <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-            সকল ক্লাসের তালিকায় ফিরে যান
+            {t("backToAllClasses", "সকল ক্লাসের তালিকায় ফিরে যান")}
           </Link>
         </div>
       </main>
