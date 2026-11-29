@@ -28,5 +28,19 @@
   "of": "من",
   "results": "نتائج",
   "previousPage": "الصفحة السابقة",
-  "nextPage": "الصفحة التالية"
+  "nextPage": "الصفحة التالية",
+  "routeErrorTitle": "حدث خطأ ما",
+  "routeErrorDesc": "واجهنا مشكلة في تحميل هذه الصفحة. يرجى إعادة تحميل الصفحة أو العودة إلى الرئيسية.",
+  "reloadTryAgain": "أعد المحاولة",
+  "backHome": "العودة إلى الرئيسية",
+  "installApp": "تثبيت التطبيق",
+  "hidePrompt": "إخفاء",
+  "officialWebApp": "تطبيق الويب الرسمي",
+  "madrasaName": "الجامعة الحسينية مدرسة",
+  "madrasaLocation": "شايستاجنج، حبيب جنج",
+  "installNow": "ثبّت الآن مباشرة",
+  "instantLoad": "تحميل فوري",
+  "lowStorage": "مساحة قليلة",
+  "oneClickOpen": "فتح بنقرة واحدة",
+  "notNow": "ليس الآن، لاحقاً"
 }

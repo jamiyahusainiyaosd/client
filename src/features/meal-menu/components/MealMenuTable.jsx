@@ -240,7 +240,7 @@ const MealMenuTable = ({ mealMenus = [] }) => {
         </div>
 
         <div className="overflow-x-auto scrollbar-none">
-          <table className={`w-full min-w-[650px] border-collapse ${isRTL ? "text-right" : "text-left"}`}>
+          <table className="w-full min-w-[650px] text-left border-collapse">
             {/* Table Header */}
             <thead>
               <tr className="bg-[#f1f3ff] text-slate-900 border-b border-slate-200/90 text-xs sm:text-sm">

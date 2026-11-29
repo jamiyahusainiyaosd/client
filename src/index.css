@@ -459,23 +459,19 @@ html[lang="ar"] *:not(.material-symbols-outlined):not(.fa):not(.fas):not(.far):n
   font-family: 'Noto Sans Arabic', 'Noto Sans Bengali', sans-serif !important;
 }
 
-html[lang="ar"] p,
-html[lang="ar"] h1,
-html[lang="ar"] h2,
-html[lang="ar"] h3,
-html[lang="ar"] h4,
-html[lang="ar"] h5,
-html[lang="ar"] h6,
-html[lang="ar"] blockquote,
-html[lang="ar"] input,
-html[lang="ar"] textarea,
-html[lang="ar"] select,
-html[lang="ar"] th,
-html[lang="ar"] td {
+html[lang="ar"] :is(p, h1, h2, h3, h4, h5, h6, blockquote, input, textarea, select, th, td):not(.flex):not(.inline-flex) {
   direction: rtl;
 }
 
-html[lang="ar"] .text-left {
+html[lang="ar"] :where(p, h1, h2, h3, h4, h5, h6, blockquote, input, textarea, select, th, td) {
+  text-align: left;
+}
+
+html[lang="ar"] .text-center :where(p, h1, h2, h3, h4, h5, h6, blockquote) {
+  text-align: center;
+}
+
+html[lang="ar"] .text-right :where(p, h1, h2, h3, h4, h5, h6, blockquote) {
   text-align: right;
 }
 

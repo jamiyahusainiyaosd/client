@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
+import { useTranslation } from "../../../locales/i18n";
 
 const AdmissionSidebar = () => {
+  const { t } = useTranslation("admission");
   const { contact } = useContactSettings();
   const [copied, setCopied] = useState(false);
   const [copiedKey, setCopiedKey] = useState(null);
@@ -24,17 +26,16 @@ const AdmissionSidebar = () => {
           </div>
           <div>
             <h3 className="font-headline-sm text-headline-sm text-on-surface">
-              ভর্তি সহায়তা ডেস্ক
+              {t("sidebarDeskTitle", "ভর্তি সহায়তা ডেস্ক")}
             </h3>
             <p className="font-body-sm text-body-sm text-secondary">
-              সরাসরি পরামর্শ ও দিকনির্দেশনা
+              {t("sidebarDeskSub", "সরাসরি পরামর্শ ও দিকনির্দেশনা")}
             </p>
           </div>
         </div>
 
         <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-          ফরম পূরণে জটিলতা অথবা ভর্তি পরীক্ষা সংক্রান্ত যেকোনো তথ্যের জন্য
-          আমাদের ভর্তি শাখায় নির্দ্বিধায় যোগাযোগ করতে পারেন।
+          {t("sidebarDeskDesc", "ফরম পূরণে জটিলতা অথবা ভর্তি পরীক্ষা সংক্রান্ত যেকোনো তথ্যের জন্য আমাদের ভর্তি শাখায় নির্দ্বিধায় যোগাযোগ করতে পারেন।")}
         </p>
 
         <div className="space-y-2">
@@ -51,7 +52,7 @@ const AdmissionSidebar = () => {
               </span>
             </div>
             <span className="font-label-sm text-label-sm text-primary">
-              কল করুন
+              {t("callBtn", "কল করুন")}
             </span>
           </a>
 
@@ -71,7 +72,7 @@ const AdmissionSidebar = () => {
                 </span>
               </div>
               <span className="font-label-sm text-label-sm text-emerald-700 font-semibold">
-                হোয়াটসঅ্যাপ
+                {t("whatsappBtn", "হোয়াটসঅ্যাপ")}
               </span>
             </a>
           )}
@@ -89,7 +90,7 @@ const AdmissionSidebar = () => {
               </span>
             </div>
             <span className="font-label-sm text-label-sm text-primary shrink-0 ml-1">
-              ইমেইল
+              {t("emailBtn", "ইমেইল")}
             </span>
           </a>
         </div>
@@ -99,7 +100,7 @@ const AdmissionSidebar = () => {
             schedule
           </span>
           <span>
-            অফিস সময়: সকাল ৯:০০ টা হতে বিকেল ৫:০০ টা পর্যন্ত (শুক্রবার ব্যতীত)।
+            {t("officeHours", "অফিস সময়: সকাল ৯:০০ টা হতে বিকেল ৫:০০ টা পর্যন্ত (শুক্রবার ব্যতীত)।")}
           </span>
         </div>
       </div>
@@ -114,29 +115,29 @@ const AdmissionSidebar = () => {
           </div>
           <div>
             <h3 className="font-headline-sm text-headline-sm text-on-surface">
-              পূবালী ব্যাংক একাউন্ট
+              {t("bankCardTitle", "পূবালী ব্যাংক একাউন্ট")}
             </h3>
             <p className="font-body-sm text-body-sm text-secondary">
-              ফি ও অনুদান প্রেরণের হিসাব
+              {t("bankCardSub", "ফি ও অনুদান প্রেরণের হিসাব")}
             </p>
           </div>
         </div>
 
         <div className="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-1.5">
           <span className="font-label-sm text-label-sm text-secondary uppercase">
-            ব্যাংক ও শাখার নাম
+            {t("bankBranchLabel", "ব্যাংক ও শাখার নাম")}
           </span>
           <span className="font-headline-sm text-headline-sm text-on-surface">
-            পূবালী ব্যাংক পিএলসি
+            {t("bankName", "পূবালী ব্যাংক পিএলসি")}
           </span>
           <span className="font-body-sm text-body-sm text-secondary">
-            শায়েস্তাগঞ্জ শাখা, হবিগঞ্জ
+            {t("bankBranch", "শায়েস্তাগঞ্জ শাখা, হবিগঞ্জ")}
           </span>
 
           <div className="mt-2 pt-2 border-0 bg-surface-container-lowest p-2.5 rounded-lg flex items-center justify-between">
             <div>
               <span className="font-label-sm text-label-sm text-secondary block">
-                হিসাব নম্বর:
+                {t("accountNumberLabel", "হিসাব নম্বর:")}
               </span>
               <span className="font-headline-sm text-headline-sm font-mono text-primary font-bold">
                 3070101040683
@@ -145,7 +146,7 @@ const AdmissionSidebar = () => {
             <button
               className="p-1.5 rounded-md hover:bg-surface-container text-secondary hover:text-primary transition-colors relative"
               onClick={handleCopyAccount}
-              title="কপি করুন"
+              title={t("copyTitle", "কপি করুন")}
               type="button"
             >
               <span className="material-symbols-outlined text-[18px]">
@@ -153,7 +154,7 @@ const AdmissionSidebar = () => {
               </span>
               {copied && (
                 <span className="absolute -top-7 right-0 bg-on-surface text-surface-container-lowest text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap">
-                  কপি হয়েছে
+                  {t("copied", "কপি হয়েছে")}
                 </span>
               )}
             </button>
@@ -167,7 +168,7 @@ const AdmissionSidebar = () => {
             <div className="mt-2 bg-pink-50/80 border border-pink-200/80 p-2.5 rounded-lg flex items-center justify-between">
               <div>
                 <span className="font-label-sm text-label-sm text-pink-700 block font-semibold">
-                  বিকাশ ({contact.bkash_type_display || "পার্সোনাল"}):
+                  {t("bkash", "বিকাশ")} ({contact.bkash_type_display || t("personal", "পার্সোনাল")}):
                 </span>
                 <span className="font-headline-sm text-headline-sm font-mono text-pink-900 font-bold">
                   {contact.bkash_number}
@@ -180,7 +181,7 @@ const AdmissionSidebar = () => {
                   setCopiedKey("bkash");
                   setTimeout(() => setCopiedKey(null), 2000);
                 }}
-                title="বিকাশ নম্বর কপি করুন"
+                title={t("copyBkash", "বিকাশ নম্বর কপি করুন")}
                 type="button"
               >
                 <span className="material-symbols-outlined text-[18px]">
@@ -188,7 +189,7 @@ const AdmissionSidebar = () => {
                 </span>
                 {copiedKey === "bkash" && (
                   <span className="absolute -top-7 right-0 bg-slate-900 text-white text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap">
-                    কপি হয়েছে
+                    {t("copied", "কপি হয়েছে")}
                   </span>
                 )}
               </button>
@@ -199,7 +200,7 @@ const AdmissionSidebar = () => {
             <div className="mt-1 bg-orange-50/80 border border-orange-200/80 p-2.5 rounded-lg flex items-center justify-between">
               <div>
                 <span className="font-label-sm text-label-sm text-orange-700 block font-semibold">
-                  নগদ ({contact.nagad_type_display || "পার্সোনাল"}):
+                  {t("nagad", "নগদ")} ({contact.nagad_type_display || t("personal", "পার্সোনাল")}):
                 </span>
                 <span className="font-headline-sm text-headline-sm font-mono text-orange-900 font-bold">
                   {contact.nagad_number}
@@ -212,7 +213,7 @@ const AdmissionSidebar = () => {
                   setCopiedKey("nagad");
                   setTimeout(() => setCopiedKey(null), 2000);
                 }}
-                title="নগদ নম্বর কপি করুন"
+                title={t("copyNagad", "নগদ নম্বর কপি করুন")}
                 type="button"
               >
                 <span className="material-symbols-outlined text-[18px]">
@@ -220,7 +221,7 @@ const AdmissionSidebar = () => {
                 </span>
                 {copiedKey === "nagad" && (
                   <span className="absolute -top-7 right-0 bg-slate-900 text-white text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap">
-                    কপি হয়েছে
+                    {t("copied", "কপি হয়েছে")}
                   </span>
                 )}
               </button>
@@ -229,8 +230,7 @@ const AdmissionSidebar = () => {
         </div>
 
         <p className="font-body-sm text-body-sm text-secondary">
-          টাকা জমা দেওয়ার পর জমার রসিদ বা ট্রানজেকশন আইডির ছবি ফরমের সাথে অথবা
-          হোয়াটস্যাপে প্রেরণ করুন।
+          {t("receiptNote", "টাকা জমা দেওয়ার পর জমার রসিদ বা ট্রানজেকশন আইডির ছবি ফরমের সাথে অথবা হোয়াটস্যাপে প্রেরণ করুন।")}
         </p>
       </div>
 
@@ -242,10 +242,10 @@ const AdmissionSidebar = () => {
           </div>
           <div>
             <h3 className="font-headline-sm text-headline-sm text-on-surface">
-              সহযোগী শিক্ষাবোর্ড
+              {t("boardsTitle", "সহযোগী শিক্ষাবোর্ড")}
             </h3>
             <p className="font-body-sm text-body-sm text-secondary">
-              স্বীকৃত ও ঐতিহ্যবাহী সংস্থা
+              {t("boardsSub", "স্বীকৃত ও ঐতিহ্যবাহী সংস্থা")}
             </p>
           </div>
         </div>
@@ -256,7 +256,7 @@ const AdmissionSidebar = () => {
               check_circle
             </span>
             <span className="font-body-md text-body-md text-on-surface">
-              বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ
+              {t("board1", "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ")}
             </span>
           </div>
           <div className="p-2.5 rounded-xl bg-surface-container-low flex items-center gap-2.5">
@@ -264,7 +264,7 @@ const AdmissionSidebar = () => {
               check_circle
             </span>
             <span className="font-body-md text-body-md text-on-surface">
-              মুআস্‌সাসা ইলমিয়্যাহ বাংলাদেশ
+              {t("board2", "মুআস্‌সাসা ইলমিয়্যাহ বাংলাদেশ")}
             </span>
           </div>
           <div className="p-2.5 rounded-xl bg-surface-container-low flex items-center gap-2.5">
@@ -272,7 +272,7 @@ const AdmissionSidebar = () => {
               check_circle
             </span>
             <span className="font-body-md text-body-md text-on-surface">
-              মাসিক আল কাউসার তত্ত্বাবধান
+              {t("board3", "মাসিক আল কাউসার তত্ত্বাবধান")}
             </span>
           </div>
         </div>
@@ -299,15 +299,15 @@ const AdmissionSidebar = () => {
               />
             </svg>
             <span className="absolute font-headline-sm text-headline-sm text-primary font-mono text-[13px]">
-              ৭২%
+              {t("seatQuotaPercent", "৭২%")}
             </span>
           </div>
           <div className="flex flex-col">
             <span className="font-label-md text-label-md text-on-surface">
-              ভর্তি আসন কোটা
+              {t("seatQuotaTitle", "ভর্তি আসন কোটা")}
             </span>
             <span className="font-body-sm text-body-sm text-secondary">
-              চলতি সেশনের ৭২% আসন ইতিমধ্যে পূর্ণ
+              {t("seatQuotaDesc", "চলতি সেশনের ৭২% আসন ইতিমধ্যে পূর্ণ")}
             </span>
           </div>
         </div>

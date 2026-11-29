@@ -4,8 +4,10 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import NotFoundPage from "../pages/NotFoundPage";
 import { AlertTriangle, RotateCcw, Home } from "lucide-react";
+import { useTranslation } from "../locales/i18n";
 
 const RouteErrorBoundary = () => {
+  const { t, localizedPath } = useTranslation("common");
   const error = useRouteError();
   console.error("RouteErrorBoundary caught error:", error);
 
@@ -33,11 +35,11 @@ const RouteErrorBoundary = () => {
           </div>
 
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
-            কিছুটা সমস্যা হয়েছে
+            {t("routeErrorTitle", "কিছুটা সমস্যা হয়েছে")}
           </h2>
 
           <p className="text-sm text-slate-600 mb-4 leading-relaxed">
-            আমরা এই পাতাটি লোড করতে সমস্যায় পড়েছি। অনুগ্রহ করে পাতাটি রিলোড করুন অথবা হোমে ফিরে যান।
+            {t("routeErrorDesc", "আমরা এই পাতাটি লোড করতে সমস্যায় পড়েছি। অনুগ্রহ করে পাতাটি রিলোড করুন অথবা হোমে ফিরে যান।")}
           </p>
 
           {import.meta.env.DEV && error && (
@@ -54,15 +56,15 @@ const RouteErrorBoundary = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs hover:-translate-y-0.5 active:scale-98 transition-all"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>পুনরায় চেষ্টা করুন</span>
+              <span>{t("reloadTryAgain", "পুনরায় চেষ্টা করুন")}</span>
             </button>
 
             <Link
-              to="/"
+              to={localizedPath("/")}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs hover:-translate-y-0.5 active:scale-98 transition-all"
             >
               <Home className="w-4 h-4" />
-              <span>হোমে ফিরে যান</span>
+              <span>{t("backHome", "হোমে ফিরে যান")}</span>
             </Link>
           </div>
         </div>

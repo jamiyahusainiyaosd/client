@@ -8,8 +8,10 @@ import MealMenuTable from "../features/meal-menu/components/MealMenuTable";
 import MealRulesList from "../features/meal-menu/components/MealRulesList";
 import mealMenuService from "../features/meal-menu/services/mealMenu.services";
 import { Skeleton } from "../components/Skeleton";
+import { useTranslation } from "../locales/i18n";
 
 const MealMenuPage = () => {
+  const { t } = useTranslation("meal");
   const { data: mealMenus = [], isLoading: isMenusLoading } = useQuery({
     queryKey: ["mealMenus"],
     queryFn: mealMenuService.getMealMenus,
@@ -92,15 +94,15 @@ const MealMenuPage = () => {
                 <div className="print-only">
                   <div className="border-b-2 border-emerald-900 pb-2 mb-3 flex items-center justify-between">
                     <div>
-                      <h1 className="text-xl font-black text-emerald-950">জামিয়া হুসাইনিয়া মাদরাসা</h1>
-                      <p className="text-[11px] text-slate-600">শায়েস্তাগঞ্জ, হবিগঞ্জ • দারুল ইতআম (লিল্লাহ বোর্ডিং ও পাকশালা)</p>
+                      <h1 className="text-xl font-black text-emerald-950">{t("printMadrasaName", "জামিয়া হুসাইনিয়া মাদরাসা")}</h1>
+                      <p className="text-[11px] text-slate-600">{t("printMadrasaSub", "শায়েস্তাগঞ্জ, হবিগঞ্জ • দারুল ইতআম (লিল্লাহ বোর্ডিং ও পাকশালা)")}</p>
                     </div>
                     <div className="text-right">
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-800 text-emerald-900 bg-emerald-50">
-                        সাপ্তাহিক অনুমোদিত খাদ্য তালিকা
+                        {t("printWeeklyMenu", "সাপ্তাহিক অনুমোদিত খাদ্য তালিকা")}
                       </span>
                       <p className="text-[9px] text-slate-500 mt-0.5">
-                        শিক্ষাবর্ষ: ২০২৫ — ২০২৬ • ৭ দিনের আহার সূচি
+                        {t("printSession", "শিক্ষাবর্ষ: ২০২৫ — ২০২৬ • ৭ দিনের আহার সূচি")}
                       </p>
                     </div>
                   </div>
@@ -108,10 +110,10 @@ const MealMenuPage = () => {
                   <table className="w-full print-table text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-100 text-[8.5pt]">
-                        <th className="py-1.5 px-3 w-28">বার / দিন</th>
-                        <th className="py-1.5 px-3">সকালের নাস্তা</th>
-                        <th className="py-1.5 px-3">দুপুরের খাবার</th>
-                        <th className="py-1.5 px-3">রাতের খাবার</th>
+                        <th className="py-1.5 px-3 w-28">{t("printDayCol", "বার / দিন")}</th>
+                        <th className="py-1.5 px-3">{t("breakfast", "সকালের নাস্তা")}</th>
+                        <th className="py-1.5 px-3">{t("lunch", "দুপুরের খাবার")}</th>
+                        <th className="py-1.5 px-3">{t("dinner", "রাতের খাবার")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-300 text-[8pt]">
@@ -139,20 +141,20 @@ const MealMenuPage = () => {
                     <div className="text-center flex flex-col items-center">
                       <div className="h-10"></div>
                       <div className="w-32 border-t border-slate-500 mb-1"></div>
-                      <p className="font-semibold text-slate-800">পাকশালা তত্ত্বাবধায়ক</p>
-                      <p className="text-[7.5pt] text-slate-500">মেস পরিচালক</p>
+                      <p className="font-semibold text-slate-800">{t("printKitchenSup", "পাকশালা তত্ত্বাবধায়ক")}</p>
+                      <p className="text-[7.5pt] text-slate-500">{t("printMessDir", "মেস পরিচালক")}</p>
                     </div>
                     <div className="text-center flex flex-col items-center">
                       <div className="h-10 flex items-end justify-center mb-0.5">
                         <img
                           src="/signature_transparent.webp"
-                          alt="মুহতামিমের স্বাক্ষর"
+                          alt={t("printMuhtamimSig", "মুহতামিমের স্বাক্ষর")}
                           className="h-9 w-auto object-contain"
                         />
                       </div>
                       <div className="w-32 border-t border-slate-500 mb-1"></div>
-                      <p className="font-bold text-slate-900">মুহতামিম</p>
-                      <p className="text-[7.5pt] text-slate-500">জামিয়া হুসাইনিয়া মাদরাসা</p>
+                      <p className="font-bold text-slate-900">{t("printMuhtamim", "মুহতামিম")}</p>
+                      <p className="text-[7.5pt] text-slate-500">{t("printMadrasaName", "জামিয়া হুসাইনিয়া মাদরাসা")}</p>
                     </div>
                   </div>
                 </div>

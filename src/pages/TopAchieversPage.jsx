@@ -10,11 +10,13 @@ import TopAchieverModal from "../features/topAchievers/components/TopAchieverMod
 import Pagination from "../components/Pagination";
 import { Skeleton } from "../components/Skeleton";
 import { Trophy, SearchX } from "lucide-react";
+import { useTranslation } from "../locales/i18n";
 
 // Exactly 9 items per page (3 cards x 3 rows on desktop)
 const PAGE_SIZE = 9;
 
 const TopAchieversPage = () => {
+  const { t } = useTranslation("achievers");
   const [searchParams, setSearchParams] = useSearchParams();
   const rawPage = searchParams.get("page");
   const currentPage = Math.max(1, Number(rawPage) || 1);
@@ -191,9 +193,9 @@ const TopAchieversPage = () => {
                 <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-4 border border-amber-200/60">
                   <SearchX className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg font-bold text-main">কোনো শিক্ষার্থী পাওয়া যায়নি</h3>
+                <h3 className="text-lg font-bold text-main">{t("noAchieverFound", "কোনো শিক্ষার্থী পাওয়া যায়নি")}</h3>
                 <p className="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">
-                  আপনার নির্বাচিত ফিল্টার বা অনুসন্ধানের সাথে মিল রেখে কোনো কৃতি শিক্ষার্থীর তথ্য নেই। অন্য ক্যাটাগরি অথবা অনুসন্ধান শব্দ পরিবর্তন করে চেষ্টা করুন।
+                  {t("noAchieverHint", "আপনার নির্বাচিত ফিল্টার বা অনুসন্ধানের সাথে মিল রেখে কোনো কৃতি শিক্ষার্থীর তথ্য নেই। অন্য ক্যাটাগরি অথবা অনুসন্ধান শব্দ পরিবর্তন করে চেষ্টা করুন।")}
                 </p>
                 <button
                   type="button"
@@ -206,7 +208,7 @@ const TopAchieversPage = () => {
                   className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white hover:bg-primary-hover transition-all cursor-pointer shadow-xs active:scale-95"
                 >
                   <Trophy className="w-4 h-4" />
-                  <span>সকল শিক্ষার্থী প্রদর্শন করুন</span>
+                  <span>{t("showAllStudents", "সকল শিক্ষার্থী প্রদর্শন করুন")}</span>
                 </button>
               </div>
             )}

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "../locales/i18n";
 
 const MobileInstallPrompt = () => {
+  const { t } = useTranslation("common");
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isInstalled, setIsInstalled] = useState(false);
@@ -86,7 +88,7 @@ const MobileInstallPrompt = () => {
               install_mobile
             </span>
             <span className="text-xs font-semibold tracking-wide">
-              অ্যাপ ইনস্টল
+              {t("installApp", "অ্যাপ ইনস্টল")}
             </span>
           </button>
 
@@ -94,8 +96,8 @@ const MobileInstallPrompt = () => {
             type="button"
             onClick={() => setIsDismissed(true)}
             className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-white rounded-full transition-colors mr-1"
-            title="লুকিয়ে রাখুন"
-            aria-label="লুকিয়ে রাখুন"
+            title={t("hidePrompt", "লুকিয়ে রাখুন")}
+            aria-label={t("hidePrompt", "লুকিয়ে রাখুন")}
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
           </button>
@@ -133,13 +135,13 @@ const MobileInstallPrompt = () => {
                 />
                 <div>
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold mb-1 border border-emerald-500/30">
-                    অফিসিয়াল ওয়েব অ্যাপ
+                    {t("officialWebApp", "অফিসিয়াল ওয়েব অ্যাপ")}
                   </span>
                   <h3 className="text-base sm:text-lg font-bold leading-snug">
-                    জামিয়া হুসাইনিয়া মাদ্রাসা
+                    {t("madrasaName", "জামিয়া হুসাইনিয়া মাদ্রাসা")}
                   </h3>
                   <p className="text-xs text-emerald-100/80">
-                    শায়েস্তাগঞ্জ, হবিগঞ্জ
+                    {t("madrasaLocation", "শায়েস্তাগঞ্জ, হবিগঞ্জ")}
                   </p>
                 </div>
               </div>
@@ -156,7 +158,7 @@ const MobileInstallPrompt = () => {
                 <span className="material-symbols-outlined text-[22px]">
                   download
                 </span>
-                <span>এখনই সরাসরি ইনস্টল করুন</span>
+                <span>{t("installNow", "এখনই সরাসরি ইনস্টল করুন")}</span>
               </button>
 
               {/* Benefits list */}
@@ -166,7 +168,7 @@ const MobileInstallPrompt = () => {
                     bolt
                   </span>
                   <span className="text-[11px] font-semibold text-slate-800 block">
-                    তাত্ক্ষণিক লোড
+                    {t("instantLoad", "তাত্ক্ষণিক লোড")}
                   </span>
                 </div>
                 <div className="bg-slate-50 p-2.5 rounded-xl text-center border border-slate-100">
@@ -174,7 +176,7 @@ const MobileInstallPrompt = () => {
                     sd_storage
                   </span>
                   <span className="text-[11px] font-semibold text-slate-800 block">
-                    কম স্টোরেজ
+                    {t("lowStorage", "কম স্টোরেজ")}
                   </span>
                 </div>
                 <div className="bg-slate-50 p-2.5 rounded-xl text-center border border-slate-100">
@@ -182,7 +184,7 @@ const MobileInstallPrompt = () => {
                     touch_app
                   </span>
                   <span className="text-[11px] font-semibold text-slate-800 block">
-                    ১-ক্লিকে ওপেন
+                    {t("oneClickOpen", "১-ক্লিকে ওপেন")}
                   </span>
                 </div>
               </div>
@@ -193,7 +195,7 @@ const MobileInstallPrompt = () => {
                 onClick={() => setIsOpen(false)}
                 className="w-full py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 text-center transition-colors"
               >
-                এখন নয়, পরে করব
+                {t("notNow", "এখন নয়, পরে করব")}
               </button>
             </div>
           </div>

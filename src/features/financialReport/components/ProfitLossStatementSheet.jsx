@@ -1,6 +1,8 @@
 import React from "react";
+import { useTranslation } from "../../../locales/i18n";
 
 const ProfitLossStatementSheet = ({ meta, isModal = false }) => {
+  const { t } = useTranslation("financial");
   const rows = meta?.financial_rows || [];
   const signatories = meta?.signatories || [
     { name: "মাওলানা তানভীর আহমদ", role: "মুহতামিম ও অধ্যক্ষ" },
@@ -18,13 +20,13 @@ const ProfitLossStatementSheet = ({ meta, isModal = false }) => {
     >
       <div className="text-center border-b pb-2 mb-2">
         <h4 className="font-extrabold text-[11px] text-slate-900 tracking-wider">
-          {meta?.company || "জামিয়া হুসাইনিয়া মাদ্রাসা ও এতিমখানা, শায়েস্তাগঞ্জ"}
+          {meta?.company || t("plCompany", "জামিয়া হুসাইনিয়া মাদ্রাসা ও এতিমখানা, শায়েস্তাগঞ্জ")}
         </h4>
         <div className="text-[9px] font-bold text-primary mt-0.5">
-          {meta?.statement_title || "আয়-ব্যয় ও আর্থিক উদ্বৃত্তের সমন্বিত বার্ষিক বিবরণী"}
+          {meta?.statement_title || t("plTitle", "আয়-ব্যয় ও আর্থিক উদ্বৃত্তের সমন্বিত বার্ষিক বিবরণী")}
         </div>
         <div className="text-[8px] font-medium text-slate-600 mt-0.5">
-          {meta?.period || "১ জুলাই ২০২৪ হতে ৩০ জুন ২০২৫ সমাপ্ত অর্থবছর"}
+          {meta?.period || t("plPeriod", "১ জুলাই ২০২৪ হতে ৩০ জুন ২০২৫ সমাপ্ত অর্থবছর")}
         </div>
       </div>
 
@@ -34,20 +36,20 @@ const ProfitLossStatementSheet = ({ meta, isModal = false }) => {
           <thead>
             <tr>
               <th className="align-middle" rowSpan={2} style={{ width: "40%" }}>
-                হিসাবের খাত ও বিবরণ
+                {t("plParticulars", "হিসাবের খাত ও বিবরণ")}
               </th>
               <th className="align-middle text-center" rowSpan={2} style={{ width: "12%" }}>
-                নোট
+                {t("plNote", "নোট")}
               </th>
               <th className="text-center" colSpan={4}>
-                অর্থবছরের ত্রৈমাসিক বিভাজন (টাকায়)
+                {t("plQuarterly", "অর্থবছরের ত্রৈমাসিক বিভাজন (টাকায়)")}
               </th>
             </tr>
             <tr>
-              <th style={{ width: "12%" }}>১ম ত্রৈমাসিক</th>
-              <th style={{ width: "12%" }}>২য় ত্রৈমাসিক</th>
-              <th style={{ width: "12%" }}>৩য় ত্রৈমাসিক</th>
-              <th style={{ width: "12%" }}>৪র্থ ত্রৈমাসিক</th>
+              <th style={{ width: "12%" }}>{t("plQ1", "১ম ত্রৈমাসিক")}</th>
+              <th style={{ width: "12%" }}>{t("plQ2", "২য় ত্রৈমাসিক")}</th>
+              <th style={{ width: "12%" }}>{t("plQ3", "৩য় ত্রৈমাসিক")}</th>
+              <th style={{ width: "12%" }}>{t("plQ4", "৪র্থ ত্রৈমাসিক")}</th>
             </tr>
           </thead>
           <tbody className="text-slate-700">
@@ -100,13 +102,13 @@ const ProfitLossStatementSheet = ({ meta, isModal = false }) => {
       {/* Corporate Seal & Date */}
       <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-200 text-[8px] text-slate-600">
         <div>
-          <div>{meta?.dated || "তারিখ: ১৫ জুলাই, ২০২৫"}</div>
-          <div>{meta?.place || "স্থান: শায়েস্তাগঞ্জ, হবিগঞ্জ"}</div>
+          <div>{meta?.dated || t("plDated", "তারিখ: ১৫ জুলাই, ২০২৫")}</div>
+          <div>{meta?.place || t("plPlace", "স্থান: শায়েস্তাগঞ্জ, হবিগঞ্জ")}</div>
         </div>
         <div className="w-14 h-14 rounded-full border border-emerald-600/40 bg-emerald-50/40 flex items-center justify-center text-center text-[7px] text-primary font-bold leading-tight">
-          সিলমোহর
+          {t("sealLabel", "সিলমোহর")}
           <br />
-          শায়েস্তাগঞ্জ
+          {t("sealPlace", "শায়েস্তাগঞ্জ")}
         </div>
       </div>
     </div>

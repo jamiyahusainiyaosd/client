@@ -74,63 +74,63 @@ const TopAchieversFilter = ({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="শিক্ষার্থী, জামাত, শিক্ষাবোর্ড বা রোল নম্বর দিয়ে খুঁজুন..."
-            className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-white border border-slate-200/80 rounded-xl text-main placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => onSearchChange("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
-              title="মুছে ফেলুন"
-            >
-              <X className="w-3 h-3" />
-            </button>
-          )}
-        </div>
-
-        {/* Right Controls: Academic Year Dropdown & Reset */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {availableYears.length > 0 && (
-            <div className="relative flex-1 sm:flex-initial">
-              <select
-                value={academicYear}
-                onChange={(e) => onAcademicYearChange(e.target.value)}
-                className="w-full sm:w-auto px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-white border border-slate-200/80 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer shadow-2xs"
+              placeholder={t("searchPlaceholder", "শিক্ষার্থী, জামাত, শিক্ষাবোর্ড বা রোল নম্বর দিয়ে খুঁজুন...")}
+              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-white border border-slate-200/80 rounded-xl text-main placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                title={t("clearTitle", "মুছে ফেলুন")}
               >
-                <option value="all">সকল শিক্ষাবর্ষ</option>
-                {availableYears.map((year) => (
-                  <option key={year} value={year}>
-                    শিক্ষাবর্ষ: {year}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
 
-          {/* Reset Filters button if any filter is active */}
-          {isFiltered && (
-            <button
-              type="button"
-              onClick={() => {
-                onCategoryChange("all");
-                onSearchChange("");
-                onAcademicYearChange("all");
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-all cursor-pointer shadow-2xs active:scale-95"
-              title="ফিল্টার রিসেট করুন"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">রিসেট</span>
-            </button>
-          )}
+          {/* Right Controls: Academic Year Dropdown & Reset */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {availableYears.length > 0 && (
+              <div className="relative flex-1 sm:flex-initial">
+                <select
+                  value={academicYear}
+                  onChange={(e) => onAcademicYearChange(e.target.value)}
+                  className="w-full sm:w-auto px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-white border border-slate-200/80 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer shadow-2xs"
+                >
+                  <option value="all">{t("allYears", "সকল শিক্ষাবর্ষ")}</option>
+                  {availableYears.map((year) => (
+                    <option key={year} value={year}>
+                      {t("academicYearPrefix", "শিক্ষাবর্ষ:")} {year}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
-          {/* Total Count Badge */}
-          {totalCount > 0 && (
-            <span className="text-xs font-medium text-slate-600 bg-white px-3 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs font-mono hidden md:inline-block">
-              {totalCount} জন শিক্ষার্থী
-            </span>
-          )}
+            {/* Reset Filters button if any filter is active */}
+            {isFiltered && (
+              <button
+                type="button"
+                onClick={() => {
+                  onCategoryChange("all");
+                  onSearchChange("");
+                  onAcademicYearChange("all");
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-all cursor-pointer shadow-2xs active:scale-95"
+                title={t("resetFiltersTitle", "ফিল্টার রিসেট করুন")}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{t("resetBtn", "রিসেট")}</span>
+              </button>
+            )}
+
+            {/* Total Count Badge */}
+            {totalCount > 0 && (
+              <span className="text-xs font-medium text-slate-600 bg-white px-3 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs font-mono hidden md:inline-block">
+                {totalCount} {t("studentsCountLabel", "জন শিক্ষার্থী")}
+              </span>
+            )}
         </div>
       </div>
     </div>
