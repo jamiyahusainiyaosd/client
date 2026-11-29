@@ -11,7 +11,8 @@ const PhotoGalleryFilter = ({
   totalCount,
   categories = []
 }) => {
-  const { t, isRTL } = useTranslation("gallery");
+  const { t, language } = useTranslation("gallery");
+  const isNonBn = language !== "bn";
   const handleCategory = onCategoryChange || onSelectCategory;
   const handleViewMode = onViewModeChange || onSelectViewMode;
   const count = totalCount !== undefined ? totalCount : (itemCount !== undefined ? itemCount : 0);
@@ -53,7 +54,7 @@ const PhotoGalleryFilter = ({
         <div className="flex items-center justify-between md:justify-end gap-3 text-secondary font-label-sm text-xs sm:text-sm shrink-0">
           <span className="bg-white/80 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-xs font-medium">
             {t("photoCountPrefix", "মোট ")}{" "}
-            <strong className="text-primary">{isRTL ? count : toBn(count)}</strong>
+            <strong className="text-primary">{isNonBn ? count : toBn(count)}</strong>
             {t("photoCountSuffix", "টি ছবি প্রদর্শিত")}
           </span>
           <div className="flex items-center bg-white border border-slate-200/80 p-1 rounded-xl shadow-xs">

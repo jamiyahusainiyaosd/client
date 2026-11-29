@@ -10,7 +10,8 @@ const ResultsFilter = ({
   onClearSearch,
   totalCount = 0,
 }) => {
-  const { t, isRTL } = useTranslation("results");
+  const { t, language } = useTranslation("results");
+  const isNonBn = language !== "bn";
 
   const CATEGORIES = [
     { id: "all", label: t("catAll", "সকল ফলাফল") },
@@ -34,7 +35,7 @@ const ResultsFilter = ({
             const isSelected = activeCategory === cat.id;
             const label =
               cat.id === "all"
-                ? `${cat.label} (${isRTL ? totalCount : toBengaliDigits(totalCount)})`
+                ? `${cat.label} (${isNonBn ? totalCount : toBengaliDigits(totalCount)})`
                 : cat.label;
 
             return (

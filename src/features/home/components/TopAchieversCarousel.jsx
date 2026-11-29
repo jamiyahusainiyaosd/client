@@ -206,15 +206,15 @@ const TopAchieversCarousel = () => {
               const getCategoryLabel = (cat) => {
                 switch (cat) {
                   case "national":
-                    return "জাতীয় মেধা";
+                    return t("topAchievers.catNational", "জাতীয় মেধা");
                   case "division":
-                    return "বিভাগীয় মেধা";
+                    return t("topAchievers.catDivision", "বিভাগীয় মেধা");
                   case "district":
-                    return "জেলা মেধা";
+                    return t("topAchievers.catDistrict", "জেলা মেধা");
                   case "madrasa":
-                    return "বার্ষিক মেধা";
+                    return t("topAchievers.catMadrasa", "বার্ষিক মেধা");
                   default:
-                    return "শীর্ষ মেধা";
+                    return t("topAchievers.catDefault", "শীর্ষ মেধা");
                 }
               };
               const categoryLabel = student.category_display || getCategoryLabel(student.category);

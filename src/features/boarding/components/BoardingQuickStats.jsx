@@ -9,7 +9,8 @@ const toBengaliNumber = (num) => {
 };
 
 const BoardingQuickStats = () => {
-  const { t, isRTL } = useTranslation("boarding");
+  const { t, language } = useTranslation("boarding");
+  const isNonBn = language !== "bn";
   const { data: apiRules } = useQuery({
     queryKey: ["boardingRules", "all"],
     queryFn: () => boardingService.getAllRules("all"),
@@ -28,13 +29,13 @@ const BoardingQuickStats = () => {
 
   const stats = [
     {
-      number: `${isRTL ? totalRules : toBengaliNumber(totalRules)}+`,
+      number: `${isNonBn ? totalRules : toBengaliNumber(totalRules)}+`,
       label: t("stat1Label", "মোট আবাসিক নীতিমালা"),
       desc: t("stat1Desc", "কর্তৃপক্ষ কর্তৃক জারিকৃত সক্রিয় বিধিমালা"),
       icon: "verified_user",
     },
     {
-      number: isRTL ? `${categoryCount}` : `${toBengaliNumber(categoryCount)}টি`,
+      number: isNonBn ? `${categoryCount}` : `${toBengaliNumber(categoryCount)}টি`,
       label: t("stat2Label", "শৃঙ্খলা বিভাগ"),
       desc: t("stat2Desc", "সাধারণ, মেস, নামাজ, ছুটি ও বিশেষ নিষেধ"),
       icon: "category",

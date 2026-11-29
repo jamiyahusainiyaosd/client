@@ -15,7 +15,8 @@ import { useTranslation } from "../../../locales/i18n";
 
 const ResultsDetails = () => {
   const { id } = useParams();
-  const { t, isRTL, localizedPath } = useTranslation("results");
+  const { t, language, localizedPath } = useTranslation("results");
+  const isNonBn = language !== "bn";
 
   const [currentZoom, setCurrentZoom] = useState(1);
   const [copied, setCopied] = useState(false);
@@ -448,7 +449,7 @@ const ResultsDetails = () => {
                   {t("totalExaminees", "মোট পরীক্ষার্থী")}
                 </p>
                 <p className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                  {isRTL ? `${item.totalStudents}${t("personsSuffix", " জন")}` : `${toBengaliDigits(item.totalStudents)} জন`}
+                  {isNonBn ? `${item.totalStudents}${t("personsSuffix", " জন")}` : `${toBengaliDigits(item.totalStudents)} জন`}
                 </p>
               </div>
             </div>
@@ -464,7 +465,7 @@ const ResultsDetails = () => {
                   {t("passedStudents", "উত্তীর্ণ ছাত্র")}
                 </p>
                 <p className="text-base sm:text-lg font-bold text-emerald-800 mt-0.5">
-                  {isRTL ? `${item.passedStudents}${t("passedSuffix", " জন সফল")}` : `${toBengaliDigits(item.passedStudents)} জন সফল`}
+                  {isNonBn ? `${item.passedStudents}${t("passedSuffix", " জন সফল")}` : `${toBengaliDigits(item.passedStudents)} জন সফল`}
                 </p>
               </div>
             </div>
@@ -478,7 +479,7 @@ const ResultsDetails = () => {
               <div className="min-w-0">
                 <p className="text-xs text-slate-500 truncate">{t("passRateLabel", "পাসের হার")}</p>
                 <p className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                  {isRTL ? item.passRate : toBengaliDigits(item.passRate)}
+                  {isNonBn ? item.passRate : toBengaliDigits(item.passRate)}
                 </p>
               </div>
             </div>
@@ -540,7 +541,7 @@ const ResultsDetails = () => {
                       className="text-xs font-bold text-slate-700 px-2 py-1 bg-white border border-slate-200/80 rounded-lg min-w-[48px] text-center shadow-xs"
                       id="zoomLevel"
                     >
-                      {isRTL ? Math.round(currentZoom * 100) : toBengaliDigits(Math.round(currentZoom * 100))}%
+                      {isNonBn ? Math.round(currentZoom * 100) : toBengaliDigits(Math.round(currentZoom * 100))}%
                     </button>
                     <button
                       type="button"
@@ -584,7 +585,7 @@ const ResultsDetails = () => {
                             : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/70"
                           }`}
                       >
-                        {t("pagePrefix", "পৃষ্ঠা")} {isRTL ? idx + 1 : toBengaliDigits(idx + 1)}
+                        {t("pagePrefix", "পৃষ্ঠা")} {isNonBn ? idx + 1 : toBengaliDigits(idx + 1)}
                       </button>
                     ))}
                   </div>
@@ -753,7 +754,7 @@ const ResultsDetails = () => {
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      {isRTL ? "80% — 100%" : "৮০% — ১০০%"}
+                      {isNonBn ? "80% — 100%" : "৮০% — ১০০%"}
                     </span>
                   </div>
 
@@ -767,7 +768,7 @@ const ResultsDetails = () => {
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      {isRTL ? "70% — 79%" : "৭০% — ৭৯%"}
+                      {isNonBn ? "70% — 79%" : "৭০% — ৭৯%"}
                     </span>
                   </div>
 
@@ -781,7 +782,7 @@ const ResultsDetails = () => {
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      {isRTL ? "60% — 69%" : "৬০% — ৬৯%"}
+                      {isNonBn ? "60% — 69%" : "৬০% — ৬৯%"}
                     </span>
                   </div>
 
@@ -795,7 +796,7 @@ const ResultsDetails = () => {
                       </span>
                     </div>
                     <span className="text-xs text-slate-500 mt-1 font-medium">
-                      {isRTL ? "40% — 59%" : "৪০% — ৫৯%"}
+                      {isNonBn ? "40% — 59%" : "৪০% — ৫৯%"}
                     </span>
                   </div>
                 </div>

@@ -8,7 +8,8 @@ const toBengaliNumber = (num) => {
 };
 
 const CoCurricularHero = ({ totalActivities = 10 }) => {
-  const { t, isRTL } = useTranslation("cocurricular");
+  const { t, language } = useTranslation("cocurricular");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="w-full bg-[#f1f3ff] border-b border-slate-200/60 pt-6 sm:pt-10 pb-8 sm:pb-12">
@@ -43,7 +44,7 @@ const CoCurricularHero = ({ totalActivities = 10 }) => {
               <Trophy className="w-4 h-4 text-emerald-600 shrink-0" />
               {t("activeClubsLabel", "সক্রিয় ফোরাম ও ক্লাব:")}{" "}
               <strong className="text-main font-bold">
-                {isRTL ? totalActivities : `${toBengaliNumber(totalActivities)}টি`}
+                {isNonBn ? totalActivities : `${toBengaliNumber(totalActivities)}টি`}
               </strong>
             </span>
             <span className="hidden sm:inline text-slate-300">•</span>

@@ -8,7 +8,8 @@ const toBengaliNumber = (num) => {
 };
 
 const BoardingHero = ({ totalRules = 26 }) => {
-  const { t, isRTL } = useTranslation("boarding");
+  const { t, language } = useTranslation("boarding");
+  const isNonBn = language !== "bn";
   const handlePrint = () => {
     window.print();
   };
@@ -57,7 +58,7 @@ const BoardingHero = ({ totalRules = 26 }) => {
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               {t("totalRulesLabel", "মোট বিধিমালা:")}{" "}
               <strong className="text-main font-bold">
-                {isRTL ? totalRules : `${toBengaliNumber(totalRules)}টি`}
+                {isNonBn ? totalRules : `${toBengaliNumber(totalRules)}টি`}
               </strong>
             </span>
           </div>

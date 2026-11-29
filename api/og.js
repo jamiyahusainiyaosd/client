@@ -29,19 +29,24 @@ const fetchWithTimeout = async (url, timeoutMs = 4000) => {
 export default async function handler(req, res) {
   const { type = "notice", id = "", lang = "bn" } = req.query || {};
   const isAr = lang === "ar";
+  const isEn = lang === "en";
   const siteName = isAr
     ? "الجامعة الحسينية شايستاجنج مدرسة"
+    : isEn
+    ? "Jamiya Husainiya Shayestaganj Madrasah"
     : "জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ মাদ্রাসা";
 
   let title = siteName;
   let description = isAr
     ? "الموقع الرسمي للجامعة الحسينية شايستاجنج مدرسة، حبيب جنج."
+    : isEn
+    ? "Official website of Jamiya Husainiya Shayestaganj Madrasah, Habiganj."
     : "জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জ মাদ্রাসা, হবিগঞ্জ — অফিসিয়াল ওয়েবসাইট।";
   let image = `${SITE_URL}/logo.png`;
-  let pagePath = isAr ? "/ar" : "/";
+  let pagePath = isAr ? "/ar" : isEn ? "/en" : "/";
 
   if (id) {
-    const prefix = isAr ? "/ar" : "";
+    const prefix = isAr ? "/ar" : isEn ? "/en" : "";
     if (type === "notice") {
       pagePath = `${prefix}/notice/${id}`;
       const json = await fetchWithTimeout(`${API_BASE}/notices/${encodeURIComponent(id)}`);
@@ -57,7 +62,7 @@ export default async function handler(req, res) {
       const item = json?.data || json;
       const cls = item?.studentClassName || item?.class_name;
       if (cls) {
-        title = `${cls} - ${isAr ? "النتائج" : "ফলাফল"} | ${siteName}`;
+        title = `${cls} - ${isAr ? "النتائج" : isEn ? "Results" : "ফলাফল"} | ${siteName}`;
         description = item.studentClassDescription || item.description || description;
       }
       const resultImg =
@@ -87,7 +92,7 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
 
   return res.status(200).send(`<!doctype html>
-<html lang="${isAr ? "ar" : "bn"}">
+<html lang="${isAr ? "ar" : isEn ? "en" : "bn"}">
 <head>
   <meta charset="utf-8" />
   <title>${cleanTitle}</title>

@@ -11,7 +11,8 @@ const NoticeFilter = ({
   totalCount = 0,
   categoryCounts = {},
 }) => {
-  const { t, isRTL } = useTranslation("notice");
+  const { t, language } = useTranslation("notice");
+  const isNonBn = language !== "bn";
 
   const NOTICE_CATEGORIES = [
     { id: "all", label: t("catAll", "সকল নোটিশ"), icon: "select_all" },
@@ -115,7 +116,7 @@ const NoticeFilter = ({
               const isSelected = activeCategory === cat.id;
               const count =
                 cat.id === "all" ? totalCount : categoryCounts[cat.id] ?? 0;
-              const label = `${cat.label} (${isRTL ? count : toBengaliDigits(count)})`;
+              const label = `${cat.label} (${isNonBn ? count : toBengaliDigits(count)})`;
 
               return (
                 <button

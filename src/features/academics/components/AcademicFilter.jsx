@@ -13,7 +13,8 @@ const AcademicFilter = ({
   from = 1,
   to = 9,
 }) => {
-  const { t, isRTL } = useTranslation("academic");
+  const { t, language } = useTranslation("academic");
+  const isNonBn = language !== "bn";
 
   const categories = [
     { key: "সকল বিভাগ", label: t("catAll", "সকল বিভাগ") },
@@ -49,7 +50,7 @@ const AcademicFilter = ({
             <span className="material-symbols-outlined text-[18px] text-primary">
               school
             </span>
-            {isRTL ? (
+            {isNonBn ? (
               <span>
                 {t("showingSummaryPrefix", "প্রদর্শিত ")}
                 <strong className="text-slate-900 font-semibold">

@@ -20,10 +20,30 @@ import arGrants from "./ar/grants.json";
 import arFinancial from "./ar/financial.json";
 import arFormer from "./ar/former.json";
 import arAchievers from "./ar/achievers.json";
+import enCommon from "./en/common.json";
+import enNavbar from "./en/navbar.json";
+import enFooter from "./en/footer.json";
+import enHome from "./en/home.json";
+import enAbout from "./en/about.json";
+import enContact from "./en/contact.json";
+import enTeachers from "./en/teachers.json";
+import enRoutine from "./en/routine.json";
+import enNotice from "./en/notice.json";
+import enAdmission from "./en/admission.json";
+import enAcademic from "./en/academic.json";
+import enResults from "./en/results.json";
+import enBoarding from "./en/boarding.json";
+import enMeal from "./en/meal.json";
+import enCocurricular from "./en/cocurricular.json";
+import enGallery from "./en/gallery.json";
+import enGrants from "./en/grants.json";
+import enFinancial from "./en/financial.json";
+import enFormer from "./en/former.json";
+import enAchievers from "./en/achievers.json";
 
 export const DEFAULT_LANGUAGE = "bn";
-export const PREFIXED_LANGUAGES = ["ar"]; // Future: ["ar", "en"]
-export const SUPPORTED_LANGUAGES = ["bn", "ar"];
+export const PREFIXED_LANGUAGES = ["ar", "en"];
+export const SUPPORTED_LANGUAGES = ["bn", "ar", "en"];
 
 const RESOURCES = {
   ar: {
@@ -47,6 +67,28 @@ const RESOURCES = {
     financial: arFinancial,
     former: arFormer,
     achievers: arAchievers,
+  },
+  en: {
+    common: enCommon,
+    navbar: enNavbar,
+    footer: enFooter,
+    home: enHome,
+    about: enAbout,
+    contact: enContact,
+    teachers: enTeachers,
+    routine: enRoutine,
+    notice: enNotice,
+    admission: enAdmission,
+    academic: enAcademic,
+    results: enResults,
+    boarding: enBoarding,
+    meal: enMeal,
+    cocurricular: enCocurricular,
+    gallery: enGallery,
+    grants: enGrants,
+    financial: enFinancial,
+    former: enFormer,
+    achievers: enAchievers,
   },
 };
 

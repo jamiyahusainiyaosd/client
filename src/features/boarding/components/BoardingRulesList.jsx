@@ -16,7 +16,8 @@ const toBengaliNumber = (num) => {
 const ITEMS_PER_PAGE = 8;
 
 const BoardingRulesList = () => {
-  const { t, isRTL } = useTranslation("boarding");
+  const { t, language } = useTranslation("boarding");
+  const isNonBn = language !== "bn";
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
@@ -248,7 +249,7 @@ const BoardingRulesList = () => {
           <span>
             {t("showingPrefix", "প্রদর্শিত হচ্ছে:")}{" "}
             <strong className="text-slate-800 font-bold">
-              {isRTL ? filteredRules.length : `${toBengaliNumber(filteredRules.length)}টি`}
+              {isNonBn ? filteredRules.length : `${toBengaliNumber(filteredRules.length)}টি`}
             </strong>{" "}
             {t("rulesSuffix", "নীতিমালা")}
           </span>
@@ -267,14 +268,14 @@ const BoardingRulesList = () => {
           <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs sm:text-sm text-amber-800">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>সার্ভার থেকে সরাসরি তথ্য লোড হতে বিঘ্ন ঘটেছে।</span>
+              <span>{t("loadError", "সার্ভার থেকে সরাসরি তথ্য লোড হতে বিঘ্ন ঘটেছে।")}</span>
             </div>
             <button
               onClick={() => refetch()}
               className="inline-flex items-center gap-1 text-xs font-semibold text-amber-900 bg-amber-200/70 hover:bg-amber-200 px-3 py-1 rounded-lg transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3 h-3" />
-              পুনরায় চেষ্টা
+              {t("retry", "পুনরায় চেষ্টা")}
             </button>
           </div>
         )}
@@ -327,7 +328,7 @@ const BoardingRulesList = () => {
                           : "bg-white text-slate-900 border border-slate-200/80"
                       }`}
                     >
-                      {isRTL ? globalIndex : toBengaliNumber(globalIndex)}
+                      {isNonBn ? globalIndex : toBengaliNumber(globalIndex)}
                     </div>
 
                     {/* Rule Content */}

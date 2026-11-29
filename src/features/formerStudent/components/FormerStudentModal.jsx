@@ -5,7 +5,8 @@ import StudentAvatar from "./StudentAvatar";
 import { useTranslation } from "../../../locales/i18n";
 
 const FormerStudentModal = ({ isOpen, student, onClose }) => {
-  const { t, isRTL } = useTranslation("former");
+  const { t, language } = useTranslation("former");
+  const isNonBn = language !== "bn";
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!isOpen) return;
@@ -91,7 +92,7 @@ const FormerStudentModal = ({ isOpen, student, onClose }) => {
                   {t("passYear", "পাশের সাল")}
                 </span>
                 <span className="text-slate-900 font-semibold font-body-sm text-xs sm:text-sm">
-                  {isRTL ? student.pass_year : `${toBengaliDigits(student.pass_year)} (${student.pass_year})`}
+                  {isNonBn ? student.pass_year : `${toBengaliDigits(student.pass_year)} (${student.pass_year})`}
                 </span>
               </div>
             )}

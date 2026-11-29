@@ -15,7 +15,8 @@ const VideoGalleryHero = ({
   categoryCount = 3,
   academicSession,
 }) => {
-  const { t, isRTL } = useTranslation("gallery");
+  const { t, language } = useTranslation("gallery");
+  const isNonBn = language !== "bn";
   const session = academicSession || getDynamicAcademicSession();
 
   return (
@@ -56,7 +57,7 @@ const VideoGalleryHero = ({
             </div>
             <div>
               <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
-                {isRTL ? totalCount : `${toBn(totalCount)}টি`}
+                {isNonBn ? totalCount : `${toBn(totalCount)}টি`}
               </span>
               <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
                 {t("totalVideosLabel", "সংরক্ষিত মূল ভিডিও")}
@@ -71,7 +72,7 @@ const VideoGalleryHero = ({
             </div>
             <div>
               <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
-                {isRTL ? categoryCount : `${toBn(categoryCount)}টি`}
+                {isNonBn ? categoryCount : `${toBn(categoryCount)}টি`}
               </span>
               <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
                 {t("deptsLabel", "আলাদা বিভাগ")}
@@ -101,7 +102,7 @@ const VideoGalleryHero = ({
             </div>
             <div>
               <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">{session}</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">চলতি শিক্ষাবর্ষ</span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">{t("currentSessionLabel", "চলতি শিক্ষাবর্ষ")}</span>
             </div>
           </div>
         </div>

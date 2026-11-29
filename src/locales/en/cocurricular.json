@@ -1,0 +1,16 @@
+{
+  "badge": "Co-Curricular Activities",
+  "subBadge": "Talent Development & Prophetic Tarbiyat",
+  "titlePrefix": "Co-Curricular ",
+  "titleHighlight": "Activities",
+  "description": "Alongside the core academic curriculum, Jamiya Husainiya Madrasah offers a rich and structured range of co-curricular activities to nurture students' talents, creativity, and spiritual growth.",
+  "activeClubsLabel": "Active Forums & Clubs:",
+  "supervisionLabel": "Supervision: Senior Muhaddithin & Experienced Teachers",
+  "allActivities": "All Activities",
+  "searchPlaceholder": "Activity or teacher name...",
+  "loadError": "Failed to load activities from server.",
+  "retry": "Try Again",
+  "loadingAria": "Loading co-curricular activities",
+  "inCharge": "In Charge:",
+  "noActivitiesFound": "No activities found"
+}

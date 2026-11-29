@@ -4,7 +4,7 @@ import { useTranslation } from "../../../locales/i18n";
 const FIRST_SLIDE_IMAGE = "/hero-banner-premium.svg";
 
 const ImageSlider = () => {
-  const { t, isRTL } = useTranslation("home");
+  const { t, isRTL, language } = useTranslation("home");
 
   return (
     <section className="relative w-full pt-[90px] sm:pt-[96px] overflow-hidden bg-watt-bg">
@@ -34,6 +34,12 @@ const ImageSlider = () => {
               {isRTL ? (
                 <h2 className="text-white font-bold text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug sm:leading-tight font-display drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                   ﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾
+                </h2>
+              ) : language === "en" ? (
+                <h2 className="text-white font-bold text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug sm:leading-tight font-display drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                  {t("hero.ayahLine1", "\"O my Lord!")} <br className="hidden sm:inline" />
+                  {t("hero.ayahLine2", "Increase me")} <br className="hidden sm:inline" />
+                  {t("hero.ayahLine3", "in knowledge.\"")}
                 </h2>
               ) : (
                 <h2 className="text-white font-bold text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug sm:leading-tight font-display drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">

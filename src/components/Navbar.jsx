@@ -24,7 +24,8 @@ const Navbar = () => {
   });
 
   const { contact } = useContactSettings();
-  const { t, localizedPath, isRTL } = useTranslation("navbar");
+  const { t, localizedPath, language } = useTranslation("navbar");
+  const isNonBn = language !== "bn";
 
   const location = useLocation();
   const currentPath = stripLanguagePrefix(location.pathname);
@@ -380,8 +381,8 @@ const Navbar = () => {
                   }`}
                 >
                   {admissionStatus?.is_open === false
-                    ? (isRTL ? t("admissionClosed", "ভর্তি সমাপ্ত") : (admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"))
-                    : (isRTL ? t("admissionOpen", "চলমান") : (admissionStatus?.badge_text_open || "চলমান"))}
+                    ? (isNonBn ? t("admissionClosed", "ভর্তি সমাপ্ত") : (admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"))
+                    : (isNonBn ? t("admissionOpen", "চলমান") : (admissionStatus?.badge_text_open || "চলমান"))}
                 </span>
               </NavLink>
 
@@ -650,8 +651,8 @@ const Navbar = () => {
               }`}
             >
               {admissionStatus?.is_open === false
-                ? (isRTL ? t("admissionClosed", "ভর্তি সমাপ্ত") : (admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"))
-                : (isRTL ? t("admissionOpen", "চলমান") : (admissionStatus?.badge_text_open || "চলমান"))}
+                ? (isNonBn ? t("admissionClosed", "ভর্তি সমাপ্ত") : (admissionStatus?.badge_text_closed || "ভর্তি সমাপ্ত"))
+                : (isNonBn ? t("admissionOpen", "চলমান") : (admissionStatus?.badge_text_open || "চলমান"))}
             </span>
           </NavLink>
         </div>

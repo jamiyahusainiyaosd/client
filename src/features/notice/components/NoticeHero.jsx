@@ -4,7 +4,8 @@ import AcademicYear from "../../../components/AcademicYear";
 import { useTranslation } from "../../../locales/i18n";
 
 const NoticeHero = ({ totalCount = 21 }) => {
-  const { t, isRTL } = useTranslation("notice");
+  const { t, language } = useTranslation("notice");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70">
@@ -48,7 +49,7 @@ const NoticeHero = ({ totalCount = 21 }) => {
                 {t("totalPublished", "প্রকাশিত সর্বমোট")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                {isRTL ? `${totalCount}${t("noticesSuffix", " টি নোটিশ")}` : `${toBengaliDigits(totalCount)} টি নোটিশ`}
+                {isNonBn ? `${totalCount}${t("noticesSuffix", " টি নোটিশ")}` : `${toBengaliDigits(totalCount)} টি নোটিশ`}
               </p>
             </div>
           </div>

@@ -10,7 +10,8 @@ const VideoGalleryFilter = ({
   totalCount = 4,
   categories = []
 }) => {
-  const { t, isRTL } = useTranslation("gallery");
+  const { t, language } = useTranslation("gallery");
+  const isNonBn = language !== "bn";
   const handleCategory = onCategoryChange || onSelectCategory;
   const handleViewMode = onViewModeChange || onSelectViewMode;
   const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
@@ -52,7 +53,7 @@ const VideoGalleryFilter = ({
         <div className="flex items-center justify-between sm:justify-end gap-3 text-secondary font-label-sm text-xs sm:text-sm shrink-0 w-full sm:w-auto">
           <span className="bg-white/80 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-xs font-medium">
             {t("videoCountPrefix", "মোট ")}{" "}
-            <strong className="text-primary">{isRTL ? totalCount : toBn(totalCount)}</strong>
+            <strong className="text-primary">{isNonBn ? totalCount : toBn(totalCount)}</strong>
             {t("videoCountSuffix", "টি ভিডিও")}
           </span>
           <div className="flex items-center bg-white border border-slate-200/80 p-1 rounded-xl shadow-xs">

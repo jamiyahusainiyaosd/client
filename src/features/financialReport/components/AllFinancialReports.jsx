@@ -27,7 +27,8 @@ const getDynamicAcademicSession = () => {
 };
 
 const AllFinancialReports = ({ academicSession }) => {
-  const { t, isRTL } = useTranslation("financial");
+  const { t, language } = useTranslation("financial");
+  const isNonBn = language !== "bn";
   const [modalDocument, setModalDocument] = useState(null);
   const session = academicSession || getDynamicAcademicSession();
 
@@ -116,7 +117,7 @@ const AllFinancialReports = ({ academicSession }) => {
               <div>
                 <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
                   {reportsList.length > 0
-                    ? isRTL
+                    ? isNonBn
                       ? reportsList.length
                       : `${toBn(reportsList.length)}টি`
                     : t("savedWord", "সংরক্ষিত")}
@@ -204,8 +205,8 @@ const AllFinancialReports = ({ academicSession }) => {
             <div className="w-full py-16 text-center">
               <div className="max-w-md mx-auto bg-[#f1f3ff] p-8 rounded-2xl border border-slate-200/80">
                 <span className="material-symbols-outlined text-5xl text-slate-300 mb-2">account_balance</span>
-                <h3 className="text-lg font-bold text-slate-800 mb-1">কোনো প্রতিবেদন পাওয়া যায়নি</h3>
-                <p className="text-slate-500 text-xs sm:text-sm">বর্তমানে কোনো অডিট রিপোর্ট বা আর্থিক বিবরণী প্রকাশিত নেই।</p>
+                <h3 className="text-lg font-bold text-slate-800 mb-1">{t("noReportsTitle", "কোনো প্রতিবেদন পাওয়া যায়নি")}</h3>
+                <p className="text-slate-500 text-xs sm:text-sm">{t("noReportsDesc", "বর্তমানে কোনো অডিট রিপোর্ট বা আর্থিক বিবরণী প্রকাশিত নেই।")}</p>
               </div>
             </div>
           ) : (
@@ -277,7 +278,7 @@ const AllFinancialReports = ({ academicSession }) => {
                 className="inline-flex items-center gap-2 bg-primary hover:bg-primary/95 text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[16px]">print</span>
-                <span>প্রিন্ট / ডাউনলোড করুন</span>
+                <span>{t("printDownload", "প্রিন্ট / ডাউনলোড করুন")}</span>
               </button>
               <button
                 type="button"

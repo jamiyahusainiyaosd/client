@@ -4,7 +4,8 @@ import homeService from "../services/home.services";
 import { useTranslation } from "../../../locales/i18n";
 
 const Marquee = () => {
-  const { t, isRTL } = useTranslation("home");
+  const { t, language } = useTranslation("home");
+  const isNonBn = language !== "bn";
 
   const { data } = useQuery({
     queryKey: ["marqueeAnnouncements"],
@@ -13,7 +14,7 @@ const Marquee = () => {
 
   const announcements = useMemo(() => {
     const rawList = data?.data || data?.results || data;
-    if (Array.isArray(rawList) && rawList.length > 0 && !isRTL) {
+    if (Array.isArray(rawList) && rawList.length > 0 && !isNonBn) {
       return rawList
         .map((item) => (typeof item === "string" ? item : item?.text))
         .filter(Boolean);
@@ -23,7 +24,7 @@ const Marquee = () => {
       t("marquee.default2", "হিফয, নুরানী ও কিতাব বিভাগ সমূহে ভর্তি চলছে।"),
       t("marquee.default3", "যেকোনো জরুরি প্রয়োজনে অফিস হটলাইনে যোগাযোগ করুন: +880 1751 699909"),
     ];
-  }, [data, isRTL, t]);
+  }, [data, isNonBn, t]);
 
   const animationDuration = Math.max(10, announcements.length * 3);
 

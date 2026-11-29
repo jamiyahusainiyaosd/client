@@ -28,7 +28,8 @@ const AcademicDetail = ({
   customFeatures = [],
   customRoutines = [],
 }) => {
-  const { t, isRTL, localizedPath } = useTranslation("academic");
+  const { t, language, localizedPath } = useTranslation("academic");
+  const isNonBn = language !== "bn";
   const [toastMessage] = useState("");
 
   const studentCount = Number(classStudentCount) || 0;
@@ -180,7 +181,7 @@ const AcademicDetail = ({
                       {t("deptOverviewTitle", "বিভাগের মূল বিবরণ ও পাঠ্য উদ্দেশ্য")}
                     </h2>
                     <p className="text-xs text-slate-500">
-                      {isRTL ? `${t("deptCurriculumSub", "বিভাগীয় বিশেষ কারিকুলাম")} (${derivedLevel})` : `${derivedLevel} বিভাগীয় বিশেষ কারিকুলাম`}
+                      {isNonBn ? `${t("deptCurriculumSub", "বিভাগীয় বিশেষ কারিকুলাম")} (${derivedLevel})` : `${derivedLevel} বিভাগীয় বিশেষ কারিকুলাম`}
                     </p>
                   </div>
                 </div>
@@ -240,7 +241,7 @@ const AcademicDetail = ({
                         {t("dailyRoutineTitle", "দৈনিক সময়সূচি ও পাঠ পরিক্রমা")}
                       </h2>
                       <p className="text-xs text-slate-500">
-                        {isRTL ? `${t("routineSub", "সুশৃঙ্খল রুটিন:")} ${className}` : `${className}র সুশৃঙ্খল রুটিন`}
+                        {isNonBn ? `${t("routineSub", "সুশৃঙ্খল রুটিন:")} ${className}` : `${className}র সুশৃঙ্খল রুটিন`}
                       </p>
                     </div>
                   </div>
@@ -321,7 +322,7 @@ const AcademicDetail = ({
                 <div className="bg-white rounded-xl p-3.5 border border-slate-200/70 shadow-xs">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-2xl sm:text-3xl font-bold text-slate-900">
-                      {seatCount > 0 ? (isRTL ? seatCount : toBengaliDigits(seatCount)) : t("openSeats", "উন্মুক্ত")}
+                      {seatCount > 0 ? (isNonBn ? seatCount : toBengaliDigits(seatCount)) : t("openSeats", "উন্মুক্ত")}
                     </span>
                     <span className="text-xs text-slate-500 font-medium">{t("seatsUnit", "টি আসন")}</span>
                   </div>
@@ -336,9 +337,9 @@ const AcademicDetail = ({
                         />
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2 font-medium">
-                        <span>{isRTL ? `${studentCount} ${t("enrolledPrefix", "জন ভর্তি")}` : `${toBengaliDigits(studentCount)} জন ভর্তি`}</span>
+                        <span>{isNonBn ? `${studentCount} ${t("enrolledPrefix", "জন ভর্তি")}` : `${toBengaliDigits(studentCount)} জন ভর্তি`}</span>
                         <span className="text-primary font-bold">
-                          {isRTL ? `${remainingSeats} ${t("vacantSuffix", "টি আসন খালি")}` : `${toBengaliDigits(remainingSeats)}টি আসন খালি`}
+                          {isNonBn ? `${remainingSeats} ${t("vacantSuffix", "টি আসন খালি")}` : `${toBengaliDigits(remainingSeats)}টি আসন খালি`}
                         </span>
                       </div>
                     </>
@@ -360,7 +361,7 @@ const AcademicDetail = ({
                 <div className="bg-white rounded-xl p-3.5 border border-slate-200/70 shadow-xs">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">
-                      {isRTL ? studentCount : toBengaliDigits(studentCount)}
+                      {isNonBn ? studentCount : toBengaliDigits(studentCount)}
                     </span>
                     <span className="text-xs text-slate-500 font-medium">{t("studentsUnit", "জন শিক্ষার্থী")}</span>
                   </div>
@@ -400,7 +401,7 @@ const AcademicDetail = ({
                   {t("admissionRelated", "ভর্তি সংক্রান্ত")}
                 </span>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  {isRTL ? t("admissionCtaDesc", "এই জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।") : `${className} জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।`}
+                  {isNonBn ? t("admissionCtaDesc", "এই জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।") : `${className} জামাতে ভর্তি হতে সরাসরি যোগাযোগ করুন অথবা অনলাইন ভর্তি ফরম পূরণ করুন।`}
                 </p>
                 <Link
                   to={localizedPath("/admission")}
@@ -446,7 +447,7 @@ const AcademicDetail = ({
                           {item.level || getCategoryForClass(item.class_name)}
                         </span>
                         <span className="text-[11px] text-slate-500 font-medium">
-                          {isRTL ? `${item.student_count || 0} ${t("studentsCountUnit", "জন ছাত্র")}` : `${toBengaliDigits(item.student_count || 0)} জন ছাত্র`}
+                          {isNonBn ? `${item.student_count || 0} ${t("studentsCountUnit", "জন ছাত্র")}` : `${toBengaliDigits(item.student_count || 0)} জন ছাত্র`}
                         </span>
                       </div>
 

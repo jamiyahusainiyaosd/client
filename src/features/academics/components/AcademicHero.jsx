@@ -3,7 +3,8 @@ import { toBengaliDigits } from "../utils/academicUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const AcademicHero = ({ totalCount = 17, displayedCount = 9 }) => {
-  const { t, isRTL } = useTranslation("academic");
+  const { t, language } = useTranslation("academic");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-10 sm:pb-14 border-b border-slate-200/60">
@@ -46,7 +47,7 @@ const AcademicHero = ({ totalCount = 17, displayedCount = 9 }) => {
                 {t("totalDeptsLabel", "মোট বিভাগ ও জামাত")}
               </span>
               <span className="block text-sm sm:text-base lg:text-lg text-slate-900 font-bold">
-                {isRTL ? `${totalCount}${t("classesSuffix", "টি ক্লাস")}` : `${toBengaliDigits(totalCount)}টি ক্লাস`}
+                {isNonBn ? `${totalCount}${t("classesSuffix", "টি ক্লাস")}` : `${toBengaliDigits(totalCount)}টি ক্লাস`}
               </span>
             </div>
           </div>
@@ -60,7 +61,7 @@ const AcademicHero = ({ totalCount = 17, displayedCount = 9 }) => {
                 {t("displayedLabel", "প্রদর্শিত ক্লাস")}
               </span>
               <span className="block text-sm sm:text-base lg:text-lg text-slate-900 font-bold">
-                {isRTL ? `${displayedCount}${t("jamatSuffix", "টি জামাত")}` : `${toBengaliDigits(displayedCount)}টি জামাত`}
+                {isNonBn ? `${displayedCount}${t("jamatSuffix", "টি জামাত")}` : `${toBengaliDigits(displayedCount)}টি জামাত`}
               </span>
             </div>
           </div>

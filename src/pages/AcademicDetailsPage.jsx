@@ -60,7 +60,7 @@ const AcademicDetailPage = () => {
   const classDescription = info?.class_description || "";
   const courseCode = info?.course_code || "";
   const level = info?.category || info?.level || "";
-  const admissionStatus = info?.admission_status || "ভর্তি চলমান";
+  const admissionStatus = info?.admission_status || t("admissionOngoing", "ভর্তি চলমান");
   const routineBadge = info?.routine_badge || "";
   const teacherNote = info?.teacher_note || "";
 
@@ -72,9 +72,9 @@ const AcademicDetailPage = () => {
   ].filter((f) => f.title && f.desc);
 
   const customRoutines = [
-    { time: info?.routine_1_time, title: info?.routine_1_title, label: "১ম অধিবেশন" },
-    { time: info?.routine_2_time, title: info?.routine_2_title, label: "২য় অধিবেশন" },
-    { time: info?.routine_3_time, title: info?.routine_3_title, label: "৩য় অধিবেশন" },
+    { time: info?.routine_1_time, title: info?.routine_1_title, label: t("session1", "১ম অধিবেশন") },
+    { time: info?.routine_2_time, title: info?.routine_2_title, label: t("session2", "২য় অধিবেশন") },
+    { time: info?.routine_3_time, title: info?.routine_3_title, label: t("session3", "৩য় অধিবেশন") },
   ].filter((r) => r.time && r.title);
 
   return (

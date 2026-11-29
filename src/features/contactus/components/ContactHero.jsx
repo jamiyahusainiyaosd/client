@@ -4,7 +4,8 @@ import { useTranslation } from "../../../locales/i18n";
 
 const ContactHero = () => {
   const { contact } = useContactSettings();
-  const { t, isRTL } = useTranslation("contact");
+  const { t, language } = useTranslation("contact");
+  const isNonBn = language !== "bn";
   return (
     <section
       className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70"
@@ -66,7 +67,7 @@ const ContactHero = () => {
               </div>
               <div className="min-w-0">
                 <div className="text-[11px] text-slate-500 font-medium">
-                  {isRTL ? t("helpline", "জরুরি হেল্পলাইন") : (contact.primary_phone_label || "জরুরি হেল্পলাইন")}
+                  {isNonBn ? t("helpline", "জরুরি হেল্পলাইন") : (contact.primary_phone_label || "জরুরি হেল্পলাইন")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-900 truncate font-mono">
                   {contact.primary_phone}
@@ -82,7 +83,7 @@ const ContactHero = () => {
               </div>
               <div className="min-w-0">
                 <div className="text-[11px] text-slate-500 font-medium">
-                  {isRTL ? t("officialEmail", "অফিসিয়াল ই-মেইল") : (contact.primary_email_label || "অফিসিয়াল ই-মেইল")}
+                  {isNonBn ? t("officialEmail", "অফিসিয়াল ই-মেইল") : (contact.primary_email_label || "অফিসিয়াল ই-মেইল")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                   {contact.primary_email}

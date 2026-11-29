@@ -5,7 +5,8 @@ import AcademicYear from "../../../components/AcademicYear";
 import { useTranslation } from "../../../locales/i18n";
 
 const ResultsHero = ({ totalResults = 16, academicYear }) => {
-  const { t, localizedPath, isRTL } = useTranslation("results");
+  const { t, localizedPath, language } = useTranslation("results");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70">
@@ -59,7 +60,7 @@ const ResultsHero = ({ totalResults = 16, academicYear }) => {
                 {t("publishedClassesLabel", "প্রকাশিত জামাত")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                {isRTL ? `${totalResults}${t("classesSuffix", " টি শ্রেণি")}` : `${toBengaliDigits(totalResults)} টি শ্রেণি`}
+                {isNonBn ? `${totalResults}${t("classesSuffix", " টি শ্রেণি")}` : `${toBengaliDigits(totalResults)} টি শ্রেণি`}
               </p>
             </div>
           </div>

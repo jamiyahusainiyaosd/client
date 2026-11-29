@@ -14,7 +14,8 @@ import { useTranslation } from "../locales/i18n";
 
 const Footer = () => {
   const { contact } = useContactSettings();
-  const { t, localizedPath, isRTL } = useTranslation("footer");
+  const { t, localizedPath, language } = useTranslation("footer");
+  const isNonBn = language !== "bn";
   return (
     <footer className="relative bg-white text-slate-700 overflow-hidden border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pb-8">
@@ -202,7 +203,7 @@ const Footer = () => {
                   <span className="mt-0.5 h-7 w-7 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 group-hover:bg-emerald-100 transition-colors flex-shrink-0">
                     <FaMapMarkerAlt className="text-xs" />
                   </span>
-                  <span>{isRTL ? t("addressAr", contact.address) : contact.address}</span>
+                  <span>{isNonBn ? t("addressAr", contact.address) : contact.address}</span>
                 </a>
               </li>
               <li className="pt-2 mt-1 border-t border-slate-200/70 space-y-2">
@@ -221,7 +222,7 @@ const Footer = () => {
                   <div className="rounded-xl bg-pink-50/70 border border-pink-200/70 px-3.5 py-2 text-xs text-slate-700 shadow-xs flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-bold text-pink-700 block">
-                        {t("bkash", "বিকাশ")} ({isRTL ? t("personal", "পার্সোনাল") : (contact.bkash_type_display || "পার্সোনাল")})
+                        {t("bkash", "বিকাশ")} ({isNonBn ? t("personal", "পার্সোনাল") : (contact.bkash_type_display || "পার্সোনাল")})
                       </span>
                       <span className="font-mono font-bold text-slate-900">
                         {contact.bkash_number}
@@ -236,7 +237,7 @@ const Footer = () => {
                   <div className="rounded-xl bg-orange-50/70 border border-orange-200/70 px-3.5 py-2 text-xs text-slate-700 shadow-xs flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-bold text-orange-700 block">
-                        {t("nagad", "নগদ")} ({isRTL ? t("personal", "পার্সোনাল") : (contact.nagad_type_display || "পার্সোনাল")})
+                        {t("nagad", "নগদ")} ({isNonBn ? t("personal", "পার্সোনাল") : (contact.nagad_type_display || "পার্সোনাল")})
                       </span>
                       <span className="font-mono font-bold text-slate-900">
                         {contact.nagad_number}

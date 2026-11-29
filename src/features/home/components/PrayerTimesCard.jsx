@@ -75,12 +75,12 @@ const PrayerTimesCard = () => {
       {(prayerData?.sehri_end || prayerData?.iftar) && (
         <div className="mt-3 px-3 py-1.5 rounded-xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-between text-[11px] text-amber-900 font-medium">
           <div className="flex items-center gap-1">
-            <span className="text-amber-600 font-bold">🌙 সাহরী শেষ:</span>
-            <span className="font-sans font-bold">{prayerData.sehri_end || "৪:৪৫ AM"}</span>
+            <span className="text-amber-600 font-bold">🌙 {t("prayerTimes.sehriEnd", "সাহরী শেষ:")}</span>
+            <span className="font-sans font-bold">{prayerData.sehri_end || "4:45 AM"}</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="text-amber-600 font-bold">ইফতার:</span>
-            <span className="font-sans font-bold">{prayerData.iftar || "৬:১০ PM"}</span>
+            <span className="text-amber-600 font-bold">{t("prayerTimes.iftar", "ইফতার:")}</span>
+            <span className="font-sans font-bold">{prayerData.iftar || "6:10 PM"}</span>
           </div>
         </div>
       )}

@@ -7,7 +7,8 @@ import { toBengaliDigits } from "../../notice/utils/noticeUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const AdmissionRules = ({ dynamicRequiredDocs }) => {
-  const { t, isRTL } = useTranslation("admission");
+  const { t, language } = useTranslation("admission");
+  const isNonBn = language !== "bn";
   // Fetch dynamic admission rules from API
   const { data: apiRules } = useQuery({
     queryKey: ["admissionRulesList"],
@@ -76,7 +77,7 @@ const AdmissionRules = ({ dynamicRequiredDocs }) => {
             verified
           </span>
           <span>
-            {isRTL
+            {isNonBn
               ? `${t("totalConditionsPrefix", "সর্বমোট ")}${rules.length}${t("totalConditionsSuffix", "টি আবশ্যকীয় শর্ত")}`
               : `সর্বমোট ${toBengaliDigits(rules.length)}টি আবশ্যকীয় শর্ত`}
           </span>

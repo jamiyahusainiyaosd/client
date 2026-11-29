@@ -3,7 +3,8 @@ import { toBengaliDigits } from "../utils/teacherUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const TeachersHero = ({ totalCount = 23 }) => {
-  const { t, isRTL } = useTranslation("teachers");
+  const { t, language } = useTranslation("teachers");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70">
@@ -47,7 +48,7 @@ const TeachersHero = ({ totalCount = 23 }) => {
                 {t("totalTeachersLabel", "মোট শিক্ষক সংখ্যা")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                {isRTL ? `${totalCount}${t("teachersSuffix", " জন শিক্ষক")}` : `${toBengaliDigits(totalCount)} জন শিক্ষক`}
+                {isNonBn ? `${totalCount}${t("teachersSuffix", " জন শিক্ষক")}` : `${toBengaliDigits(totalCount)} জন শিক্ষক`}
               </p>
             </div>
           </div>

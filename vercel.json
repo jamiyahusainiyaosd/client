@@ -23,6 +23,17 @@
       "destination": "/api/og?type=notice&id=:id&lang=ar"
     },
     {
+      "source": "/en/notice/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|WhatsApp|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
+      "destination": "/api/og?type=notice&id=:id&lang=en"
+    },
+    {
       "source": "/results/:id",
       "has": [
         {
@@ -45,6 +56,17 @@
       "destination": "/api/og?type=result&id=:id&lang=ar"
     },
     {
+      "source": "/en/results/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|WhatsApp|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
+      "destination": "/api/og?type=result&id=:id&lang=en"
+    },
+    {
       "source": "/academic/:id",
       "has": [
         {
@@ -65,6 +87,17 @@
         }
       ],
       "destination": "/api/og?type=academic&id=:id&lang=ar"
+    },
+    {
+      "source": "/en/academic/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|WhatsApp|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
+      "destination": "/api/og?type=academic&id=:id&lang=en"
     },
     {
       "source": "/sitemap.xml",

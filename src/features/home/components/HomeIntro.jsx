@@ -8,7 +8,8 @@ import { toBengaliDigits } from "../../academics/utils/academicUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const HomeIntro = () => {
-  const { t, localizedPath, isRTL } = useTranslation("home");
+  const { t, localizedPath, language } = useTranslation("home");
+  const isNonBn = language !== "bn";
   // Dynamic teachers count from live Backend API
   const { data: teachersData } = useQuery({
     queryKey: ["teachersList"],
@@ -62,7 +63,7 @@ const HomeIntro = () => {
     {
       icon: Clock,
       title: t("intro.scheduleTitle", "ক্লাস সিডিউল"),
-      body: isRTL ? (
+      body: isNonBn ? (
         t("intro.scheduleBody", "সপ্তাহে ৬ দিন সকাল ৯:০০ থেকে দুপুর ১:৩০ পর্যন্ত। শুক্রবার ছুটি।")
       ) : (
         <>
@@ -135,7 +136,7 @@ const HomeIntro = () => {
           </div>
           <div>
             <span className="block font-bold text-base sm:text-lg text-main">
-              {isRTL ? `${studentCount}${t("intro.studentsSuffix", "+ ছাত্র")}` : `${toBengaliDigits(studentCount)}+ ছাত্র`}
+              {isNonBn ? `${studentCount}${t("intro.studentsSuffix", "+ ছাত্র")}` : `${toBengaliDigits(studentCount)}+ ছাত্র`}
             </span>
             <span className="block text-[11px] sm:text-xs text-muted">
               {t("intro.studentsLabel", "দ্বীনি শিক্ষার্থী")}
@@ -149,7 +150,7 @@ const HomeIntro = () => {
           </div>
           <div>
             <span className="block font-bold text-base sm:text-lg text-main">
-              {isRTL ? `${teacherCount}${t("intro.teachersSuffix", " জন")}` : `${toBengaliDigits(teacherCount)} জন`}
+              {isNonBn ? `${teacherCount}${t("intro.teachersSuffix", " জন")}` : `${toBengaliDigits(teacherCount)} জন`}
             </span>
             <span className="block text-[11px] sm:text-xs text-muted">
               {t("intro.teachersLabel", "উস্তাদ ও কর্মচারী")}

@@ -19,7 +19,8 @@ import {
 import { useTranslation } from "../../../locales/i18n";
 
 const AcademicCalendarCard = () => {
-  const { t, isRTL } = useTranslation("home");
+  const { t, language } = useTranslation("home");
+  const isNonBn = language !== "bn";
   // Current real-time today Hijri
   const [todayHijri, setTodayHijri] = useState(() => getHijriDate(new Date(), 0));
 
@@ -118,7 +119,7 @@ const AcademicCalendarCard = () => {
               {t("calendar.titleSuffix", "(হিজরি সন)")}
             </h3>
             <p className="text-[11px] text-muted font-medium line-clamp-1">
-              {isRTL
+              {isNonBn
                 ? t("calendar.subtitle", "التقويم الأكاديمي")
                 : "কওমি মাদরাসা শিক্ষা বর্ষপঞ্জি • التقويم الأكاديمي"}
             </p>
@@ -126,7 +127,11 @@ const AcademicCalendarCard = () => {
         </div>
         <span className="hidden sm:inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-2.5 py-1 rounded-full shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          <span>{todayHijri.hYearBn} হিজরি ({todayHijri.hYearAr} هـ)</span>
+          <span>
+            {isNonBn
+              ? `${todayHijri.hYear} ${t("calendar.hijri", "AH")}`
+              : `${todayHijri.hYearBn} হিজরি (${todayHijri.hYearAr} هـ)`}
+          </span>
         </span>
       </div>
 
@@ -138,7 +143,7 @@ const AcademicCalendarCard = () => {
             type="button"
             onClick={handlePrevMonth}
             className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center transition-all shadow-xs active:scale-95 cursor-pointer"
-            title="পূর্ববর্তী মাস (الشهر السابق)"
+            title={t("calendar.prevMonth", "পূর্ববর্তী মাস (الشهر السابق)")}
           >
             <ChevronLeft className="w-4 h-4 text-slate-600" />
           </button>
@@ -146,7 +151,7 @@ const AcademicCalendarCard = () => {
           {/* Month & Year Title */}
           <div className="text-center min-w-0 px-2">
             <h4 className="font-bold text-sm sm:text-base text-main tracking-wide truncate">
-              {currentMonthObj.name} {toBengaliNumber(viewState.hYear)}
+              {currentMonthObj.name} {isNonBn ? viewState.hYear : toBengaliNumber(viewState.hYear)}
             </h4>
             <p className="text-xs text-primary font-arabic font-semibold truncate mt-0.5">
               {currentMonthObj.arabic} {toArabicNumber(viewState.hYear)} هـ
@@ -158,7 +163,7 @@ const AcademicCalendarCard = () => {
             type="button"
             onClick={handleNextMonth}
             className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center transition-all shadow-xs active:scale-95 cursor-pointer"
-            title="পরবর্তী মাস (الشهر القادم)"
+            title={t("calendar.nextMonth", "পরবর্তী মাস (الشهر القادم)")}
           >
             <ChevronRight className="w-4 h-4 text-slate-600" />
           </button>
@@ -170,11 +175,11 @@ const AcademicCalendarCard = () => {
             value={viewState.hMonth}
             onChange={handleSelectMonth}
             className="bg-white hover:bg-slate-50 text-slate-800 text-[11px] rounded-lg px-2.5 py-1 border border-slate-200 shadow-xs outline-none cursor-pointer font-medium"
-            title="আরবি ১২ মাসের তালিকা"
+            title={t("calendar.monthListTitle", "আরবি ১২ মাসের তালিকা")}
           >
             {HIJRI_MONTHS.map((m) => (
               <option key={m.id} value={m.id} className="text-slate-900 bg-white">
-                {toBengaliNumber(m.id)}. {m.name} ({m.arabic})
+                {isNonBn ? m.id : toBengaliNumber(m.id)}. {m.name} ({m.arabic})
               </option>
             ))}
           </select>
@@ -185,10 +190,10 @@ const AcademicCalendarCard = () => {
                 type="button"
                 onClick={handleJumpToToday}
                 className="px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold text-[10px] flex items-center gap-1 transition shadow-xs cursor-pointer"
-                title="আজকের তারিখে ফিরে যান"
+                title={t("calendar.jumpToToday", "আজকের তারিখে ফিরে যান")}
               >
                 <RotateCcw className="w-3 h-3" />
-                <span>আজ</span>
+                <span>{t("calendar.today", "আজ")}</span>
               </button>
             )}
 
@@ -301,12 +306,12 @@ const AcademicCalendarCard = () => {
 
                   {day.isToday && (
                     <span className="text-[8px] font-bold uppercase tracking-tighter text-emerald-200">
-                      আজ
+                      {t("calendar.today", "আজ")}
                     </span>
                   )}
                 </div>
 
-                {/* Center: Arabic numeral (Primary Large) then Bengali numeral (smaller below) */}
+                {/* Center: Arabic numeral (Primary Large) then Bengali/English numeral (smaller below) */}
                 <div className="flex flex-col items-center justify-center leading-none my-auto">
                   <span
                     className={`font-arabic text-base sm:text-lg font-bold leading-tight ${
@@ -320,7 +325,7 @@ const AcademicCalendarCard = () => {
                       day.isToday ? "text-emerald-200" : "text-muted"
                     }`}
                   >
-                    {day.hDayBn}
+                    {isNonBn ? day.hDay : day.hDayBn}
                   </span>
                 </div>
               </button>
@@ -335,11 +340,13 @@ const AcademicCalendarCard = () => {
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="px-2 py-0.5 rounded-md bg-primary text-white text-[10px] font-bold">
-                {activeDay.isToday ? "আজকের দিন (اليوم)" : "নির্বাচিত দিন"}
+                {activeDay.isToday
+                  ? t("calendar.todayLabel", "আজকের দিন (اليوم)")
+                  : t("calendar.selectedDayLabel", "নির্বাচিত দিন")}
               </span>
               {activeDay.isJummah && (
                 <span className="px-1.5 py-0.5 rounded-md bg-primary-light text-primary text-[10px] font-bold border border-primary-border/60">
-                  সাইয়্যিদুল আইয়াম ({activeDay.dayArabic})
+                  {t("calendar.sayyidulAyyam", "সাইয়্যিদুল আইয়াম")} ({activeDay.dayArabic})
                 </span>
               )}
               {activeDay.isAyyamAlBid && (

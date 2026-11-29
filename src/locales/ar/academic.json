@@ -77,5 +77,8 @@
   "admissionOngoing": "القبول مستمر",
   "classNotFoundTitle": "لم يتم العثور على بيانات الفصل",
   "classNotFoundDesc": "لم يتم العثور على سجل للفصل المطلوب في النظام.",
-  "backToAllClasses": "العودة إلى قائمة جميع الفصول"
+  "backToAllClasses": "العودة إلى قائمة جميع الفصول",
+  "session1": "الحصة الأولى",
+  "session2": "الحصة الثانية",
+  "session3": "الحصة الثالثة"
 }

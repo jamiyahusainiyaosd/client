@@ -11,7 +11,8 @@ const PhotoGalleryLightbox = ({
   onNext,
   onPrev,
 }) => {
-  const { t, isRTL } = useTranslation("gallery");
+  const { t, language } = useTranslation("gallery");
+  const isNonBn = language !== "bn";
   const displayItems = items && items.length > 0 ? items : images || [];
 
   const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
@@ -67,7 +68,7 @@ const PhotoGalleryLightbox = ({
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <span className="font-label-sm text-xs sm:text-sm text-slate-300 bg-white/10 px-2.5 sm:px-3 py-1 rounded-full whitespace-nowrap shrink-0">
-            {t("photoLabel", "ছবি")} {isRTL ? currentIdx + 1 : toBn(currentIdx + 1)} / {isRTL ? displayItems.length : toBn(displayItems.length)}
+            {t("photoLabel", "ছবি")} {isNonBn ? currentIdx + 1 : toBn(currentIdx + 1)} / {isNonBn ? displayItems.length : toBn(displayItems.length)}
           </span>
           <button
             className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white transition-all cursor-pointer shadow-sm shrink-0"

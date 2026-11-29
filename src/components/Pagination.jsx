@@ -27,7 +27,8 @@ const Pagination = ({
   extraNote = "",
   syncUrl = true,
 }) => {
-  const { t, isRTL } = useTranslation("common");
+  const { t, language } = useTranslation("common");
+  const isNonBn = language !== "bn";
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "", 10);
   const activePage = Math.max(1, Number(page ?? currentPage ?? (isNaN(urlPage) ? 1 : urlPage)));
@@ -105,15 +106,15 @@ const Pagination = ({
         <div className="font-body-sm text-body-sm text-secondary">
           {t("showing", "Showing")}{" "}
           <span className="font-semibold text-on-surface font-mono">
-            {useBengaliDigits && !isRTL ? toBengaliNumber(start) : start}
+            {useBengaliDigits && !isNonBn ? toBengaliNumber(start) : start}
           </span>{" "}
           {t("to", "to")}{" "}
           <span className="font-semibold text-on-surface font-mono">
-            {useBengaliDigits && !isRTL ? toBengaliNumber(end) : end}
+            {useBengaliDigits && !isNonBn ? toBengaliNumber(end) : end}
           </span>{" "}
           {t("of", "of")}{" "}
           <span className="font-semibold text-on-surface font-mono">
-            {useBengaliDigits && !isRTL ? toBengaliNumber(count || end) : count || end}
+            {useBengaliDigits && !isNonBn ? toBengaliNumber(count || end) : count || end}
           </span>{" "}
           {t("results", "results")}
           {extraNote ? ` ${extraNote}` : ""}
@@ -158,7 +159,7 @@ const Pagination = ({
                   : "bg-surface-container-low text-on-surface hover:bg-surface-container"
               }`}
             >
-              {useBengaliDigits && !isRTL ? toBengaliNumber(p) : p}
+              {useBengaliDigits && !isNonBn ? toBengaliNumber(p) : p}
             </button>
           );
         })}

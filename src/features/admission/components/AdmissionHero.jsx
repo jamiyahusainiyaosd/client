@@ -9,7 +9,8 @@ const AdmissionHero = ({
   totalClasses = 17,
   dateRange = "২২ শে ফেব্রুয়ারি – ৬ এপ্রিল",
 }) => {
-  const { t, localizedPath, isRTL } = useTranslation("admission");
+  const { t, localizedPath, language } = useTranslation("admission");
+  const isNonBn = language !== "bn";
 
   return (
     <section
@@ -26,7 +27,7 @@ const AdmissionHero = ({
             </span>
             <span className="text-secondary text-xs">•</span>
             <span className="text-secondary text-xs font-medium">
-              <AcademicYear prefix={isRTL ? "" : "শিক্ষাবর্ষ "} separator="-" />
+              <AcademicYear prefix={isNonBn ? "" : "শিক্ষাবর্ষ "} separator="-" />
             </span>
           </div>
 
@@ -95,7 +96,7 @@ const AdmissionHero = ({
                   {t("totalClassesLabel", "মোট শ্রেণি ও কোর্স")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                  {isRTL ? `${totalClasses}${t("totalClassesSuffix", " টি বিভাগ অন্তর্ভুক্ত")}` : `${toBengaliDigits(totalClasses)} টি বিভাগ অন্তর্ভুক্ত`}
+                  {isNonBn ? `${totalClasses}${t("totalClassesSuffix", " টি বিভাগ অন্তর্ভুক্ত")}` : `${toBengaliDigits(totalClasses)} টি বিভাগ অন্তর্ভুক্ত`}
                 </div>
               </div>
             </div>

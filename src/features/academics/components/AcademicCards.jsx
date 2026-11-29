@@ -9,7 +9,8 @@ const AcademicCards = ({
   viewMode = "grid",
   isLoading = false,
 }) => {
-  const { t, localizedPath, isRTL } = useTranslation("academic");
+  const { t, localizedPath, language } = useTranslation("academic");
+  const isNonBn = language !== "bn";
   if (isLoading) {
     if (viewMode === "list") {
       return (
@@ -128,7 +129,7 @@ const AcademicCards = ({
                   </span>
                   <span>{t("studentsLabel", "ছাত্র:")}</span>
                   <strong className="text-slate-900 font-bold">
-                    {isRTL ? (item.student_count || 0) : toBengaliDigits(item.student_count || 0)}
+                    {isNonBn ? (item.student_count || 0) : toBengaliDigits(item.student_count || 0)}
                   </strong>
                 </div>
 
@@ -200,11 +201,11 @@ const AcademicCards = ({
                 </span>
                 <span>{t("studentsLabel", "ছাত্র:")}</span>
                 <strong className="text-slate-900 font-bold">
-                  {isRTL ? (item.student_count || 0) : toBengaliDigits(item.student_count || 0)}
+                  {isNonBn ? (item.student_count || 0) : toBengaliDigits(item.student_count || 0)}
                 </strong>
                 {item.number_seat > 0 && (
                   <span className="text-slate-400 text-[11px]">
-                    / {isRTL ? `${item.number_seat}${t("seatsSuffix", " আসন")}` : `${toBengaliDigits(item.number_seat)} আসন`}
+                    / {isNonBn ? `${item.number_seat}${t("seatsSuffix", " আসন")}` : `${toBengaliDigits(item.number_seat)} আসন`}
                   </span>
                 )}
               </div>

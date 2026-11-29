@@ -3,7 +3,8 @@ import { toBengaliDigits } from "../utils/bengaliUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২০২৪" }) => {
-  const { t, isRTL } = useTranslation("former");
+  const { t, language } = useTranslation("former");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="relative w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-10 sm:pb-14 border-b border-slate-200/60 overflow-hidden">
@@ -43,7 +44,7 @@ const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২�
             </div>
             <div className="min-w-0 flex-1">
               <span className="block font-headline-sm text-xs sm:text-base lg:text-lg text-on-surface font-bold whitespace-nowrap">
-                {isRTL ? `${totalCount}${t("personsSuffix", " জন")}` : `${toBengaliDigits(totalCount)} জন`}
+                {isNonBn ? `${totalCount}${t("personsSuffix", " জন")}` : `${toBengaliDigits(totalCount)} জন`}
               </span>
               <span className="block font-label-sm text-[10px] sm:text-xs text-secondary whitespace-nowrap">
                 {t("totalFormerLabel", "মোট সাবেক ছাত্র")}

@@ -10,7 +10,8 @@ const FormerStudentFilter = ({
   availableYears = ["2024", "2023", "2021", "2020", "2015", "2010"],
   resultCount = 6,
 }) => {
-  const { t, isRTL } = useTranslation("former");
+  const { t, language } = useTranslation("former");
+  const isNonBn = language !== "bn";
   return (
     <div className="bg-[#f1f3ff] border border-slate-200/80 p-4 sm:p-5 rounded-2xl shadow-xs mb-8">
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
@@ -53,7 +54,7 @@ const FormerStudentFilter = ({
               onClick={() => onSelectYear(String(yr))}
               type="button"
             >
-              {isRTL ? yr : toBengaliDigits(yr)}
+              {isNonBn ? yr : toBengaliDigits(yr)}
             </button>
           ))}
         </div>
@@ -64,7 +65,7 @@ const FormerStudentFilter = ({
         <div className="flex items-center gap-2">
           <span className="inline-block w-2 h-2 rounded-full bg-primary"></span>
           <span id="resultCountLabel">
-            {isRTL ? `${t("totalPrefix", "মোট ")}${resultCount}${t("totalSuffix", " জন সাবেক ছাত্র পাওয়া গেছে")}` : `মোট ${toBengaliDigits(resultCount)} জন সাবেক ছাত্র পাওয়া গেছে`}
+            {isNonBn ? `${t("totalPrefix", "মোট ")}${resultCount}${t("totalSuffix", " জন সাবেক ছাত্র পাওয়া গেছে")}` : `মোট ${toBengaliDigits(resultCount)} জন সাবেক ছাত্র পাওয়া গেছে`}
           </span>
         </div>
         <div className="flex items-center gap-3">

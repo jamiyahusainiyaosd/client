@@ -5,7 +5,8 @@ import admissionService from "../../admission/services/admission.services";
 import { useTranslation } from "../../../locales/i18n";
 
 const HomeQuickServices = () => {
-  const { t, localizedPath, isRTL } = useTranslation("home");
+  const { t, localizedPath, language } = useTranslation("home");
+  const isNonBn = language !== "bn";
 
   const quickServices = [
     {
@@ -84,12 +85,12 @@ const HomeQuickServices = () => {
 
           if (item.path === "/admission" && admissionStatus) {
             if (admissionStatus.is_open === false) {
-              badgeText = isRTL
+              badgeText = isNonBn
                 ? t("quickServices.admissionClosed", "ভর্তি সমাপ্ত")
                 : admissionStatus.badge_text_closed || "ভর্তি সমাপ্ত";
               badgeColor = "bg-amber-100 text-amber-800 border border-amber-200/60";
             } else {
-              badgeText = isRTL
+              badgeText = isNonBn
                 ? t("quickServices.admissionOpen", "চলমান")
                 : admissionStatus.badge_text_open || "চলমান";
               badgeColor = "bg-primary-fixed text-on-primary-fixed shadow-2xs";

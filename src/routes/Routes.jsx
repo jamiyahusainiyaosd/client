@@ -99,6 +99,12 @@ const Routes = createBrowserRouter([
     errorElement: <RouteErrorBoundary />,
     children: appChildRoutes,
   },
+  {
+    path: "/en",
+    element: <Main />,
+    errorElement: <RouteErrorBoundary />,
+    children: appChildRoutes,
+  },
 ]);
 
 export default Routes;

@@ -10,7 +10,8 @@ const FormerStudentCards = ({
   onResetFilters,
   isLoading = false,
 }) => {
-  const { t, isRTL } = useTranslation("former");
+  const { t, language } = useTranslation("former");
+  const isNonBn = language !== "bn";
   if (isLoading) {
     return (
       <div
@@ -118,7 +119,7 @@ const FormerStudentCards = ({
 
                 {student.pass_year && (
                   <span className="px-2.5 py-1 rounded-lg bg-white text-primary border border-primary-border/60 text-xs font-semibold shrink-0 shadow-xs">
-                    {isRTL ? student.pass_year : passYearBengali}
+                    {isNonBn ? student.pass_year : passYearBengali}
                   </span>
                 )}
               </div>
@@ -155,7 +156,7 @@ const FormerStudentCards = ({
                     <span className="text-body-sm text-xs sm:text-sm text-slate-600">
                       {t("passYear", "পাশের সাল")}:{" "}
                       <strong className="text-slate-900 font-semibold">
-                        {isRTL ? student.pass_year : passYearBengali || student.pass_year}
+                        {isNonBn ? student.pass_year : passYearBengali || student.pass_year}
                       </strong>
                     </span>
                   </div>

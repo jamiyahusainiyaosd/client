@@ -3,7 +3,8 @@ import { toBengaliDigits } from "../utils/donorUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const DonorHero = ({ totalCount = 1 }) => {
-  const { t, isRTL } = useTranslation("grants");
+  const { t, language } = useTranslation("grants");
+  const isNonBn = language !== "bn";
 
   return (
     <section className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70">
@@ -47,7 +48,7 @@ const DonorHero = ({ totalCount = 1 }) => {
                 {t("totalDonorsLabel", "নিবন্ধিত প্রবাসী দাতা")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                {isRTL ? `${totalCount}${t("donorsSuffix", " জন দাতা")}` : `${toBengaliDigits(totalCount)} জন দাতা`}
+                {isNonBn ? `${totalCount}${t("donorsSuffix", " জন দাতা")}` : `${toBengaliDigits(totalCount)} জন দাতা`}
               </p>
             </div>
           </div>

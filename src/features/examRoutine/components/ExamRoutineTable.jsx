@@ -181,16 +181,16 @@ const ExamRoutineTable = ({ activeSession = "" }) => {
         }
       });
       if (list.length > 0) {
-        return [{ id: "all", name: "সকল জামাত" }, ...list];
+        return [{ id: "all", name: t("allJamats", "সকল জামাত") }, ...list];
       }
     }
 
     if (allMasterJamats.length > 0) {
-      return [{ id: "all", name: "সকল জামাত" }, ...allMasterJamats];
+      return [{ id: "all", name: t("allJamats", "সকল জামাত") }, ...allMasterJamats];
     }
 
-    return [{ id: "all", name: "সকল জামাত" }];
-  }, [schedules, allMasterJamats]);
+    return [{ id: "all", name: t("allJamats", "সকল জামাত") }];
+  }, [schedules, allMasterJamats, t]);
 
   // Reset selectedJamat to "all" if current selection is not present in this session's jamats
   useEffect(() => {

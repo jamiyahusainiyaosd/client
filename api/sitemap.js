@@ -66,6 +66,7 @@ export default async function handler(_req, res) {
     const priority = path === "" ? "1.0" : "0.8";
     urls.push({ loc: `${SITE_URL}${path || "/"}`, lastmod: today, priority });
     urls.push({ loc: `${SITE_URL}/ar${path}`, lastmod: today, priority });
+    urls.push({ loc: `${SITE_URL}/en${path}`, lastmod: today, priority });
   }
 
   const addDynamic = (items, segment) => {
@@ -74,6 +75,7 @@ export default async function handler(_req, res) {
       const lastmod = (item.updated_at || item.created_at || today).slice(0, 10);
       urls.push({ loc: `${SITE_URL}/${segment}/${item.id}`, lastmod, priority: "0.7" });
       urls.push({ loc: `${SITE_URL}/ar/${segment}/${item.id}`, lastmod, priority: "0.7" });
+      urls.push({ loc: `${SITE_URL}/en/${segment}/${item.id}`, lastmod, priority: "0.7" });
     }
   };
 

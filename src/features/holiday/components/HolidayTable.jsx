@@ -103,7 +103,7 @@ const HolidayTable = ({ activeYear }) => {
 
   // Dynamic categories from all fetched holidays
   const categories = useMemo(() => {
-    const cats = [{ id: "all", label: "সকল ছুটি" }];
+    const cats = [{ id: "all", label: t("allHolidays", "সকল ছুটি") }];
     const seen = new Set();
     holidays.forEach((h) => {
       if (h.category && !seen.has(h.category)) {
@@ -112,7 +112,7 @@ const HolidayTable = ({ activeYear }) => {
       }
     });
     return cats;
-  }, [holidays]);
+  }, [holidays, t]);
 
   const filteredHolidays = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();

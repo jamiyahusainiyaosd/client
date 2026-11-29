@@ -21,18 +21,34 @@ const SaudiArabiaFlag = ({ className = "w-4 h-3 rounded-[2px] shrink-0" }) => (
   </svg>
 );
 
+const USUKFlag = ({ className = "w-4 h-3 rounded-[2px] shrink-0" }) => (
+  <svg viewBox="0 0 24 16" className={className} aria-hidden="true">
+    <rect width="24" height="16" fill="#012169" />
+    <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" strokeWidth="2.4" />
+    <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.2" />
+    <path d="M12 0V16M0 8H24" stroke="#FFFFFF" strokeWidth="4" />
+    <path d="M12 0V16M0 8H24" stroke="#C8102E" strokeWidth="2.2" />
+  </svg>
+);
+
 const LANGUAGE_OPTIONS = [
   {
     code: "bn",
-    shortLabel: "বাংলা",
-    fullLabel: "বাংলা",
+    shortLabel: "BAN",
+    fullLabel: "BAN",
     Flag: BangladeshFlag,
   },
   {
     code: "ar",
-    shortLabel: "العربية",
-    fullLabel: "العربية",
+    shortLabel: "AR",
+    fullLabel: "AR",
     Flag: SaudiArabiaFlag,
+  },
+  {
+    code: "en",
+    shortLabel: "ENG",
+    fullLabel: "ENG",
+    Flag: USUKFlag,
   },
 ];
 

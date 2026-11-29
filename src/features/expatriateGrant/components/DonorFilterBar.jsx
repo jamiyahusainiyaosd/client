@@ -10,7 +10,8 @@ const DonorFilterBar = ({
   onSelectCountry,
   countryList = [],
 }) => {
-  const { t, isRTL } = useTranslation("grants");
+  const { t, language } = useTranslation("grants");
+  const isNonBn = language !== "bn";
 
   return (
     <div className="bg-[#f1f3ff] border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs mb-6 sm:mb-8">
@@ -29,7 +30,7 @@ const DonorFilterBar = ({
                 : "bg-white text-slate-700 hover:text-main border border-slate-200/80 hover:bg-slate-50"
             }`}
           >
-            {t("allDonors", "সকল প্রবাসী")} ({isRTL ? totalCount : toBengaliDigits(totalCount)})
+            {t("allDonors", "সকল প্রবাসী")} ({isNonBn ? totalCount : toBengaliDigits(totalCount)})
           </button>
 
           {countryList.map((c) => {

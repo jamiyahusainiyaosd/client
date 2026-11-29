@@ -57,7 +57,15 @@
     "titleHighlight": "الأكاديمي",
     "titleSuffix": "(الهجري)",
     "subtitle": "التقويم الدراسي للمدرسة القومية",
-    "hijri": "هـ"
+    "hijri": "هـ",
+    "prevMonth": "الشهر السابق",
+    "nextMonth": "الشهر القادم",
+    "monthListTitle": "الأشهر الهجرية الاثنا عشر",
+    "jumpToToday": "العودة إلى اليوم",
+    "today": "اليوم",
+    "todayLabel": "اليوم",
+    "selectedDayLabel": "اليوم المحدد",
+    "sayyidulAyyam": "سيد الأيام"
   },
   "prayerTimes": {
     "titlePrefix": "مواقيت ",
@@ -80,7 +88,12 @@
     "headingHighlight": "المتفوقين لهذا العام",
     "subtitle": "النجاح المشرف للطلاب المتفوقين في امتحانات المجلس المركزي والامتحان السنوي.",
     "viewAll": "جميع الطلاب المتفوقين",
-    "details": "التفاصيل"
+    "details": "التفاصيل",
+    "catNational": "التفوق الوطني",
+    "catDivision": "تفوق الإقليم",
+    "catDistrict": "تفوق المديرية",
+    "catMadrasa": "التفوق السنوي",
+    "catDefault": "أعلى تفوق"
   },
   "intro": {
     "scheduleTitle": "جدول الحصص",

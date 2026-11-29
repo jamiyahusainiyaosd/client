@@ -11,7 +11,8 @@ const TeachersFilter = ({
   totalCount = 0,
   categoryCounts = {},
 }) => {
-  const { t, isRTL } = useTranslation("teachers");
+  const { t, language } = useTranslation("teachers");
+  const isNonBn = language !== "bn";
 
   const CATEGORIES = [
     { id: "all", label: t("catAll", "সকল শিক্ষক") },
@@ -113,7 +114,7 @@ const TeachersFilter = ({
               const isSelected = activeCategory === cat.id;
               const count =
                 cat.id === "all" ? totalCount : categoryCounts[cat.id] ?? 0;
-              const label = `${cat.label} (${isRTL ? count : toBengaliDigits(count)})`;
+              const label = `${cat.label} (${isNonBn ? count : toBengaliDigits(count)})`;
 
               return (
                 <button

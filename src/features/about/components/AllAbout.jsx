@@ -6,7 +6,8 @@ import { toBengaliDigits } from "../../academics/utils/academicUtils";
 import { useTranslation } from "../../../locales/i18n";
 
 const AllAbout = () => {
-  const { t, isRTL } = useTranslation("about");
+  const { t, language } = useTranslation("about");
+  const isNonBn = language !== "bn";
   // Dynamic teachers count from live Backend API
   const { data: teachersData } = useQuery({
     queryKey: ["teachersList"],
@@ -118,7 +119,7 @@ const AllAbout = () => {
                 </div>
                 <div>
                   <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
-                    {isRTL
+                    {isNonBn
                       ? `${academicStats.studentCount}${t("studentsSuffix", "+ ছাত্র")}`
                       : `${toBengaliDigits(academicStats.studentCount)}+ ছাত্র`}
                   </span>
@@ -133,7 +134,7 @@ const AllAbout = () => {
                 </div>
                 <div>
                   <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
-                    {isRTL
+                    {isNonBn
                       ? `${teacherCount}${t("teachersSuffix", " জন")}`
                       : `${toBengaliDigits(teacherCount)} জন`}
                   </span>
@@ -148,7 +149,7 @@ const AllAbout = () => {
                 </div>
                 <div>
                   <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
-                    {isRTL
+                    {isNonBn
                       ? `${academicStats.deptCount}${t("deptsSuffix", "টি বিভাগ")}`
                       : `${toBengaliDigits(academicStats.deptCount)}টি বিভাগ`}
                   </span>
@@ -354,7 +355,7 @@ const AllAbout = () => {
                     {t("factStaffLabel", "শিক্ষক ও কর্মচারী")}
                   </span>
                   <span className="font-headline-sm text-base sm:text-lg text-on-surface font-bold block mt-0.5">
-                    {isRTL
+                    {isNonBn
                       ? `${t("factStaffPrefix", "মোট ")}${teacherCount}${t("teachersSuffix", " জন")}`
                       : `মোট ${toBengaliDigits(teacherCount)} জন`}
                   </span>
@@ -372,7 +373,7 @@ const AllAbout = () => {
                     {t("factStudentsLabel", "ছাত্রসংখ্যা ও ব্যবস্থাপনা")}
                   </span>
                   <span className="font-headline-sm text-base sm:text-lg text-on-surface font-bold block mt-0.5">
-                    {isRTL
+                    {isNonBn
                       ? `${t("factStudentsPrefix", "প্রায় ")}${academicStats.studentCount}${t("studentsSuffix", "+ জন")}`
                       : `প্রায় ${toBengaliDigits(academicStats.studentCount)}+ জন`}
                   </span>
@@ -390,7 +391,7 @@ const AllAbout = () => {
                     {t("factDeptsLabel", "শিক্ষাদান বিভাগ")}
                   </span>
                   <span className="font-headline-sm text-base sm:text-lg text-on-surface font-bold block mt-0.5">
-                    {isRTL
+                    {isNonBn
                       ? `${t("factDeptsPrefix", "মোট ")}${academicStats.deptCount}${t("deptsSuffix", "টি বিভাগ")}`
                       : `মোট ${toBengaliDigits(academicStats.deptCount)}টি বিভাগ`}
                   </span>
