@@ -1,3 +1,5 @@
+import { useTranslation } from "../../../locales/i18n";
+
 const Admission = ({
   ClassName,
   class_level,
@@ -13,6 +15,7 @@ const Admission = ({
   required_documents,
   seat_availability,
 }) => {
+  const { t } = useTranslation("admission");
   return (
     <tr className="hover:bg-slate-50 transition-colors duration-150">
       {[
@@ -45,7 +48,7 @@ const Admission = ({
               : "bg-red-50 text-red-700 border border-red-200/60"
           }`}
         >
-          {seat_availability ? "খালি আছে" : "খালি নেই"}
+          {seat_availability ? t("availableBadge", "খালি আছে") : t("unavailableBadge", "খালি নেই")}
         </span>
       </td>
     </tr>

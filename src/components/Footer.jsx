@@ -202,7 +202,7 @@ const Footer = () => {
                   <span className="mt-0.5 h-7 w-7 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 group-hover:bg-emerald-100 transition-colors flex-shrink-0">
                     <FaMapMarkerAlt className="text-xs" />
                   </span>
-                  <span>{contact.address}</span>
+                  <span>{isRTL ? t("addressAr", contact.address) : contact.address}</span>
                 </a>
               </li>
               <li className="pt-2 mt-1 border-t border-slate-200/70 space-y-2">

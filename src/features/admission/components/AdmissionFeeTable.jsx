@@ -252,22 +252,22 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                 <thead>
                   <tr className="bg-[#f8f9ff] text-slate-700 font-bold border-b border-slate-200">
                     <th className="py-4 px-4 text-left w-[26%]">
-                      শ্রেণি / জামাত ও কোর্স
+                      {t("colClassCourse", "শ্রেণি / জামাত ও কোর্স")}
                     </th>
                     <th className="py-4 px-3 text-right w-[14%]">
-                      নতুন মোট ফি
+                      {t("colNewTotalFee", "নতুন মোট ফি")}
                     </th>
                     <th className="py-4 px-3 text-right w-[14%]">
-                      পুনঃভর্তি মোট
+                      {t("colOldTotalFee", "পুনঃভর্তি মোট")}
                     </th>
                     <th className="py-4 px-3 text-center w-[16%]">
-                      মাসিক খোরাকি
+                      {t("colMonthlyMeal", "মাসিক খোরাকি")}
                     </th>
                     <th className="py-4 px-3 text-center w-[14%]">
-                      ভর্তি সময়সীমা
+                      {t("colAdmissionPeriod", "ভর্তি সময়সীমা")}
                     </th>
                     <th className="py-4 px-3 text-center w-[16%]">
-                      পূর্ণাঙ্গ তথ্য
+                      {t("colFullInfo", "পূর্ণাঙ্গ তথ্য")}
                     </th>
                   </tr>
                 </thead>
@@ -276,7 +276,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                     <tr
                       key={item.id || idx}
                       onClick={() => setSelectedDetailItem(item)}
-                      title="পূর্ণাঙ্গ তথ্য ও নথিপত্র দেখতে ক্লিক করুন"
+                      title={t("clickForDetailsTitle", "পূর্ণাঙ্গ তথ্য ও নথিপত্র দেখতে ক্লিক করুন")}
                       className="hover:bg-emerald-50/40 transition-colors cursor-pointer group"
                     >
                       {/* শ্রেণি ও কোর্স */}
@@ -285,7 +285,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                           {item.ClassName}
                         </div>
                         <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                          {item.class_level || "সাধারণ জামাত"}
+                          {item.class_level || t("generalClass", "সাধারণ জামাত")}
                         </div>
                       </td>
 
@@ -295,7 +295,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                           {formatFee(item.new_total_fee)}
                         </div>
                         <div className="text-[10px] text-slate-400">
-                          ভর্তি + ফরম
+                          {t("admissionPlusForm", "ভর্তি + ফরম")}
                         </div>
                       </td>
 
@@ -305,14 +305,14 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                           {formatFee(item.old_total_fee)}
                         </div>
                         <div className="text-[10px] text-slate-400">
-                          পুরাতন ছাত্র
+                          {t("oldStudent", "পুরাতন ছাত্র")}
                         </div>
                       </td>
 
                       {/* মাসিক খোরাকি */}
                       <td className="py-3.5 px-3 text-center">
                         <span className="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/60 text-xs font-medium">
-                          {item.monthly_fee || "আবাসিক"}
+                          {item.monthly_fee || t("boardingDefault", "আবাসিক")}
                         </span>
                       </td>
 
@@ -321,13 +321,13 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                         {item.admission_start_date ||
                         item.admission_end_date ? (
                           <div className="inline-flex items-center gap-1 font-mono text-[11px] bg-slate-50 px-2 py-1 rounded-md border border-slate-200/70">
-                            <span>{item.admission_start_date || "শুরু"}</span>
+                            <span>{item.admission_start_date || t("startDefault", "শুরু")}</span>
                             <span>–</span>
-                            <span>{item.admission_end_date || "চলমান"}</span>
+                            <span>{item.admission_end_date || t("ongoingDefault", "চলমান")}</span>
                           </div>
                         ) : (
                           <span className="text-slate-400 text-xs">
-                            ভর্তি চলছে
+                            {t("admissionGoingOn", "ভর্তি চলছে")}
                           </span>
                         )}
                       </td>
@@ -345,7 +345,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                           <span className="material-symbols-outlined text-[15px]">
                             visibility
                           </span>
-                          <span>বিস্তারিত</span>
+                          <span>{t("detailsBtn", "বিস্তারিত")}</span>
                         </button>
                       </td>
                     </tr>
@@ -388,8 +388,8 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                         />
                         <span>
                           {item.seat_availability !== false
-                            ? "আসন খালি"
-                            : "পূর্ণ"}
+                            ? t("seatsAvailable", "আসন খালি")
+                            : t("seatsFull", "পূর্ণ")}
                         </span>
                       </span>
                     </div>
@@ -398,7 +398,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                     <div className="grid grid-cols-2 gap-2 bg-[#f8f9ff] p-3 rounded-xl mb-3 text-xs">
                       <div className="bg-white p-2 rounded-lg border border-slate-200/70">
                         <span className="text-[10px] text-slate-400 block">
-                          নতুন মোট ফি
+                          {t("colNewTotalFee", "নতুন মোট ফি")}
                         </span>
                         <span className="font-bold text-primary text-sm block mt-0.5">
                           {formatFee(item.new_total_fee)}
@@ -406,7 +406,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                       </div>
                       <div className="bg-white p-2 rounded-lg border border-slate-200/70">
                         <span className="text-[10px] text-slate-400 block">
-                          পুরোনো মোট ফি
+                          {t("oldTotalFeeCard", "পুরোনো মোট ফি")}
                         </span>
                         <span className="font-bold text-slate-800 text-sm block mt-0.5">
                           {formatFee(item.old_total_fee)}
@@ -416,16 +416,16 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
 
                     <div className="space-y-1.5 text-xs text-slate-600">
                       <div className="flex justify-between">
-                        <span className="text-slate-400">মাসিক খোরাকি:</span>
+                        <span className="text-slate-400">{t("colMonthlyMeal", "মাসিক খোরাকি")}:</span>
                         <span className="font-semibold text-slate-800">
-                          {item.monthly_fee || "আবাসিক"}
+                          {item.monthly_fee || t("boardingDefault", "আবাসিক")}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-400">ভর্তির সময়সীমা:</span>
+                        <span className="text-slate-400">{t("colAdmissionPeriod", "ভর্তির সময়সীমা")}:</span>
                         <span className="font-medium text-slate-700">
-                          {item.admission_start_date || "শুরু"} হতে{" "}
-                          {item.admission_end_date || "চলমান"}
+                          {item.admission_start_date || t("startDefault", "শুরু")} –{" "}
+                          {item.admission_end_date || t("ongoingDefault", "চলমান")}
                         </span>
                       </div>
                     </div>
@@ -442,7 +442,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                     <span className="material-symbols-outlined text-[16px]">
                       visibility
                     </span>
-                    <span>পূর্ণাঙ্গ তথ্য ও নথিপত্র দেখুন</span>
+                    <span>{t("viewFullInfoDocs", "পূর্ণাঙ্গ তথ্য ও নথিপত্র দেখুন")}</span>
                   </button>
                 </div>
               ))}
@@ -484,8 +484,8 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                     />
                     <span>
                       {item.seat_availability !== false
-                        ? "আসন খালি"
-                        : "আসন পূর্ণ"}
+                        ? t("seatsAvailable", "আসন খালি")
+                        : t("seatsFull", "আসন পূর্ণ")}
                     </span>
                   </span>
                 </div>
@@ -494,7 +494,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                 <div className="grid grid-cols-2 gap-2 bg-[#f8f9ff] p-3 rounded-xl text-xs">
                   <div className="bg-white p-2 rounded-lg border border-slate-200/60 shadow-xs">
                     <div className="text-[10px] text-slate-500 font-medium">
-                      নতুন মোট ফি
+                      {t("colNewTotalFee", "নতুন মোট ফি")}
                     </div>
                     <div className="text-sm font-bold text-primary mt-0.5">
                       {formatFee(item.new_total_fee)}
@@ -502,7 +502,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                   </div>
                   <div className="bg-white p-2 rounded-lg border border-slate-200/60 shadow-xs">
                     <div className="text-[10px] text-slate-500 font-medium">
-                      পুরোনো মোট ফি
+                      {t("oldTotalFeeCard", "পুরোনো মোট ফি")}
                     </div>
                     <div className="text-sm font-bold text-slate-900 mt-0.5">
                       {formatFee(item.old_total_fee)}
@@ -511,9 +511,9 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-slate-600 bg-slate-50 p-2 rounded-lg">
-                  <span className="text-slate-500">মাসিক খোরাকি:</span>
+                  <span className="text-slate-500">{t("colMonthlyMeal", "মাসিক খোরাকি")}:</span>
                   <span className="font-semibold text-emerald-800">
-                    {item.monthly_fee || "আবাসিক"}
+                    {item.monthly_fee || t("boardingDefault", "আবাসিক")}
                   </span>
                 </div>
 
@@ -528,7 +528,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
                   <span className="material-symbols-outlined text-[16px]">
                     visibility
                   </span>
-                  <span>পূর্ণাঙ্গ তথ্য ও নথিপত্র দেখুন</span>
+                  <span>{t("viewFullInfoDocs", "পূর্ণাঙ্গ তথ্য ও নথিপত্র দেখুন")}</span>
                 </button>
               </div>
             ))}

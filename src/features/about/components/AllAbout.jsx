@@ -893,14 +893,17 @@ const AllAbout = () => {
                   )}
                 </blockquote>
                 <blockquote className="font-body-lg text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mb-4">
-                  "সংক্ষেপে বললে, যে কোনোভাবেই দ্বীনি মাদ্রাসায় এসেছে এবং ইলমের নূরানী পরিবেশে দাখিল হয়েছে, সে এবং তার মা-বাবা আমাদের হৃদয় নিংড়ানো মেহেরবান লাযেলখো পাবে।"
+                  {t(
+                    "quoteShort",
+                    "\"সংক্ষেপে বললে, যে কোনোভাবেই দ্বীনি মাদ্রাসায় এসেছে এবং ইলমের নূরানী পরিবেশে দাখিল হয়েছে, সে এবং তার মা-বাবা আমাদের হৃদয় নিংড়ানো মেহেরবান লাযেলখো পাবে।\""
+                  )}
                 </blockquote>
                 <div className="inline-flex flex-col items-center pt-2">
                   <span className="font-headline-sm text-base sm:text-lg text-primary tracking-wide font-bold">
-                    — হযরত মাওলানা সাইয়্যেদ আবুল হাসান আলী নদভী রহ.
+                    {t("quoteAuthor", "— হযরত মাওলানা সাইয়্যেদ আবুল হাসান আলী নদভী রহ.")}
                   </span>
                   <span className="font-label-sm text-xs text-slate-500 mt-0.5">
-                    বিশ্বখ্যাত ইসলামী চিন্তাবিদ ও লেখক
+                    {t("quoteAuthorTitle", "বিশ্বখ্যাত ইসলামী চিন্তাবিদ ও লেখক")}
                   </span>
                 </div>
               </div>
