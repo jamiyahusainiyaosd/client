@@ -3,8 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Clock, User, MapPin, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
 import classRoutineService from "../services/classRoutine.services";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const ClassRoutineTimeline = ({ activeDept = "", viewMode = "routine" }) => {
+  const { t } = useTranslation("routine");
   // Fetch departments to identify the active department's title
   const { data: apiDepts } = useQuery({
     queryKey: ["classDepartments"],
@@ -553,11 +555,11 @@ const ClassRoutineTimeline = ({ activeDept = "", viewMode = "routine" }) => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f1f3ff] text-slate-900 border-b border-slate-200/90 text-xs font-bold uppercase tracking-wider">
-                      <th className="py-3.5 px-4 text-center w-24 text-slate-800">ঘণ্টা</th>
-                      <th className="py-3.5 px-4 text-slate-800">সময়কাল</th>
-                      <th className="py-3.5 px-5 text-slate-800">বিষয় / কিতাবের নাম</th>
-                      <th className="py-3.5 px-5 text-slate-800">পাঠদানকারী সম্মানিত উস্তাদ</th>
-                      <th className="py-3.5 px-4 text-slate-800">কক্ষ / হল</th>
+                      <th className="py-3.5 px-4 text-center w-24 text-slate-800">{t("colPeriod", "ঘণ্টা")}</th>
+                      <th className="py-3.5 px-4 text-slate-800">{t("colTime", "সময়কাল")}</th>
+                      <th className="py-3.5 px-5 text-slate-800">{t("colSubject", "বিষয় / কিতাবের নাম")}</th>
+                      <th className="py-3.5 px-5 text-slate-800">{t("colTeacher", "পাঠদানকারী সম্মানিত উস্তাদ")}</th>
+                      <th className="py-3.5 px-4 text-slate-800">{t("colRoom", "কক্ষ / হল")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200/70 text-xs sm:text-sm">

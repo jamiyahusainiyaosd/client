@@ -5,6 +5,7 @@ import { Search, Calendar, AlertCircle, Quote, RefreshCw } from "lucide-react";
 import holidayService from "../services/holiday.services";
 import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBengaliNumber = (num) => {
   const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -20,6 +21,7 @@ const HOLIDAY_HADITH = {
 const ITEMS_PER_PAGE = 8;
 
 const HolidayTable = ({ activeYear }) => {
+  const { t } = useTranslation("routine");
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
@@ -369,13 +371,13 @@ const HolidayTable = ({ activeYear }) => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#f1f3ff] text-slate-900 border-b border-slate-200/90 text-xs font-bold uppercase tracking-wider">
-                  <th className="py-3.5 px-4 text-center w-14 text-slate-800">ক্র. নং</th>
-                  <th className="py-3.5 px-5 text-slate-800">ছুটির বিবরণ / উপলক্ষ</th>
-                  <th className="py-3.5 px-4 text-slate-800">তারিখ (ইংরেজি ও হিজরী)</th>
-                  <th className="py-3.5 px-3 text-slate-800">বার</th>
-                  <th className="py-3.5 px-3 text-center text-slate-800">দিনের সংখ্যা</th>
-                  <th className="py-3.5 px-4 text-slate-800">মাদরাসা খোলার তারিখ</th>
-                  <th className="py-3.5 px-4 text-slate-800">মন্তব্য</th>
+                  <th className="py-3.5 px-4 text-center w-14 text-slate-800">{t("colSl", "ক্র. নং")}</th>
+                  <th className="py-3.5 px-5 text-slate-800">{t("colHolidayDesc", "ছুটির বিবরণ / উপলক্ষ")}</th>
+                  <th className="py-3.5 px-4 text-slate-800">{t("colHolidayDates", "তারিখ (ইংরেজি ও হিজরী)")}</th>
+                  <th className="py-3.5 px-3 text-slate-800">{t("colDay", "বার")}</th>
+                  <th className="py-3.5 px-3 text-center text-slate-800">{t("colDaysCount", "দিনের সংখ্যা")}</th>
+                  <th className="py-3.5 px-4 text-slate-800">{t("colReopenDate", "মাদরাসা খোলার তারিখ")}</th>
+                  <th className="py-3.5 px-4 text-slate-800">{t("colNote", "মন্তব্য")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 text-xs sm:text-sm">

@@ -4,6 +4,22 @@ import arCommon from "./ar/common.json";
 import arNavbar from "./ar/navbar.json";
 import arFooter from "./ar/footer.json";
 import arHome from "./ar/home.json";
+import arAbout from "./ar/about.json";
+import arContact from "./ar/contact.json";
+import arNotice from "./ar/notice.json";
+import arAdmission from "./ar/admission.json";
+import arAcademic from "./ar/academic.json";
+import arResults from "./ar/results.json";
+import arTeachers from "./ar/teachers.json";
+import arRoutine from "./ar/routine.json";
+import arBoarding from "./ar/boarding.json";
+import arMeal from "./ar/meal.json";
+import arCocurricular from "./ar/cocurricular.json";
+import arGallery from "./ar/gallery.json";
+import arGrants from "./ar/grants.json";
+import arFinancial from "./ar/financial.json";
+import arFormer from "./ar/former.json";
+import arAchievers from "./ar/achievers.json";
 
 export const DEFAULT_LANGUAGE = "bn";
 export const PREFIXED_LANGUAGES = ["ar"]; // Future: ["ar", "en"]
@@ -15,6 +31,22 @@ const RESOURCES = {
     navbar: arNavbar,
     footer: arFooter,
     home: arHome,
+    about: arAbout,
+    contact: arContact,
+    notice: arNotice,
+    admission: arAdmission,
+    academic: arAcademic,
+    results: arResults,
+    teachers: arTeachers,
+    routine: arRoutine,
+    boarding: arBoarding,
+    meal: arMeal,
+    cocurricular: arCocurricular,
+    gallery: arGallery,
+    grants: arGrants,
+    financial: arFinancial,
+    former: arFormer,
+    achievers: arAchievers,
   },
 };
 
@@ -110,8 +142,22 @@ export const LanguageProvider = ({ children }) => {
         : ["common", key];
 
       const dict = RESOURCES[language]?.[nsOrKey];
-      if (dict && Object.prototype.hasOwnProperty.call(dict, maybeKey)) {
-        return dict[maybeKey];
+      if (dict) {
+        if (Object.prototype.hasOwnProperty.call(dict, maybeKey)) {
+          return dict[maybeKey];
+        }
+        const nestedValue = maybeKey
+          .split(".")
+          .reduce(
+            (acc, part) =>
+              acc && typeof acc === "object" && Object.prototype.hasOwnProperty.call(acc, part)
+                ? acc[part]
+                : undefined,
+            dict
+          );
+        if (nestedValue !== undefined) {
+          return nestedValue;
+        }
       }
       return fallback || key;
     },

@@ -1,7 +1,10 @@
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/donorUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const DonorHero = ({ totalCount = 1 }) => {
+  const { t, isRTL } = useTranslation("grants");
+
   return (
     <section className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,22 +12,25 @@ const DonorHero = ({ totalCount = 1 }) => {
         <div className="flex flex-wrap items-center gap-2 mb-3.5 sm:mb-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span>সম্মানিত দ্বীনি পৃষ্ঠপোষক ও প্রবাসী দাতাবৃন্দ</span>
+            <span>{t("badge", "সম্মানিত দ্বীনি পৃষ্ঠপোষক ও প্রবাসী দাতাবৃন্দ")}</span>
           </span>
           <span className="text-secondary text-xs">•</span>
-          <span className="text-secondary text-xs font-medium">সদকায়ে জারিয়া</span>
+          <span className="text-secondary text-xs font-medium">
+            {t("subBadge", "সদকায়ে জারিয়া")}
+          </span>
         </div>
 
         {/* Header Title */}
         <div className="max-w-3xl">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            আমাদের সম্মানিত{" "}
-            <span className="text-primary">প্রবাসী অনুদান দাতাগণ</span>
+            {t("titlePrefix", "আমাদের সম্মানিত")}{" "}
+            <span className="text-primary">{t("titleHighlight", "প্রবাসী অনুদান দাতাগণ")}</span>
           </h1>
           <p className="mt-2 sm:mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            সুদূর প্রবাসে থেকেও দ্বীনি ইলমের প্রচার-প্রসার ও জামিয়ার সার্বিক
-            উন্নয়নে যাঁদের অকৃত্রিম ত্যাগ, আন্তরিক দোয়া ও নিয়মিত অনুদান সদকায়ে
-            জারিয়া হিসেবে অনন্তকাল সওয়াবের উৎস হয়ে থাকবে।
+            {t(
+              "description",
+              "সুদূর প্রবাসে থেকেও দ্বীনি ইলমের প্রচার-প্রসার ও জামিয়ার সার্বিক উন্নয়নে যাঁদের অকৃত্রিম ত্যাগ, আন্তরিক দোয়া ও নিয়মিত অনুদান সদকায়ে জারিয়া হিসেবে অনন্তকাল সওয়াবের উৎস হয়ে থাকবে।"
+            )}
           </p>
         </div>
 
@@ -38,10 +44,10 @@ const DonorHero = ({ totalCount = 1 }) => {
             </div>
             <div>
               <p className="text-xs text-slate-600 font-medium">
-                নিবন্ধিত প্রবাসী দাতা
+                {t("totalDonorsLabel", "নিবন্ধিত প্রবাসী দাতা")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                {toBengaliDigits(totalCount)} জন দাতা
+                {isRTL ? `${totalCount}${t("donorsSuffix", " জন দাতা")}` : `${toBengaliDigits(totalCount)} জন দাতা`}
               </p>
             </div>
           </div>
@@ -54,10 +60,10 @@ const DonorHero = ({ totalCount = 1 }) => {
             </div>
             <div>
               <p className="text-xs text-slate-600 font-medium">
-                প্রবাস ও সেবা অঞ্চল
+                {t("regionLabel", "প্রবাস ও সেবা অঞ্চল")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                সৌদি, ইউএই ও বৈশ্বিক
+                {t("regionValue", "সৌদি, ইউএই ও বৈশ্বিক")}
               </p>
             </div>
           </div>
@@ -70,10 +76,10 @@ const DonorHero = ({ totalCount = 1 }) => {
             </div>
             <div>
               <p className="text-xs text-slate-600 font-medium">
-                অনন্ত কল্যাণ ও বরকত
+                {t("blessingLabel", "অনন্ত কল্যাণ ও বরকত")}
               </p>
               <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                সদকায়ে জারিয়া
+                {t("blessingValue", "সদকায়ে জারিয়া")}
               </p>
             </div>
           </div>

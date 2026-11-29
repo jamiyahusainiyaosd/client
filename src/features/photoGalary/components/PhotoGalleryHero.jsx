@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 
@@ -14,6 +15,7 @@ const PhotoGalleryHero = ({
   categoryCount = 5,
   academicSession,
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   const session = academicSession || getDynamicAcademicSession();
 
   return (
@@ -24,18 +26,24 @@ const PhotoGalleryHero = ({
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm font-semibold tracking-wide shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              ফটো গ্যালারি ও চিত্রশালা
+              {t("photoBadge", "ফটো গ্যালারি ও চিত্রশালা")}
             </span>
             <span className="text-secondary text-body-sm">•</span>
-            <span className="text-secondary text-body-sm font-medium">ঐতিহ্য, প্রাঙ্গণ ও দ্বীনি শিক্ষা</span>
+            <span className="text-secondary text-body-sm font-medium">
+              {t("photoSubBadge", "ঐতিহ্য, প্রাঙ্গণ ও দ্বীনি শিক্ষা")}
+            </span>
           </div>
 
           {/* Heading & Subtitle */}
           <h1 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl lg:text-[40px] lg:leading-[1.3] text-on-surface font-bold tracking-tight mb-3">
-            জামিয়া হুসাইনিয়ার <span className="text-primary">ফটো গ্যালারি</span>
+            {t("photoTitlePrefix", "জামিয়া হুসাইনিয়ার ")}{" "}
+            <span className="text-primary">{t("photoTitleHighlight", "ফটো গ্যালারি")}</span>
           </h1>
           <p className="font-body-lg text-sm sm:text-base lg:text-lg text-secondary leading-relaxed max-w-3xl">
-            সুদীর্ঘ ইতিহাস, সুশোভিত সবুজ প্রাঙ্গণ, কুরআন-সুন্নাহর তা’লীম ও ঐতিহ্যবাহী শিক্ষা-দীক্ষার স্মরণীয় মুহূর্তসমূহের এক জীবন্ত চিত্রশালা।
+            {t(
+              "photoDesc",
+              "সুদীর্ঘ ইতিহাস, সুশোভিত সবুজ প্রাঙ্গণ, কুরআন-সুন্নাহর তা’লীম ও ঐতিহ্যবাহী শিক্ষা-দীক্ষার স্মরণীয় মুহূর্তসমূহের এক জীবন্ত চিত্রশালা।"
+            )}
           </p>
         </div>
 
@@ -47,8 +55,12 @@ const PhotoGalleryHero = ({
               <span className="material-symbols-outlined text-[22px] sm:text-[26px]">collections</span>
             </div>
             <div>
-              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">{toBn(totalCount)}+</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">সংরক্ষিত দুর্লভ ছবি</span>
+              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                {isRTL ? `${totalCount}+` : `${toBn(totalCount)}+`}
+              </span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                {t("totalPhotosLabel", "সংরক্ষিত দুর্লভ ছবি")}
+              </span>
             </div>
           </div>
 
@@ -58,8 +70,12 @@ const PhotoGalleryHero = ({
               <span className="material-symbols-outlined text-[22px] sm:text-[26px]">category</span>
             </div>
             <div>
-              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">{toBn(categoryCount)}টি</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">আলাদা বিভাগ</span>
+              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                {isRTL ? categoryCount : `${toBn(categoryCount)}টি`}
+              </span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                {t("deptsLabel", "আলাদা বিভাগ")}
+              </span>
             </div>
           </div>
 
@@ -69,8 +85,12 @@ const PhotoGalleryHero = ({
               <span className="material-symbols-outlined text-[22px] sm:text-[26px]">verified</span>
             </div>
             <div>
-              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">১০০%</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">প্রামাণ্য বাস্তব পরিবেশ</span>
+              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                {t("authenticityValue", "১০০%")}
+              </span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                {t("authenticityLabel", "প্রামাণ্য বাস্তব পরিবেশ")}
+              </span>
             </div>
           </div>
 

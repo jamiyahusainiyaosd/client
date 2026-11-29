@@ -1,8 +1,10 @@
 import PropTypes from "prop-types";
 import TeacherCard from "./TeacherCard";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const TeacherCards = ({ teachers = [], isLoading = false }) => {
+  const { t } = useTranslation("teachers");
   if (isLoading) {
     return (
       <div
@@ -47,10 +49,10 @@ const TeacherCards = ({ teachers = [], isLoading = false }) => {
           person_search
         </span>
         <h3 className="text-lg font-bold text-slate-900 mb-1">
-          কোনো শিক্ষকের তথ্য পাওয়া যায়নি
+          {t("emptyTitle", "কোনো শিক্ষকের তথ্য পাওয়া যায়নি")}
         </h3>
         <p className="text-xs sm:text-sm text-slate-600">
-          অনুগ্রহ করে সঠিক নাম বা পদবি দিয়ে পুনরায় অনুসন্ধান করুন।
+          {t("emptyDesc", "অনুগ্রহ করে সঠিক নাম বা পদবি দিয়ে পুনরায় অনুসন্ধান করুন।")}
         </p>
       </div>
     );

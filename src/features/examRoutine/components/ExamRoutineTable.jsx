@@ -14,6 +14,7 @@ import examRoutineService from "../services/examRoutine.services";
 import classRoutineService from "../../classRoutine/services/classRoutine.services";
 import { Skeleton } from "../../../components/Skeleton";
 import Pagination from "../../../components/Pagination";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBengaliNumber = (num) => {
   const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -23,6 +24,7 @@ const toBengaliNumber = (num) => {
 const ITEMS_PER_PAGE = 8;
 
 const ExamRoutineTable = ({ activeSession = "" }) => {
+  const { t } = useTranslation("routine");
   const [searchParams, setSearchParams] = useSearchParams();
   const urlPage = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
@@ -540,13 +542,13 @@ const ExamRoutineTable = ({ activeSession = "" }) => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#f1f3ff] text-slate-900 border-b border-slate-200/90 text-xs font-bold uppercase tracking-wider">
-                  <th className="py-3.5 px-4 text-center w-14 text-slate-800">ক্র. নং</th>
-                  <th className="py-3.5 px-4 text-slate-800">তারিখ ও বার</th>
-                  <th className="py-3.5 px-5 text-slate-800">বিষয় / কিতাবের নাম</th>
-                  <th className="py-3.5 px-3 text-slate-800">বিষয় কোড</th>
-                  <th className="py-3.5 px-4 text-slate-800">পরীক্ষার সময়</th>
-                  <th className="py-3.5 px-4 text-slate-800">পরীক্ষার হল / কক্ষ</th>
-                  <th className="py-3.5 px-3 text-center text-slate-800">পূর্ণমান</th>
+                  <th className="py-3.5 px-4 text-center w-14 text-slate-800">{t("colSl", "ক্র. নং")}</th>
+                  <th className="py-3.5 px-4 text-slate-800">{t("colDateDay", "তারিখ ও বার")}</th>
+                  <th className="py-3.5 px-5 text-slate-800">{t("colSubject", "বিষয় / কিতাবের নাম")}</th>
+                  <th className="py-3.5 px-3 text-slate-800">{t("colCode", "বিষয় কোড")}</th>
+                  <th className="py-3.5 px-4 text-slate-800">{t("colExamTime", "পরীক্ষার সময়")}</th>
+                  <th className="py-3.5 px-4 text-slate-800">{t("colHall", "পরীক্ষার হল / কক্ষ")}</th>
+                  <th className="py-3.5 px-3 text-center text-slate-800">{t("colFullMarks", "পূর্ণমান")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 text-xs sm:text-sm">

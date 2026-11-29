@@ -1,8 +1,10 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import { getTeacherStatusBadge } from "../utils/teacherUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const TeacherCard = ({ teacher }) => {
+  const { t } = useTranslation("teachers");
   const [copied, setCopied] = useState(false);
   const [imgError, setImgError] = useState(false);
 
@@ -42,7 +44,7 @@ const TeacherCard = ({ teacher }) => {
             )}
             <span
               className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary border-2 border-white flex items-center justify-center shadow-xs"
-              title="সক্রিয় শিক্ষক"
+              title={t("activeTeacher", "সক্রিয় শিক্ষক")}
             >
               <span className="material-symbols-outlined text-white text-[12px]">
                 check
@@ -61,7 +63,7 @@ const TeacherCard = ({ teacher }) => {
               {teacher.name}
             </h2>
             <p className="text-xs sm:text-sm text-body mt-1 font-medium line-clamp-2 leading-relaxed">
-              {teacher.designation || "সম্মানিত শিক্ষক, জামিয়া হুসাইনিয়া"}
+              {teacher.designation || t("defaultDesignation", "সম্মানিত শিক্ষক, জামিয়া হুসাইনিয়া")}
             </p>
           </div>
         </div>
@@ -72,7 +74,7 @@ const TeacherCard = ({ teacher }) => {
             location_on
           </span>
           <span className="truncate">
-            {teacher.address || "শায়েস্তাগঞ্জ, হবিগঞ্জ"}
+            {teacher.address || t("defaultAddress", "শায়েস্তাগঞ্জ, হবিগঞ্জ")}
           </span>
         </div>
       </div>
@@ -93,7 +95,7 @@ const TeacherCard = ({ teacher }) => {
           type="button"
           onClick={handleCopy}
           className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/80 flex items-center justify-center transition-colors shadow-xs active:scale-95 relative shrink-0"
-          title={copied ? "নম্বর কপি হয়েছে!" : "নম্বর কপি করুন"}
+          title={copied ? t("copiedTitle", "নম্বর কপি হয়েছে!") : t("copyTitle", "নম্বর কপি করুন")}
           aria-label="Copy phone number"
         >
           <span className="material-symbols-outlined text-[18px]">
@@ -101,7 +103,7 @@ const TeacherCard = ({ teacher }) => {
           </span>
           {copied && (
             <span className="absolute -top-7 right-0 bg-slate-900 text-white text-[10px] px-2 py-0.5 rounded shadow-sm whitespace-nowrap">
-              কপি হয়েছে
+              {t("copied", "কপি হয়েছে")}
             </span>
           )}
         </button>

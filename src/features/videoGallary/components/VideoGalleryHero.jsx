@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 
@@ -14,6 +15,7 @@ const VideoGalleryHero = ({
   categoryCount = 3,
   academicSession,
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   const session = academicSession || getDynamicAcademicSession();
 
   return (
@@ -24,18 +26,24 @@ const VideoGalleryHero = ({
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm font-semibold tracking-wide shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              ভিডিও গ্যালারি আর্কাইভ
+              {t("videoBadge", "ভিডিও গ্যালারি আর্কাইভ")}
             </span>
             <span className="text-secondary text-body-sm">•</span>
-            <span className="text-secondary text-body-sm font-medium">দ্বীনি শিক্ষাদান ও আমলি মশক</span>
+            <span className="text-secondary text-body-sm font-medium">
+              {t("videoSubBadge", "দ্বীনি শিক্ষাদান ও আমলি মশক")}
+            </span>
           </div>
 
           {/* Page Headline with Editorial Layout */}
           <h1 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl lg:text-[40px] lg:leading-[1.3] text-on-surface font-bold tracking-tight mb-3">
-            জামিয়া হুসাইনিয়ার <span className="text-primary">ভিডিও গ্যালারি</span>
+            {t("videoTitlePrefix", "জামিয়া হুসাইনিয়ার ")}{" "}
+            <span className="text-primary">{t("videoTitleHighlight", "ভিডিও গ্যালারি")}</span>
           </h1>
           <p className="font-body-lg text-sm sm:text-base lg:text-lg text-secondary leading-relaxed max-w-3xl">
-            জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জের দ্বীনি শিক্ষাদান, সুন্নতি আমল মশক, ক্বেরাত মাহফিল ও বার্ষিক সেমিনারের প্রামাণ্য ভিডিও চিত্রশালা।
+            {t(
+              "videoDesc",
+              "জামিয়া হুসাইনিয়া শায়েস্তাগঞ্জের দ্বীনি শিক্ষাদান, সুন্নতি আমল মশক, ক্বেরাত মাহফিল ও বার্ষিক সেমিনারের প্রামাণ্য ভিডিও চিত্রশালা।"
+            )}
           </p>
         </div>
 
@@ -47,8 +55,12 @@ const VideoGalleryHero = ({
               <span className="material-symbols-outlined text-[22px] sm:text-[26px]">videocam</span>
             </div>
             <div>
-              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">{toBn(totalCount)}টি</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">সংরক্ষিত মূল ভিডিও</span>
+              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                {isRTL ? totalCount : `${toBn(totalCount)}টি`}
+              </span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                {t("totalVideosLabel", "সংরক্ষিত মূল ভিডিও")}
+              </span>
             </div>
           </div>
 
@@ -58,8 +70,12 @@ const VideoGalleryHero = ({
               <span className="material-symbols-outlined text-[22px] sm:text-[26px]">category</span>
             </div>
             <div>
-              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">{toBn(categoryCount)}টি</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">আলাদা বিভাগ</span>
+              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                {isRTL ? categoryCount : `${toBn(categoryCount)}টি`}
+              </span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                {t("deptsLabel", "আলাদা বিভাগ")}
+              </span>
             </div>
           </div>
 
@@ -69,8 +85,12 @@ const VideoGalleryHero = ({
               <span className="material-symbols-outlined text-[22px] sm:text-[26px]">hd</span>
             </div>
             <div>
-              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">১০০%</span>
-              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">এইচডি কোয়ালিটি</span>
+              <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                {t("authenticityValue", "১০০%")}
+              </span>
+              <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                {t("hdLabel", "এইচডি কোয়ালিটি")}
+              </span>
             </div>
           </div>
 

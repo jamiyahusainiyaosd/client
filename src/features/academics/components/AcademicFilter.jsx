@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/academicUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const AcademicFilter = ({
   searchQuery,
@@ -12,13 +13,15 @@ const AcademicFilter = ({
   from = 1,
   to = 9,
 }) => {
+  const { t, isRTL } = useTranslation("academic");
+
   const categories = [
-    "সকল বিভাগ",
-    "নূরানী ও মক্তব",
-    "হিফজুল কুরআন",
-    "মুতাওয়াসসিতাহ",
-    "সানাবিয়্যাহ",
-    "ফযিলত",
+    { key: "সকল বিভাগ", label: t("catAll", "সকল বিভাগ") },
+    { key: "নূরানী ও মক্তব", label: t("catNurani", "নূরানী ও মক্তব") },
+    { key: "হিফজুল কুরআন", label: t("catHifz", "হিফজুল কুরআন") },
+    { key: "মুতাওয়াসসিতাহ", label: t("catMutawassitah", "মুতাওয়াসসিতাহ") },
+    { key: "সানাবিয়্যাহ", label: t("catSanawiyyah", "সানাবিয়্যাহ") },
+    { key: "ফযিলত", label: t("catFazilat", "ফযিলত") },
   ];
 
   return (
@@ -33,7 +36,7 @@ const AcademicFilter = ({
           <input
             className="w-full bg-white border border-slate-200 text-slate-800 placeholder-slate-400 pl-11 pr-4 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 shadow-xs transition-all"
             id="academicSearch"
-            placeholder="একাডেমিক বিভাগ বা ক্লাস খুঁজুন..."
+            placeholder={t("searchPlaceholder", "একাডেমিক বিভাগ বা ক্লাস খুঁজুন...")}
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -46,13 +49,24 @@ const AcademicFilter = ({
             <span className="material-symbols-outlined text-[18px] text-primary">
               school
             </span>
-            <span>
-              মোট {toBengaliDigits(totalCount)}টির মধ্যে{" "}
-              <strong className="text-slate-900 font-semibold">
-                {toBengaliDigits(from)}-{toBengaliDigits(to)}টি
-              </strong>{" "}
-              প্রদর্শিত
-            </span>
+            {isRTL ? (
+              <span>
+                {t("showingSummaryPrefix", "প্রদর্শিত ")}
+                <strong className="text-slate-900 font-semibold">
+                  {from}-{to}
+                </strong>
+                {t("showingSummaryOf", " মোট ")}
+                {totalCount}
+              </span>
+            ) : (
+              <span>
+                মোট {toBengaliDigits(totalCount)}টির মধ্যে{" "}
+                <strong className="text-slate-900 font-semibold">
+                  {toBengaliDigits(from)}-{toBengaliDigits(to)}টি
+                </strong>{" "}
+                প্রদর্শিত
+              </span>
+            )}
           </div>
 
           <div className="inline-flex items-center bg-white border border-slate-200/80 p-1 rounded-xl shadow-xs">
@@ -63,7 +77,7 @@ const AcademicFilter = ({
                   : "text-slate-500 hover:text-slate-900"
               }`}
               onClick={() => onViewModeChange("grid")}
-              title="গ্রিড ভিউ"
+              title={t("gridViewTitle", "গ্রিড ভিউ")}
               type="button"
             >
               <span className="material-symbols-outlined text-[18px] sm:text-[20px] block">
@@ -77,7 +91,7 @@ const AcademicFilter = ({
                   : "text-slate-500 hover:text-slate-900"
               }`}
               onClick={() => onViewModeChange("list")}
-              title="তালিকা ভিউ"
+              title={t("listViewTitle", "তালিকা ভিউ")}
               type="button"
             >
               <span className="material-symbols-outlined text-[18px] sm:text-[20px] block">
@@ -92,16 +106,16 @@ const AcademicFilter = ({
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
         {categories.map((cat) => (
           <button
-            key={cat}
+            key={cat.key}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all shrink-0 cursor-pointer ${
-              activeCategory === cat
+              activeCategory === cat.key
                 ? "bg-primary text-white shadow-xs font-semibold"
                 : "bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             }`}
-            onClick={() => onCategoryChange(cat)}
+            onClick={() => onCategoryChange(cat.key)}
             type="button"
           >
-            {cat}
+            {cat.label}
           </button>
         ))}
       </div>

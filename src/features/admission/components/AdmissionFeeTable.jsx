@@ -5,11 +5,13 @@ import Pagination from "../../../components/Pagination";
 import { Skeleton } from "../../../components/Skeleton";
 import { toBengaliDigits, formatFee } from "../utils/admissionUtils";
 import { useContactSettings } from "../../contactus/hooks/useContactSettings";
+import { useTranslation } from "../../../locales/i18n";
 
 const ITEMS_PER_PAGE = 8;
 
 const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
   const { contact } = useContactSettings();
+  const { t } = useTranslation("admission");
   const [searchParams, setSearchParams] = useSearchParams();
   const rawPage = searchParams.get("page");
   const currentPage = Math.max(1, Number(rawPage) || 1);
@@ -105,15 +107,17 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              বিভাগভিত্তিক পূর্ণাঙ্গ চার্ট
+              {t("feeEyebrow", "বিভাগভিত্তিক পূর্ণাঙ্গ চার্ট")}
             </span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
-            ভর্তি ফি, তারিখ ও প্রয়োজনীয় নথিপত্র
+            {t("feeTitle", "ভর্তি ফি, তারিখ ও প্রয়োজনীয় নথিপত্র")}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            সব তথ্য একনজরে — যেকোনো সারিতে ক্লিক করে বিস্তারিত নথিপত্র ও হিসাব
-            দেখুন
+            {t(
+              "feeSubtitle",
+              "সব তথ্য একনজরে — যেকোনো সারিতে ক্লিক করে বিস্তারিত নথিপত্র ও হিসাব দেখুন"
+            )}
           </p>
         </div>
 
@@ -133,7 +137,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
               <span className="material-symbols-outlined text-[16px]">
                 table_chart
               </span>
-              <span>টেবিল ভিউ</span>
+              <span>{t("tableView", "টেবিল ভিউ")}</span>
             </button>
             <button
               type="button"
@@ -147,7 +151,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
               <span className="material-symbols-outlined text-[16px]">
                 grid_view
               </span>
-              <span>কার্ড ভিউ</span>
+              <span>{t("cardsView", "কার্ড ভিউ")}</span>
             </button>
           </div>
 
@@ -157,7 +161,7 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
               type="text"
               value={searchTerm}
               onChange={handleSearchChange}
-              placeholder="শ্রেণি, তারিখ বা বিভাগ খুঁজুন..."
+              placeholder={t("searchPlaceholder", "শ্রেণি, তারিখ বা বিভাগ খুঁজুন...")}
               id="tableSearch"
               className="bg-white text-slate-800 text-xs sm:text-sm rounded-xl pl-9 pr-8 py-2 w-full sm:w-60 border border-slate-200/80 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-xs"
             />
@@ -233,10 +237,10 @@ const AdmissionFeeTable = ({ feeRecords = [], isLoading = false }) => {
             search_off
           </span>
           <h3 className="text-base font-bold text-slate-800 mb-1">
-            কোনো শ্রেণি বা বিভাগের তথ্য পাওয়া যায়নি
+            {t("emptyTitle", "কোনো শ্রেণি বা বিভাগের তথ্য পাওয়া যায়নি")}
           </h3>
           <p className="text-xs text-slate-500">
-            অনুগ্রহ করে সঠিক বানান দিয়ে পুনরায় অনুসন্ধান করুন।
+            {t("emptyDesc", "অনুগ্রহ করে সঠিক বানান দিয়ে পুনরায় অনুসন্ধান করুন।")}
           </p>
         </div>
       ) : (

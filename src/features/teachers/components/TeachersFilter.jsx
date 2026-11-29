@@ -1,13 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/teacherUtils";
-
-const CATEGORIES = [
-  { id: "all", label: "সকল শিক্ষক" },
-  { id: "leadership", label: "মুহতামিম ও প্রশাসন" },
-  { id: "academic_lead", label: "শিক্ষা ও নাজেমে তা’লিমাত" },
-  { id: "general", label: "সম্মানিত আসতিযা" },
-];
+import { useTranslation } from "../../../locales/i18n";
 
 const TeachersFilter = ({
   searchQuery = "",
@@ -17,6 +11,14 @@ const TeachersFilter = ({
   totalCount = 0,
   categoryCounts = {},
 }) => {
+  const { t, isRTL } = useTranslation("teachers");
+
+  const CATEGORIES = [
+    { id: "all", label: t("catAll", "সকল শিক্ষক") },
+    { id: "leadership", label: t("catLeadership", "মুহতামিম ও প্রশাসন") },
+    { id: "academic_lead", label: t("catAcademicLead", "শিক্ষা ও নাজেমে তা’লিমাত") },
+    { id: "general", label: t("catGeneral", "সম্মানিত আসতিযা") },
+  ];
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -111,7 +113,7 @@ const TeachersFilter = ({
               const isSelected = activeCategory === cat.id;
               const count =
                 cat.id === "all" ? totalCount : categoryCounts[cat.id] ?? 0;
-              const label = `${cat.label} (${toBengaliDigits(count)})`;
+              const label = `${cat.label} (${isRTL ? count : toBengaliDigits(count)})`;
 
               return (
                 <button
@@ -153,7 +155,7 @@ const TeachersFilter = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             id="teacherSearchInput"
-            placeholder="শিক্ষকের নাম বা পদবি দিয়ে খুঁজুন..."
+            placeholder={t("searchPlaceholder", "শিক্ষকের নাম বা পদবি দিয়ে খুঁজুন...")}
             className="w-full bg-white text-slate-900 pl-10 pr-10 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200/80 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-xs placeholder:text-slate-400 transition-all"
           />
           {searchQuery && (

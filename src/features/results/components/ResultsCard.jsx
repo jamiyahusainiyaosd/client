@@ -5,9 +5,11 @@ import {
   getIconForResultClass,
   getResultDetailsMetadata,
 } from "../utils/resultsUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const ResultsCard = ({ result }) => {
-  const className = result.studentClassName || "জামাত";
+  const { t, localizedPath } = useTranslation("results");
+  const className = result.studentClassName || t("defaultClassName", "জামাত");
   const icon = result.icon || getIconForResultClass(className);
   const meta = getResultDetailsMetadata(className, result.studentClassDescription);
   const categoryLabel = getCategoryLabel(className);
@@ -37,7 +39,7 @@ const ResultsCard = ({ result }) => {
           {result.studentClassDescription ||
             result.description ||
             meta.syllabusDesc ||
-            "বার্ষিক পরীক্ষার সম্পূর্ণ ফলাফল ও ছাত্রভিত্তিক পৃথক মার্কশীট ও তালীমী রিপোর্ট।"}
+            t("defaultDesc", "বার্ষিক পরীক্ষার সম্পূর্ণ ফলাফল ও ছাত্রভিত্তিক পৃথক মার্কশীট ও তালীমী রিপোর্ট।")}
         </p>
 
         {/* Dynamic Exam Session Badge */}
@@ -57,15 +59,17 @@ const ResultsCard = ({ result }) => {
           <span className="material-symbols-outlined text-[17px] text-primary">
             verified
           </span>
-          <span className="text-main font-semibold">ফলাফল প্রকাশিত</span>
+          <span className="text-main font-semibold">
+            {t("publishedBadge", "ফলাফল প্রকাশিত")}
+          </span>
         </div>
 
         <Link
-          to={`/results/${result.id}`}
+          to={localizedPath(`/results/${result.id}`)}
           className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-white hover:bg-primary hover:text-white text-primary text-xs sm:text-sm font-semibold border border-slate-200/80 transition-colors shadow-xs active:scale-98"
         >
-          <span>ফলাফল দেখুন</span>
-          <span className="material-symbols-outlined text-[16px]">
+          <span>{t("viewResultBtn", "ফলাফল দেখুন")}</span>
+          <span className="material-symbols-outlined text-[16px] rtl:rotate-180">
             arrow_forward
           </span>
         </Link>

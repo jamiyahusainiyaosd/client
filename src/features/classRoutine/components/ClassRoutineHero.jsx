@@ -2,6 +2,7 @@ import React, { useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Printer, Clock, BookOpen } from "lucide-react";
 import classRoutineService from "../services/classRoutine.services";
+import { useTranslation } from "../../../locales/i18n";
 
 const ClassRoutineHero = ({
   activeDept,
@@ -9,6 +10,7 @@ const ClassRoutineHero = ({
   viewMode,
   onSelectViewMode,
 }) => {
+  const { t } = useTranslation("routine");
   const { data: apiDepts } = useQuery({
     queryKey: ["classDepartments"],
     queryFn: () => classRoutineService.getAllDepartments(),
@@ -47,10 +49,12 @@ const ClassRoutineHero = ({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              ক্লাস ও পাঠদান
+              {t("classBadge", "ক্লাস ও পাঠদান")}
             </span>
             <span className="text-secondary text-xs">•</span>
-            <span className="text-secondary text-xs font-medium">শিক্ষাক্রম ও প্রাত্যহিক পাঠ পরিকল্পনা</span>
+            <span className="text-secondary text-xs font-medium">
+              {t("classSubBadge", "শিক্ষাক্রম ও প্রাত্যহিক পাঠ পরিকল্পনা")}
+            </span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -66,7 +70,7 @@ const ClassRoutineHero = ({
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>ক্লাস রুটিন</span>
+                <span>{t("classRoutineTab", "ক্লাস রুটিন")}</span>
               </button>
               <button
                 type="button"
@@ -78,7 +82,7 @@ const ClassRoutineHero = ({
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" />
-                <span>২৪ ঘণ্টা রুটিন</span>
+                <span>{t("dailyRoutineTab", "২৪ ঘণ্টা রুটিন")}</span>
               </button>
             </div>
 

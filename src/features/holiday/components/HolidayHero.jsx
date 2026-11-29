@@ -2,6 +2,7 @@ import React, { useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Printer, CalendarDays, Sparkles } from "lucide-react";
 import holidayService from "../services/holiday.services";
+import { useTranslation } from "../../../locales/i18n";
 
 const toBengaliNumber = (num) => {
   const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -9,6 +10,7 @@ const toBengaliNumber = (num) => {
 };
 
 const HolidayHero = ({ activeYear, onSelectYear, totalHolidays = 0 }) => {
+  const { t } = useTranslation("routine");
   const { data: apiAllHolidays } = useQuery({
     queryKey: ["holidays", "allYears"],
     queryFn: () => holidayService.getAllHolidays(),
@@ -46,10 +48,12 @@ const HolidayHero = ({ activeYear, onSelectYear, totalHolidays = 0 }) => {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              ছুটির তালিকা
+              {t("holidayBadge", "ছুটির তালিকা")}
             </span>
             <span className="text-secondary text-xs">•</span>
-            <span className="text-secondary text-xs font-medium">শিক্ষাবর্ষ ক্যালেণ্ডার ও অবকাশ তালিকা</span>
+            <span className="text-secondary text-xs font-medium">
+              {t("holidaySubBadge", "শিক্ষাবর্ষ ক্যালেণ্ডার ও অবকাশ তালিকা")}
+            </span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -76,7 +80,7 @@ const HolidayHero = ({ activeYear, onSelectYear, totalHolidays = 0 }) => {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 hover:text-primary hover:border-primary/40 hover:bg-slate-50 transition-all shadow-xs cursor-pointer active:scale-95"
             >
               <Printer className="w-3.5 h-3.5 text-primary" />
-              <span className="hidden sm:inline">প্রিন্ট / PDF</span>
+              <span className="hidden sm:inline">{t("printBtn", "প্রিন্ট / PDF")}</span>
             </button>
           </div>
         </div>
@@ -84,7 +88,8 @@ const HolidayHero = ({ activeYear, onSelectYear, totalHolidays = 0 }) => {
         {/* Heading & Intro */}
         <div className="max-w-3xl">
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] lg:leading-[1.3] font-bold text-slate-900 tracking-tight leading-snug">
-            বার্ষিক ছুটির তালিকা ও <span className="text-primary">শিক্ষাপঞ্জিকা</span>
+            {t("holidayTitlePrefix", "বার্ষিক ছুটির তালিকা ও ")}{" "}
+            <span className="text-primary">{t("holidayTitleHighlight", "শিক্ষাপঞ্জিকা")}</span>
           </h1>
           <p className="mt-3 text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed">
             জামিয়া হুসাইনিয়া মাদ্রাসার নূরানী, হিফজুল কুরআন ও কিতাব বিভাগের ২০২৫ — ২০২৬

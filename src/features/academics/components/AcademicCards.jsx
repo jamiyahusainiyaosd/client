@@ -2,12 +2,14 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { toBengaliDigits, getIconForClass, getCategoryForClass } from "../utils/academicUtils";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const AcademicCards = ({
   classes = [],
   viewMode = "grid",
   isLoading = false,
 }) => {
+  const { t, localizedPath, isRTL } = useTranslation("academic");
   if (isLoading) {
     if (viewMode === "list") {
       return (
@@ -77,10 +79,10 @@ const AcademicCards = ({
           search_off
         </span>
         <h3 className="text-lg font-bold text-slate-900">
-          কোন একাডেমিক ক্লাসের তথ্য পাওয়া যায়নি
+          {t("emptyTitle", "কোন একাডেমিক ক্লাসের তথ্য পাওয়া যায়নি")}
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
-          অনুগ্রহ করে অন্য কোনো বিভাগ বা ভিন্ন কি-ওয়ার্ড দিয়ে অনুসন্ধান করুন।
+          {t("emptyDesc", "অনুগ্রহ করে অন্য কোনো বিভাগ বা ভিন্ন কি-ওয়ার্ড দিয়ে অনুসন্ধান করুন।")}
         </p>
       </div>
     );
@@ -124,18 +126,18 @@ const AcademicCards = ({
                   <span className="material-symbols-outlined text-[18px] text-primary">
                     groups
                   </span>
-                  <span>ছাত্র:</span>
+                  <span>{t("studentsLabel", "ছাত্র:")}</span>
                   <strong className="text-slate-900 font-bold">
-                    {toBengaliDigits(item.student_count || 0)}
+                    {isRTL ? (item.student_count || 0) : toBengaliDigits(item.student_count || 0)}
                   </strong>
                 </div>
 
                 <Link
                   className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-white hover:bg-primary hover:text-white text-primary text-xs sm:text-sm font-semibold border border-slate-200/80 transition-colors shadow-xs active:scale-98"
-                  to={`/academic/${item.id}`}
+                  to={localizedPath(`/academic/${item.id}`)}
                 >
-                  <span>বিস্তারিত</span>
-                  <span className="material-symbols-outlined text-[16px]">
+                  <span>{t("detailsBtn", "বিস্তারিত")}</span>
+                  <span className="material-symbols-outlined text-[16px] rtl:rotate-180">
                     arrow_forward
                   </span>
                 </Link>
@@ -196,23 +198,23 @@ const AcademicCards = ({
                 <span className="material-symbols-outlined text-[18px] text-primary">
                   groups
                 </span>
-                <span>ছাত্র:</span>
+                <span>{t("studentsLabel", "ছাত্র:")}</span>
                 <strong className="text-slate-900 font-bold">
-                  {toBengaliDigits(item.student_count || 0)}
+                  {isRTL ? (item.student_count || 0) : toBengaliDigits(item.student_count || 0)}
                 </strong>
                 {item.number_seat > 0 && (
                   <span className="text-slate-400 text-[11px]">
-                    / {toBengaliDigits(item.number_seat)} আসন
+                    / {isRTL ? `${item.number_seat}${t("seatsSuffix", " আসন")}` : `${toBengaliDigits(item.number_seat)} আসন`}
                   </span>
                 )}
               </div>
 
               <Link
                 className="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl bg-white hover:bg-primary hover:text-white text-primary text-xs sm:text-sm font-semibold border border-slate-200/80 transition-colors shadow-xs active:scale-98"
-                to={`/academic/${item.id}`}
+                to={localizedPath(`/academic/${item.id}`)}
               >
-                <span>বিস্তারিত</span>
-                <span className="material-symbols-outlined text-[16px]">
+                <span>{t("detailsBtn", "বিস্তারিত")}</span>
+                <span className="material-symbols-outlined text-[16px] rtl:rotate-180">
                   arrow_forward
                 </span>
               </Link>

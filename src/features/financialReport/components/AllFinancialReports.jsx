@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import PropTypes from "prop-types";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "../../../locales/i18n";
 import axios from "axios";
 import { baseUrl } from "../../../constants/env.constants";
 import FinancialReportCard from "./FinancialReportCard";
@@ -26,6 +27,7 @@ const getDynamicAcademicSession = () => {
 };
 
 const AllFinancialReports = ({ academicSession }) => {
+  const { t, isRTL } = useTranslation("financial");
   const [modalDocument, setModalDocument] = useState(null);
   const session = academicSession || getDynamicAcademicSession();
 
@@ -82,18 +84,26 @@ const AllFinancialReports = ({ academicSession }) => {
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                স্বচ্ছ আর্থিক ব্যবস্থাপনা
+                {t("badge", "স্বচ্ছ আর্থিক ব্যবস্থাপনা")}
               </span>
               <span className="text-secondary text-body-sm">•</span>
-              <span className="text-secondary text-body-sm font-medium">আমানতদারিতা, অডিট ও হিসাবের বিবরণী</span>
+              <span className="text-secondary text-body-sm font-medium">
+                {t("subBadge", "আমানতদারিতা, অডিট ও হিসাবের বিবরণী")}
+              </span>
             </div>
 
             {/* Heading & Subtitle */}
             <h1 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl lg:text-[40px] lg:leading-[1.3] text-on-surface font-bold tracking-tight mb-3">
-              জামিয়া হুসাইনিয়ার <span className="text-primary">স্বচ্ছ আর্থিক বিবরণী ও অডিট রিপোর্ট</span>
+              {t("titlePrefix", "জামিয়া হুসাইনিয়ার ")}{" "}
+              <span className="text-primary">
+                {t("titleHighlight", "স্বচ্ছ আর্থিক বিবরণী ও অডিট রিপোর্ট")}
+              </span>
             </h1>
             <p className="font-body-lg text-sm sm:text-base lg:text-lg text-secondary leading-relaxed max-w-3xl">
-              প্রতিষ্ঠান বিনির্মাণ, ছাত্রকল্যাণ তহবিল, বার্ষিক অডিট ও আয়-ব্যয়ের পুঙ্খানুপুঙ্খ হিসাব — শতভাগ স্বচ্ছতা, জবাবদিহিতা ও আমানতদারিতার সাথে উন্মুক্ত উপস্থাপনা।
+              {t(
+                "description",
+                "প্রতিষ্ঠান বিনির্মাণ, ছাত্রকল্যাণ তহবিল, বার্ষিক অডিট ও আয়-ব্যয়ের পুঙ্খানুপুঙ্খ হিসাব — শতভাগ স্বচ্ছতা, জবাবদিহিতা ও আমানতদারিতার সাথে উন্মুক্ত উপস্থাপনা।"
+              )}
             </p>
           </div>
 
@@ -105,9 +115,15 @@ const AllFinancialReports = ({ academicSession }) => {
               </div>
               <div>
                 <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
-                  {reportsList.length > 0 ? `${toBn(reportsList.length)}টি` : "সংরক্ষিত"}
+                  {reportsList.length > 0
+                    ? isRTL
+                      ? reportsList.length
+                      : `${toBn(reportsList.length)}টি`
+                    : t("savedWord", "সংরক্ষিত")}
                 </span>
-                <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">সংরক্ষিত মূল বিবরণী</span>
+                <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                  {t("savedReportsLabel", "সংরক্ষিত মূল বিবরণী")}
+                </span>
               </div>
             </div>
 
@@ -116,8 +132,12 @@ const AllFinancialReports = ({ academicSession }) => {
                 <span className="material-symbols-outlined text-[22px] sm:text-[26px]">verified</span>
               </div>
               <div>
-                <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">১০০%</span>
-                <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">স্বচ্ছতা ও জবাবদিহিতা</span>
+                <span className="block font-headline-sm text-sm sm:text-base lg:text-lg text-on-surface font-bold">
+                  {t("transparencyValue", "১০০%")}
+                </span>
+                <span className="block font-label-sm text-[11px] sm:text-xs text-secondary">
+                  {t("transparencyLabel", "স্বচ্ছতা ও জবাবদিহিতা")}
+                </span>
               </div>
             </div>
 

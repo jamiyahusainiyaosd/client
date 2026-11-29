@@ -1,13 +1,6 @@
 import React, { useRef } from "react";
 import { Search, Trophy, Globe, MapPin, Building2, BookOpen, X, RotateCcw } from "lucide-react";
-
-const CATEGORIES = [
-  { id: "all", label: "সকল সেরা", icon: Trophy },
-  { id: "national", label: "জাতীয় / দেশ সেরা", icon: Globe },
-  { id: "division", label: "বিভাগীয় সেরা", icon: MapPin },
-  { id: "district", label: "জেলা ভিত্তিক সেরা", icon: Building2 },
-  { id: "madrasa", label: "মাদ্রাসার অভ্যন্তরীণ", icon: BookOpen },
-];
+import { useTranslation } from "../../../locales/i18n";
 
 const TopAchieversFilter = ({
   activeCategory,
@@ -19,6 +12,15 @@ const TopAchieversFilter = ({
   availableYears = [],
   totalCount = 0,
 }) => {
+  const { t } = useTranslation("achievers");
+
+  const CATEGORIES = [
+    { id: "all", label: t("catAll", "সকল সেরা"), icon: Trophy },
+    { id: "national", label: t("catNational", "জাতীয় / দেশ সেরা"), icon: Globe },
+    { id: "division", label: t("catDivision", "বিভাগীয় সেরা"), icon: MapPin },
+    { id: "district", label: t("catDistrict", "জেলা ভিত্তিক সেরা"), icon: Building2 },
+    { id: "madrasa", label: t("catMadrasa", "মাদ্রাসার অভ্যন্তরীণ"), icon: BookOpen },
+  ];
   const tabsRef = useRef(null);
 
   // Enable horizontal scrolling with mouse wheel

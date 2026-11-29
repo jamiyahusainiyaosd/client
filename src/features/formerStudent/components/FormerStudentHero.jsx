@@ -1,7 +1,10 @@
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/bengaliUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২০২৪" }) => {
+  const { t, isRTL } = useTranslation("former");
+
   return (
     <section className="relative w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-10 sm:pb-14 border-b border-slate-200/60 overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
@@ -9,19 +12,25 @@ const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২�
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm font-semibold tracking-wide shadow-xs">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-            জামিয়া হুসাইনিয়া পরিবার
+            {t("badge", "জামিয়া হুসাইনিয়া পরিবার")}
           </span>
           <span className="text-secondary text-body-sm">•</span>
-          <span className="text-secondary text-body-sm font-medium">সাবেক শিক্ষার্থীদের তালিকা</span>
+          <span className="text-secondary text-body-sm font-medium">
+            {t("subBadge", "সাবেক শিক্ষার্থীদের তালিকা")}
+          </span>
         </div>
 
         {/* Heading & Subtitle */}
         <div className="max-w-3xl mb-8 sm:mb-10">
           <h1 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl lg:text-[40px] lg:leading-[1.3] text-on-surface font-bold tracking-tight mb-3">
-            আমাদের <span className="text-primary">সাবেক ছাত্রগণ</span>
+            {t("titlePrefix", "আমাদের ")}{" "}
+            <span className="text-primary">{t("titleHighlight", "সাবেক ছাত্রগণ")}</span>
           </h1>
           <p className="font-body-lg text-sm sm:text-base lg:text-lg text-secondary leading-relaxed">
-            যারা আমাদের প্রতিষ্ঠানের গৌরব এবং বিভিন্ন ক্ষেত্রে নিজেদের দক্ষতা, যোগ্যতা ও সুন্নতি আমলের দ্যুতি ছড়িয়ে চলেছেন। ইলমে নববীর আলোয় সমাজে বহুমুখী দ্বীনী খেদমত ও সততার সাথে অবদান রাখছেন।
+            {t(
+              "description",
+              "যারা আমাদের প্রতিষ্ঠানের গৌরব এবং বিভিন্ন ক্ষেত্রে নিজেদের দক্ষতা, যোগ্যতা ও সুন্নতি আমলের দ্যুতি ছড়িয়ে চলেছেন। ইলমে নববীর আলোয় সমাজে বহুমুখী দ্বীনী খেদমত ও সততার সাথে অবদান রাখছেন।"
+            )}
           </p>
         </div>
 
@@ -34,9 +43,11 @@ const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২�
             </div>
             <div className="min-w-0 flex-1">
               <span className="block font-headline-sm text-xs sm:text-base lg:text-lg text-on-surface font-bold whitespace-nowrap">
-                {toBengaliDigits(totalCount)} জন
+                {isRTL ? `${totalCount}${t("personsSuffix", " জন")}` : `${toBengaliDigits(totalCount)} জন`}
               </span>
-              <span className="block font-label-sm text-[10px] sm:text-xs text-secondary whitespace-nowrap">মোট সাবেক ছাত্র</span>
+              <span className="block font-label-sm text-[10px] sm:text-xs text-secondary whitespace-nowrap">
+                {t("totalFormerLabel", "মোট সাবেক ছাত্র")}
+              </span>
             </div>
           </div>
 
@@ -47,10 +58,10 @@ const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২�
             </div>
             <div className="min-w-0 flex-1">
               <span className="block font-headline-sm text-xs sm:text-base lg:text-lg text-on-surface font-bold whitespace-nowrap">
-                শিক্ষা ও ব্যবসা
+                {t("professionValue", "শিক্ষা ও ব্যবসা")}
               </span>
               <span className="block font-label-sm text-[10px] sm:text-xs text-secondary whitespace-nowrap">
-                খেদমত ও কর্মক্ষেত্র
+                {t("professionLabel", "খেদমত ও কর্মক্ষেত্র")}
               </span>
             </div>
           </div>
@@ -65,7 +76,7 @@ const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২�
                 {batchSpan}
               </span>
               <span className="block font-label-sm text-[10px] sm:text-xs text-secondary whitespace-nowrap">
-                ব্যাচ বিস্তার
+                {t("batchSpanLabel", "ব্যাচ বিস্তার")}
               </span>
             </div>
           </div>
@@ -77,10 +88,10 @@ const FormerStudentHero = ({ totalCount = 6, batchSpan = "২০১০ — ২�
             </div>
             <div className="min-w-0 flex-1">
               <span className="block font-headline-sm text-xs sm:text-base lg:text-lg text-on-surface font-bold whitespace-nowrap">
-                হবিগঞ্জ ও সিলেট
+                {t("regionValue", "হবিগঞ্জ ও সিলেট")}
               </span>
               <span className="block font-label-sm text-[10px] sm:text-xs text-secondary whitespace-nowrap">
-                প্রধান অঞ্চল
+                {t("regionLabel", "প্রধান অঞ্চল")}
               </span>
             </div>
           </div>

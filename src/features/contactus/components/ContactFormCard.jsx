@@ -2,10 +2,12 @@ import React from "react";
 import PropTypes from "prop-types";
 import useContactPayload from "../hooks/useContactPayload";
 import useFieldError from "../hooks/UseFieldError";
+import { useTranslation } from "../../../locales/i18n";
 
 const ContactFormCard = ({ handleSubmit, isPending }) => {
   const { payload, setPayload } = useContactPayload();
   const { fieldErrors, setFieldErrors } = useFieldError();
+  const { t } = useTranslation("contact");
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -34,10 +36,10 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
         </div>
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-            সরাসরি বার্তা পাঠান
+            {t("formTitle", "সরাসরি বার্তা পাঠান")}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-            আপনার যেকোনো প্রশ্ন, জিজ্ঞাসা বা মতামত লিখে পাঠান
+            {t("formSubtitle", "আপনার যেকোনো প্রশ্ন, জিজ্ঞাসা বা মতামত লিখে পাঠান")}
           </p>
         </div>
       </div>
@@ -50,7 +52,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
             className="block text-xs font-semibold text-slate-700 mb-1.5"
             htmlFor="full_name"
           >
-            আপনার পূর্ণ নাম <span className="text-rose-500">*</span>
+            {t("fullNameLabel", "আপনার পূর্ণ নাম")} <span className="text-rose-500">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -64,7 +66,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
               name="name"
               value={payload.name || ""}
               onChange={onChange}
-              placeholder="উদা: আব্দুল্লাহ আল মামুন"
+              placeholder={t("fullNamePlaceholder", "উদা: আব্দুল্লাহ আল মামুন")}
               type="text"
             />
           </div>
@@ -81,7 +83,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
             className="block text-xs font-semibold text-slate-700 mb-1.5"
             htmlFor="email"
           >
-            আপনার ই-মেইল এড্রেস <span className="text-rose-500">*</span>
+            {t("emailLabel", "আপনার ই-মেইল এড্রেস")} <span className="text-rose-500">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -112,7 +114,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
             className="block text-xs font-semibold text-slate-700 mb-1.5"
             htmlFor="phone"
           >
-            ফোন নম্বর (ঐচ্ছিক)
+            {t("phoneLabel", "ফোন নম্বর (ঐচ্ছিক)")}
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -126,7 +128,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
               name="phone"
               value={payload.phone || ""}
               onChange={onChange}
-              placeholder="০১XXXXXXXXX"
+              placeholder={t("phonePlaceholder", "০১XXXXXXXXX")}
               type="tel"
             />
           </div>
@@ -143,7 +145,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
             className="block text-xs font-semibold text-slate-700 mb-1.5"
             htmlFor="message"
           >
-            আপনার বার্তা <span className="text-rose-500">*</span>
+            {t("messageLabel", "আপনার বার্তা")} <span className="text-rose-500">*</span>
           </label>
           <div className="relative">
             <div className="absolute top-3.5 left-3.5 pointer-events-none text-slate-400">
@@ -157,7 +159,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
               name="message"
               value={payload.message || ""}
               onChange={onChange}
-              placeholder="আপনার বার্তা বা প্রশ্ন বিস্তারিত লিখুন..."
+              placeholder={t("messagePlaceholder", "আপনার বার্তা বা প্রশ্ন বিস্তারিত লিখুন...")}
               rows={4}
             />
           </div>
@@ -196,14 +198,14 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                   />
                 </svg>
-                <span>বার্তা পাঠানো হচ্ছে...</span>
+                <span>{t("sending", "বার্তা পাঠানো হচ্ছে...")}</span>
               </>
             ) : (
               <>
                 <span className="material-symbols-outlined text-[20px] -rotate-45">
                   send
                 </span>
-                <span>বার্তা পাঠান</span>
+                <span>{t("submitButton", "বার্তা পাঠান")}</span>
               </>
             )}
           </button>
@@ -214,7 +216,7 @@ const ContactFormCard = ({ handleSubmit, isPending }) => {
           <span className="material-symbols-outlined text-[15px] text-primary">
             lock
           </span>
-          <span>আপনার তথ্য সম্পূর্ণ নিরাপদ ও সুরক্ষিত থাকবে।</span>
+          <span>{t("privacyNote", "আপনার তথ্য সম্পূর্ণ নিরাপদ ও সুরক্ষিত থাকবে।")}</span>
         </div>
       </form>
     </div>

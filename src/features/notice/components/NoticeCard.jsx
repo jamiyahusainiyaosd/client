@@ -5,9 +5,11 @@ import {
     getNoticeCategoryLabel,
     getNoticeIcon,
 } from "../utils/noticeUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const NoticeCard = ({ notice }) => {
-  const title = notice.title || "বিজ্ঞপ্তি";
+  const { t, localizedPath } = useTranslation("notice");
+  const title = notice.title || t("defaultTitle", "বিজ্ঞপ্তি");
   const icon = getNoticeIcon(title);
   const categoryLabel = getNoticeCategoryLabel(title);
   const formattedDate = formatNoticeDate(notice.created_at || notice.formattedDate);
@@ -34,7 +36,7 @@ const NoticeCard = ({ notice }) => {
 
         {/* Description */}
         <p className="text-xs sm:text-sm text-body mt-2 line-clamp-2 leading-relaxed">
-          {notice.description || "বিস্তারিত তথ্যের জন্য নোটিশটি সম্পূর্ণ পড়ুন।"}
+          {notice.description || t("defaultDesc", "বিস্তারিত তথ্যের জন্য নোটিশটি সম্পূর্ণ পড়ুন।")}
         </p>
       </div>
 
@@ -48,11 +50,11 @@ const NoticeCard = ({ notice }) => {
         </div>
 
         <Link
-          to={`/notice/${notice.id}`}
+          to={localizedPath(`/notice/${notice.id}`)}
           className="inline-flex items-center gap-1.5 py-1.5 sm:py-2 px-3 sm:px-3.5 rounded-xl bg-white hover:bg-primary hover:text-white text-primary text-xs sm:text-sm font-semibold border border-slate-200/80 transition-colors shadow-xs active:scale-98 whitespace-nowrap shrink-0"
         >
-          <span className="whitespace-nowrap">বিস্তারিত পড়ুন</span>
-          <span className="material-symbols-outlined text-[16px] shrink-0">
+          <span className="whitespace-nowrap">{t("readMore", "বিস্তারিত পড়ুন")}</span>
+          <span className="material-symbols-outlined text-[16px] shrink-0 rtl:rotate-180">
             arrow_forward
           </span>
         </Link>

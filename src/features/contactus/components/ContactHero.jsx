@@ -1,8 +1,10 @@
 import React from "react";
 import { useContactSettings } from "../hooks/useContactSettings";
+import { useTranslation } from "../../../locales/i18n";
 
 const ContactHero = () => {
   const { contact } = useContactSettings();
+  const { t, isRTL } = useTranslation("contact");
   return (
     <section
       className="w-full bg-[#f1f3ff] pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-12 border-b border-slate-200/70"
@@ -14,25 +16,28 @@ const ContactHero = () => {
           <div className="flex flex-wrap items-center gap-2 mb-3.5 sm:mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold tracking-wide shadow-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span>আমাদের সাথে যোগাযোগ</span>
+              <span>{t("badge", "আমাদের সাথে যোগাযোগ")}</span>
             </span>
             <span className="text-secondary text-xs">•</span>
             <span className="text-secondary text-xs font-medium">
-              সরাসরি সহায়তা ডেস্ক
+              {t("subBadge", "সরাসরি সহায়তা ডেস্ক")}
             </span>
           </div>
 
           {/* Section Title */}
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] lg:leading-[1.3] font-bold text-slate-900 tracking-tight leading-snug">
-            আপনার জিজ্ঞাসা ও মতামত{" "}
-            <span className="text-primary">আমাদের কাছে অত্যন্ত মূল্যবান</span>
+            {t("titlePrefix", "আপনার জিজ্ঞাসা ও মতামত ")}{" "}
+            <span className="text-primary">
+              {t("titleHighlight", "আমাদের কাছে অত্যন্ত মূল্যবান")}
+            </span>
           </h1>
 
           {/* Subheading Description */}
           <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-            দ্বীনি শিক্ষা, ভর্তি কার্যক্রম, দান-সাদাকাহ বা জামিয়া হুসাইনিয়া
-            মাদ্রাসার যেকোনো বিষয়ে জানতে সরাসরি আমাদের ক্যাম্পাসে আসুন, ফোন করুন
-            অথবা নিচের ফরমের মাধ্যমে বার্তা পাঠান।
+            {t(
+              "description",
+              "দ্বীনি শিক্ষা, ভর্তি কার্যক্রম, দান-সাদাকাহ বা জামিয়া হুসাইনিয়া মাদ্রাসার যেকোনো বিষয়ে জানতে সরাসরি আমাদের ক্যাম্পাসে আসুন, ফোন করুন অথবা নিচের ফরমের মাধ্যমে বার্তা পাঠান।"
+            )}
           </p>
 
           {/* 3 Quick Highlight Cards */}
@@ -45,10 +50,10 @@ const ContactHero = () => {
               </div>
               <div className="min-w-0">
                 <div className="text-[11px] text-slate-500 font-medium">
-                  ক্যাম্পাস অবস্থান
+                  {t("campusLocation", "ক্যাম্পাস অবস্থান")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                  শায়েস্তাগঞ্জ, হবিগঞ্জ
+                  {t("campusAddress", "শায়েস্তাগঞ্জ, হবিগঞ্জ")}
                 </div>
               </div>
             </div>
@@ -61,7 +66,7 @@ const ContactHero = () => {
               </div>
               <div className="min-w-0">
                 <div className="text-[11px] text-slate-500 font-medium">
-                  {contact.primary_phone_label || "জরুরি হেল্পলাইন"}
+                  {isRTL ? t("helpline", "জরুরি হেল্পলাইন") : (contact.primary_phone_label || "জরুরি হেল্পলাইন")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-900 truncate font-mono">
                   {contact.primary_phone}
@@ -77,7 +82,7 @@ const ContactHero = () => {
               </div>
               <div className="min-w-0">
                 <div className="text-[11px] text-slate-500 font-medium">
-                  {contact.primary_email_label || "অফিসিয়াল ই-মেইল"}
+                  {isRTL ? t("officialEmail", "অফিসিয়াল ই-মেইল") : (contact.primary_email_label || "অফিসিয়াল ই-মেইল")}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                   {contact.primary_email}

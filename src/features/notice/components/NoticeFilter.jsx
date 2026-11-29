@@ -1,15 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/noticeUtils";
-
-const NOTICE_CATEGORIES = [
-  { id: "all", label: "সকল নোটিশ", icon: "select_all" },
-  { id: "academic", label: "শিক্ষা ও সবক", icon: "menu_book" },
-  { id: "exam", label: "পরীক্ষা ও ফলাফল", icon: "assignment" },
-  { id: "holiday", label: "ছুটি ও অবকাশ", icon: "event_available" },
-  { id: "admission", label: "ভর্তি সংক্রান্ত", icon: "how_to_reg" },
-  { id: "administrative", label: "সাধারণ বিজ্ঞপ্তি", icon: "campaign" },
-];
+import { useTranslation } from "../../../locales/i18n";
 
 const NoticeFilter = ({
   activeCategory = "all",
@@ -19,6 +11,16 @@ const NoticeFilter = ({
   totalCount = 0,
   categoryCounts = {},
 }) => {
+  const { t, isRTL } = useTranslation("notice");
+
+  const NOTICE_CATEGORIES = [
+    { id: "all", label: t("catAll", "সকল নোটিশ"), icon: "select_all" },
+    { id: "academic", label: t("catAcademic", "শিক্ষা ও সবক"), icon: "menu_book" },
+    { id: "exam", label: t("catExam", "পরীক্ষা ও ফলাফল"), icon: "assignment" },
+    { id: "holiday", label: t("catHoliday", "ছুটি ও অবকাশ"), icon: "event_available" },
+    { id: "admission", label: t("catAdmission", "ভর্তি সংক্রান্ত"), icon: "how_to_reg" },
+    { id: "administrative", label: t("catAdmin", "সাধারণ বিজ্ঞপ্তি"), icon: "campaign" },
+  ];
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -113,7 +115,7 @@ const NoticeFilter = ({
               const isSelected = activeCategory === cat.id;
               const count =
                 cat.id === "all" ? totalCount : categoryCounts[cat.id] ?? 0;
-              const label = `${cat.label} (${toBengaliDigits(count)})`;
+              const label = `${cat.label} (${isRTL ? count : toBengaliDigits(count)})`;
 
               return (
                 <button
@@ -158,7 +160,7 @@ const NoticeFilter = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             id="notice-search-input"
-            placeholder="নোটিশের শিরোনাম বা বিষয় দিয়ে খুঁজুন..."
+            placeholder={t("searchPlaceholder", "নোটিশের শিরোনাম বা বিষয় দিয়ে খুঁজুন...")}
             className="w-full bg-white text-slate-900 pl-10 pr-10 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200/80 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-xs placeholder:text-slate-400 transition-all"
           />
           {searchQuery && (

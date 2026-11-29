@@ -1,8 +1,10 @@
 import PropTypes from "prop-types";
 import ResultsCard from "./ResultsCard";
 import { Skeleton } from "../../../components/Skeleton";
+import { useTranslation } from "../../../locales/i18n";
 
 const ResultsCards = ({ results = [], isLoading = false }) => {
+  const { t } = useTranslation("results");
   if (isLoading) {
     return (
       <div
@@ -42,10 +44,10 @@ const ResultsCards = ({ results = [], isLoading = false }) => {
           search_off
         </span>
         <h3 className="text-lg font-bold text-slate-900 mb-1">
-          কোনো ফলাফল পাওয়া যায়নি
+          {t("emptyTitle", "কোনো ফলাফল পাওয়া যায়নি")}
         </h3>
         <p className="text-xs sm:text-sm text-slate-600">
-          ভিন্ন শব্দ লিখে পুনরায় অনুসন্ধান করুন অথবা ফিল্টার পরিবর্তন করুন।
+          {t("emptyDesc", "ভিন্ন শব্দ লিখে পুনরায় অনুসন্ধান করুন অথবা ফিল্টার পরিবর্তন করুন।")}
         </p>
       </div>
     );

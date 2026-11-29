@@ -1,3 +1,5 @@
+import { useTranslation } from "../../../locales/i18n";
+
 const PhotoGalleryFilter = ({
   activeCategory,
   onSelectCategory,
@@ -9,18 +11,19 @@ const PhotoGalleryFilter = ({
   totalCount,
   categories = []
 }) => {
+  const { t, isRTL } = useTranslation("gallery");
   const handleCategory = onCategoryChange || onSelectCategory;
   const handleViewMode = onViewModeChange || onSelectViewMode;
   const count = totalCount !== undefined ? totalCount : (itemCount !== undefined ? itemCount : 0);
   const toBn = (n) => String(n).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 
   const defaultTabs = [
-    { key: "all", label: "সব ছবি" },
-    { key: "campus", label: "ক্যাম্পাস ও পরিবেশ" },
-    { key: "academic", label: "তা’লীম ও ক্লাস" },
-    { key: "spiritual", label: "মসজিদ ও স্মারক" },
-    { key: "office", label: "প্রশাসন ও দফতর" },
-    { key: "circular", label: "বিজ্ঞপ্তি ও পোস্টার" },
+    { key: "all", label: t("photoAll", "সব ছবি") },
+    { key: "campus", label: t("photoCampus", "ক্যাম্পাস ও পরিবেশ") },
+    { key: "academic", label: t("photoAcademic", "তা’লীম ও ক্লাস") },
+    { key: "spiritual", label: t("photoSpiritual", "মসজিদ ও স্মারক") },
+    { key: "office", label: t("photoOffice", "প্রশাসন ও দফতর") },
+    { key: "circular", label: t("photoCircular", "বিজ্ঞপ্তি ও পোস্টার") },
   ];
 
   const tabs = categories.length > 0 ? categories : defaultTabs;
@@ -49,7 +52,9 @@ const PhotoGalleryFilter = ({
         {/* View & Count State */}
         <div className="flex items-center justify-between md:justify-end gap-3 text-secondary font-label-sm text-xs sm:text-sm shrink-0">
           <span className="bg-white/80 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-xs font-medium">
-            মোট <strong className="text-primary">{toBn(count)}</strong>টি ছবি প্রদর্শিত
+            {t("photoCountPrefix", "মোট ")}{" "}
+            <strong className="text-primary">{isRTL ? count : toBn(count)}</strong>
+            {t("photoCountSuffix", "টি ছবি প্রদর্শিত")}
           </span>
           <div className="flex items-center bg-white border border-slate-200/80 p-1 rounded-xl shadow-xs">
             <button

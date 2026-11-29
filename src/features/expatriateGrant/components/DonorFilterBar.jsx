@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { toBengaliDigits } from "../utils/donorUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const DonorFilterBar = ({
   totalCount = 0,
@@ -9,6 +10,8 @@ const DonorFilterBar = ({
   onSelectCountry,
   countryList = [],
 }) => {
+  const { t, isRTL } = useTranslation("grants");
+
   return (
     <div className="bg-[#f1f3ff] border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs mb-6 sm:mb-8">
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
@@ -26,7 +29,7 @@ const DonorFilterBar = ({
                 : "bg-white text-slate-700 hover:text-main border border-slate-200/80 hover:bg-slate-50"
             }`}
           >
-            সকল প্রবাসী ({toBengaliDigits(totalCount)})
+            {t("allDonors", "সকল প্রবাসী")} ({isRTL ? totalCount : toBengaliDigits(totalCount)})
           </button>
 
           {countryList.map((c) => {
@@ -58,7 +61,7 @@ const DonorFilterBar = ({
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             id="donorSearchInput"
-            placeholder="দাতার নাম, দেশ বা এলাকা দিয়ে খুঁজুন..."
+            placeholder={t("searchPlaceholder", "দাতার নাম, দেশ বা এলাকা দিয়ে খুঁজুন...")}
             className="w-full bg-white text-slate-900 pl-10 pr-10 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200/80 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-xs placeholder:text-slate-400 transition-all"
           />
           {searchTerm && (

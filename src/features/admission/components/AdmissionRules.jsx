@@ -4,8 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import admissionService from "../services/admission.services";
 import { ADMISSION_RULES } from "./admissionData";
 import { toBengaliDigits } from "../../notice/utils/noticeUtils";
+import { useTranslation } from "../../../locales/i18n";
 
 const AdmissionRules = ({ dynamicRequiredDocs }) => {
+  const { t, isRTL } = useTranslation("admission");
   // Fetch dynamic admission rules from API
   const { data: apiRules } = useQuery({
     queryKey: ["admissionRulesList"],
@@ -58,10 +60,13 @@ const AdmissionRules = ({ dynamicRequiredDocs }) => {
           </div>
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
-              ভর্তি হওয়ার যোগ্যতা ও আবশ্যকীয় নিয়মাবলী
+              {t("rulesTitle", "ভর্তি হওয়ার যোগ্যতা ও আবশ্যকীয় নিয়মাবলী")}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              ভর্তি প্রক্রিয়ায় স্বচ্ছতা ও শৃঙ্খলা বজায় রাখতে নিম্নলিখিত শর্ত ও নিয়মগুলো সতর্কতার সাথে পড়ুন
+              {t(
+                "rulesSubtitle",
+                "ভর্তি প্রক্রিয়ায় স্বচ্ছতা ও শৃঙ্খলা বজায় রাখতে নিম্নলিখিত শর্ত ও নিয়মগুলো সতর্কতার সাথে পড়ুন"
+              )}
             </p>
           </div>
         </div>
@@ -70,7 +75,11 @@ const AdmissionRules = ({ dynamicRequiredDocs }) => {
           <span className="material-symbols-outlined text-[16px] text-primary">
             verified
           </span>
-          <span>সর্বমোট {toBengaliDigits(rules.length)}টি আবশ্যকীয় শর্ত</span>
+          <span>
+            {isRTL
+              ? `${t("totalConditionsPrefix", "সর্বমোট ")}${rules.length}${t("totalConditionsSuffix", "টি আবশ্যকীয় শর্ত")}`
+              : `সর্বমোট ${toBengaliDigits(rules.length)}টি আবশ্যকীয় শর্ত`}
+          </span>
         </div>
       </div>
 
