@@ -7,7 +7,7 @@ const VideoPlayerModal = ({
   video,
   onClose
 }) => {
-  const { t, isRTL } = useTranslation("gallery");
+  const { t } = useTranslation("gallery");
   useEffect(() => {
     if (!isOpen) return;
 

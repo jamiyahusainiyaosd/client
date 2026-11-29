@@ -78,7 +78,7 @@ const ProtectedSignature = ({ className }) => {
 
 const NoticeDetails = () => {
   const { id } = useParams();
-  const { t, isRTL, localizedPath } = useTranslation("notice");
+  const { t, localizedPath } = useTranslation("notice");
   const [copied, setCopied] = useState(false);
   const { contact } = useContactSettings();
 

@@ -7,7 +7,7 @@ const FinancialReportCard = ({
   onViewFullDocument,
   onDownload,
 }) => {
-  const { t, isRTL } = useTranslation("financial");
+  const { t } = useTranslation("financial");
   const isAudit = report.report_type === "audit_report" || report.id === "report-1";
   const isProfitLoss = report.report_type === "profit_loss" || report.id === "report-2";
   const downloadBtnLabel = isAudit

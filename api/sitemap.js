@@ -1,3 +1,4 @@
+/* global process */
 const SITE_URL = "https://jamiyahusainiya.vercel.app";
 const API_BASE =
   process.env.VITE_API_URL ||

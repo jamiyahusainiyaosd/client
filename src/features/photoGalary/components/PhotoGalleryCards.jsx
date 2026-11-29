@@ -8,7 +8,7 @@ const PhotoGalleryCards = ({
   onOpenLightbox,
   isLoading = false
 }) => {
-  const { t, isRTL } = useTranslation("gallery");
+  const { t } = useTranslation("gallery");
   if (isLoading) {
     return (
       <div

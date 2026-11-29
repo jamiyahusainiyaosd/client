@@ -39,8 +39,10 @@ const localizeTitleToArabic = (rawTitle = "") => {
     return `${prefix} | ${MADRASA_AR}`;
   }
 
-  return rawTitle
-    .replace(/জামি[য়য]়?া হুসাইনি[য়য]়?া মাদ্রাসা(?:,\s*শা[য়য]়?েস্তাগঞ্জ)?/g, MADRASA_AR);
+  return rawTitle.replace(
+    /(?:জামিয়া|জামিয়া) (?:হুসাইনিয়া|হুসাইনিয়া) মাদ্রাসা(?:,\s*(?:শায়েস্তাগঞ্জ|শায়েস্তাগঞ্জ))?/g,
+    MADRASA_AR
+  );
 };
 
 const PageTitle = ({ title, description }) => {

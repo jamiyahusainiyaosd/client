@@ -8,75 +8,77 @@ import VideoGalleryFilter from "./VideoGalleryFilter";
 import VideoGalleryHero from "./VideoGalleryHero";
 import VideoGallerySpotlight from "./VideoGallerySpotlight";
 import VideoPlayerModal from "./VideoPlayerModal";
+import { useTranslation } from "../../../locales/i18n";
 
 // Deprecated mock array - not exported to preserve React Fast Refresh
 
 
 // Helper to categorize videos dynamically based on title keywords
-const categorizeVideo = (title = "") => {
-  const t = title.toLowerCase();
+const categorizeVideo = (title = "", t) => {
+  const txt = title.toLowerCase();
   if (
-    t.includes("৯৯ নাম") ||
-    t.includes("নূরানী") ||
-    t.includes("নুরানী") ||
-    t.includes("ছাত্রদের") ||
-    t.includes("নামাজের প্রদর্শনী")
+    txt.includes("৯৯ নাম") ||
+    txt.includes("নূরানী") ||
+    txt.includes("নুরানী") ||
+    txt.includes("ছাত্রদের") ||
+    txt.includes("নামাজের প্রদর্শনী")
   ) {
     return {
       category: "nurani",
-      badgeText: "নূরানী ও আমলি মশক",
+      badgeText: t("videoNurani", "নূরানী ও আমলি মশক"),
       badgeIcon: "school",
-      subBadge: "নূরানী বিভাগ • আমলি তালিম",
+      subBadge: t("vidSubNurani", "নূরানী বিভাগ • আমলি তালিম"),
       duration: "০৬:১৬",
       durationShort: "০৬:১৬",
-      desc: "নূরানী বিভাগের শিক্ষার্থীদের বিশুদ্ধ সুন্নতি নিয়মে নামাজ ও আসমাউল হুসনা মুখস্থ শোনানোর হৃদয়স্পর্শী দৃশ্য।"
+      desc: t("vidDescNurani", "নূরানী বিভাগের শিক্ষার্থীদের বিশুদ্ধ সুন্নতি নিয়মে নামাজ ও আসমাউল হুসনা মুখস্থ শোনানোর হৃদয়স্পর্শী দৃশ্য।")
     };
   }
   if (
-    t.includes("সেমিনার") ||
-    t.includes("বক্তিতা") ||
-    t.includes("বক্তৃতা") ||
-    t.includes("নসীহত") ||
-    t.includes("মাহফিল")
+    txt.includes("সেমিনার") ||
+    txt.includes("বক্তিতা") ||
+    txt.includes("বক্তৃতা") ||
+    txt.includes("নসীহত") ||
+    txt.includes("মাহফিল")
   ) {
     return {
       category: "seminar",
-      badgeText: "বক্তব্য ও সেমিনার",
+      badgeText: t("videoSeminar", "বক্তব্য ও সেমিনার"),
       badgeIcon: "forum",
-      subBadge: "একাডেমিক সেমিনার • দ্বীনি বয়ান",
+      subBadge: t("vidSubSeminar", "একাডেমিক সেমিনার • দ্বীনি বয়ান"),
       duration: "০১:০৫",
       durationShort: "০১:০৫",
-      desc: "ইলমে ওহীর গুরুত্ব ও ছাত্রদের আদব নিয়ে বিজ্ঞ উলামায়ে কেরামের দিকনির্দেশনামূলক নসীহত।"
+      desc: t("vidDescSeminar", "ইলমে ওহীর গুরুত্ব ও ছাত্রদের আদব নিয়ে বিজ্ঞ উলামায়ে কেরামের দিকনির্দেশনামূলক নসীহত।")
     };
   }
   if (
-    t.includes("জানাযা") ||
-    t.includes("কাফন") ||
-    t.includes("প্রশিক্ষণ") ||
-    t.includes("ব্যবহারিক")
+    txt.includes("জানাযা") ||
+    txt.includes("কাফন") ||
+    txt.includes("প্রশিক্ষণ") ||
+    txt.includes("ব্যবহারিক")
   ) {
     return {
       category: "practical",
-      badgeText: "আমলি প্রশিক্ষণ",
+      badgeText: t("videoPractical", "আমলি প্রশিক্ষণ"),
       badgeIcon: "groups",
-      subBadge: "আমলি প্রশিক্ষণ • সুন্নতি আমল",
+      subBadge: t("vidSubPractical", "আমলি প্রশিক্ষণ • সুন্নতি আমল"),
       duration: "০১:১৩",
       durationShort: "০১:১৩",
-      desc: "সুন্নতি তরিকায় ব্যবহারিক আমল ও দ্বীনি প্রশিক্ষণের বাস্তব রূপায়ণ।"
+      desc: t("vidDescPractical", "সুন্নতি তরিকায় ব্যবহারিক আমল ও দ্বীনি প্রশিক্ষণের বাস্তব রূপায়ণ।")
     };
   }
   return {
     category: "general",
-    badgeText: "ক্যাম্পাস ও অন্যান্য",
+    badgeText: t("videoCategoryGeneral", "ক্যাম্পাস ও অন্যান্য"),
     badgeIcon: "videocam",
-    subBadge: "জামিয়া হুসাইনিয়া প্রাঙ্গণ",
+    subBadge: t("vidSubGeneral", "জামিয়া হুসাইনিয়া প্রাঙ্গণ"),
     duration: "০২:০০",
     durationShort: "০২:০০",
-    desc: "জামিয়া হুসাইনিয়া মাদ্রাসা ক্যাম্পাসের সার্বিক পরিবেশ ও কার্যক্রমের প্রামাণ্য রূপরেখা।"
+    desc: t("vidDescGeneral", "জামিয়া হুসাইনিয়া মাদ্রাসা ক্যাম্পাসের সার্বিক পরিবেশ ও কার্যক্রমের প্রামাণ্য রূপরেখা।")
   };
 };
 
 const VideoGallery = () => {
+  const { t } = useTranslation("gallery");
   const [searchParams, setSearchParams] = useSearchParams();
   const rawPage = searchParams.get("page");
   const currentPage = Math.max(1, Number(rawPage) || 1);
@@ -104,7 +106,7 @@ const VideoGallery = () => {
 
     if (rawList && Array.isArray(rawList) && rawList.length > 0) {
       return rawList.map((v, idx) => {
-        const cat = categorizeVideo(v.videoTitle || v.title || "");
+        const cat = categorizeVideo(v.videoTitle || v.title || "", t);
         return {
           id: v.id ?? idx + 1,
           category: v.category || cat.category,
@@ -117,12 +119,12 @@ const VideoGallery = () => {
           durationShort: v.durationShort || cat.durationShort,
           videoUrl: v.videoImg || v.videoUrl || "",
           poster: v.videoPoster || v.poster || null,
-          location: v.location || "শায়েস্তাগঞ্জ ক্যাম্পাস"
+          location: v.location || t("shaistaganj", "শায়েস্তাগঞ্জ ক্যাম্পাস")
         };
       });
     }
     return [];
-  }, [videosData]);
+  }, [videosData, t]);
 
   const totalCount =
     videosData?.count ||
@@ -132,11 +134,11 @@ const VideoGallery = () => {
   const totalPages = Math.ceil(totalCount / 4) || 1;
 
   const categories = useMemo(() => [
-    { key: "all", label: "সব ভিডিও" },
-    { key: "nurani", label: "নূরানী ও আমলি মশক" },
-    { key: "seminar", label: "বক্তব্য ও সেমিনার" },
-    { key: "practical", label: "আমলি প্রশিক্ষণ" }
-  ], []);
+    { key: "all", label: t("videoAll", "সব ভিডিও") },
+    { key: "nurani", label: t("videoNurani", "নূরানী ও আমলি মশক") },
+    { key: "seminar", label: t("videoSeminar", "বক্তব্য ও সেমিনার") },
+    { key: "practical", label: t("videoPractical", "আমলি প্রশিক্ষণ") }
+  ], [t]);
 
   const filteredVideos = useMemo(() => {
     if (activeCategory === "all") return allDisplayVideos;

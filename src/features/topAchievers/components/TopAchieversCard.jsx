@@ -27,7 +27,7 @@ const getCategoryLabel = (category, t) => {
 };
 
 const TopAchieversCard = ({ student, onSelect }) => {
-  const { t, isRTL } = useTranslation("achievers");
+  const { t } = useTranslation("achievers");
   const isNational = student.category === "national";
   const categoryLabel =
     student.category_display || getCategoryLabel(student.category, t);

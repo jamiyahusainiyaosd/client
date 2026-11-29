@@ -8,83 +8,84 @@ import PhotoGalleryFilter from "./PhotoGalleryFilter";
 import PhotoGalleryCards from "./PhotoGalleryCards";
 import Pagination from "../../../components/Pagination";
 import PhotoGalleryLightbox from "./PhotoGalleryLightbox";
-
+import { useTranslation } from "../../../locales/i18n";
 
 // Helper to categorize photos intelligently based on Bengali keywords in the title
-const categorizePhoto = (title = "") => {
-  const t = title.toLowerCase();
+const categorizePhoto = (title = "", t) => {
+  const txt = title.toLowerCase();
   if (
-    t.includes("হিফজ") ||
-    t.includes("নাজেরা") ||
-    t.includes("নুরানি") ||
-    t.includes("নুরানিতে") ||
-    t.includes("ক্লাস") ||
-    t.includes("পড়ছে") ||
-    t.includes("ছাত্র") ||
-    t.includes("তালিম") ||
-    t.includes("শিক্ষক")
+    txt.includes("হিফজ") ||
+    txt.includes("নাজেরা") ||
+    txt.includes("নুরানি") ||
+    txt.includes("নুরানিতে") ||
+    txt.includes("ক্লাস") ||
+    txt.includes("পড়ছে") ||
+    txt.includes("ছাত্র") ||
+    txt.includes("তালিম") ||
+    txt.includes("শিক্ষক")
   ) {
     return {
       category: "academic",
-      badge: "তা’লীম ও ক্লাস",
+      badge: t("photoAcademic", "তা’লীম ও ক্লাস"),
       icon: "auto_stories",
-      tag: "শ্রেণিকক্ষ",
-      desc: "মাদ্রাসার নিয়মিত পাঠদান, হিফজ ও পাঠশালার প্রামাণ্য চিত্র।"
+      tag: t("tagClassroom", "শ্রেণিকক্ষ"),
+      desc: t("descAcademic", "মাদ্রাসার নিয়মিত পাঠদান, হিফজ ও পাঠশালার প্রামাণ্য চিত্র.")
     };
   }
   if (
-    t.includes("মসজিদ") ||
-    t.includes("মাকবারাহ") ||
-    t.includes("রৌজা") ||
-    t.includes("চাঁন মিয়া") ||
-    t.includes("স্মারক")
+    txt.includes("মসজিদ") ||
+    txt.includes("মাকবারাহ") ||
+    txt.includes("রৌজা") ||
+    txt.includes("চাঁন মিয়া") ||
+    txt.includes("স্মারক")
   ) {
     return {
       category: "spiritual",
-      badge: "মসজিদ ও স্মারক",
+      badge: t("photoSpiritual", "মসজিদ ও স্মারক"),
       icon: "mosque",
-      tag: "পবিত্র প্রাঙ্গণ",
-      desc: "জামিয়া প্রাঙ্গণের পবিত্র মসজিদ ও বুজুর্গদের বরকতময় স্মৃতি।"
+      tag: t("tagSacred", "পবিত্র প্রাঙ্গণ"),
+      desc: t("descSpiritual", "জামিয়া প্রাঙ্গণের পবিত্র মসজিদ ও বুজুর্গদের বরকতময় স্মৃতি।")
     };
   }
   if (
-    t.includes("পোস্টার") ||
-    t.includes("বিজ্ঞপ্তি") ||
-    t.includes("ভর্তি") ||
-    t.includes("মাকতাব")
+    txt.includes("পোস্টার") ||
+    txt.includes("বিজ্ঞপ্তি") ||
+    txt.includes("ভর্তি") ||
+    txt.includes("মাকতাব")
   ) {
     return {
       category: "circular",
-      badge: "বিজ্ঞপ্তি ও পোস্টার",
+      badge: t("photoCircular", "বিজ্ঞপ্তি ও পোস্টার"),
       icon: "campaign",
-      tag: "নোটিশ",
-      desc: "চলতি শিক্ষাবর্ষের ভর্তি কার্যক্রম ও অফিশিয়াল প্রকাশনা।"
+      tag: t("tagNotice", "নোটিশ"),
+      desc: t("descCircular", "চলতি শিক্ষাবর্ষের ভর্তি কার্যক্রম ও অফিশিয়াল প্রকাশনা।")
     };
   }
   if (
-    t.includes("অফিস") ||
-    t.includes("দফতর") ||
-    t.includes("মার্কেট") ||
-    t.includes("প্রশাসন")
+    txt.includes("অফিস") ||
+    txt.includes("দফতর") ||
+    txt.includes("মার্কেট") ||
+    txt.includes("প্রশাসন")
   ) {
     return {
       category: "office",
-      badge: "প্রশাসন ও দফতর",
+      badge: t("photoOffice", "প্রশাসন ও দফতর"),
       icon: "badge",
-      tag: "প্রশাসনিক ভবন",
-      desc: "মাদ্রাসার প্রশাসনিক কার্যক্রম ও ঐতিহাসিক দফতর।"
+      tag: t("tagAdminBuilding", "প্রশাসনিক ভবন"),
+      desc: t("descOffice", "মাদ্রাসার প্রশাসনিক কার্যক্রম ও ঐতিহাসিক দফতর।")
     };
   }
   return {
     category: "campus",
-    badge: "ক্যাম্পাস ও পরিবেশ",
+    badge: t("photoCampus", "ক্যাম্পাস ও পরিবেশ"),
     icon: "apartment",
-    tag: "ক্যাম্পাস দৃশ্য",
-    desc: "সবুজ শ্যামল প্রাঙ্গণ, উন্মুক্ত মাঠ ও ঐতিহাসিক স্থাপত্য রূপরেখা।"
+    tag: t("tagCampusView", "ক্যাম্পাস দৃশ্য"),
+    desc: t("descCampus", "সবুজ শ্যামল প্রাঙ্গণ, উন্মুক্ত মাঠ ও ঐতিহাসিক স্থাপত্য রূপরেখা।")
   };
 };
 
 const PhotoGallery = () => {
+  const { t } = useTranslation("gallery");
   const [searchParams, setSearchParams] = useSearchParams();
   const rawPage = searchParams.get("page");
   const currentPage = Math.max(1, Number(rawPage) || 1);
@@ -112,7 +113,7 @@ const PhotoGallery = () => {
 
     if (rawList && Array.isArray(rawList) && rawList.length > 0) {
       return rawList.map((p, idx) => {
-        const catInfo = categorizePhoto(p.photoTitle || p.title || "");
+        const catInfo = categorizePhoto(p.photoTitle || p.title || "", t);
         return {
           id: p.id ?? idx,
           category: p.category || catInfo.category,
@@ -128,7 +129,7 @@ const PhotoGallery = () => {
       });
     }
     return [];
-  }, [photosData]);
+  }, [photosData, t]);
 
   const totalCount =
     photosData?.count ||
@@ -139,13 +140,13 @@ const PhotoGallery = () => {
 
   // Compute categories dynamically
   const categories = useMemo(() => [
-    { key: "all", label: "সব ছবি" },
-    { key: "campus", label: "ক্যাম্পাস ও পরিবেশ" },
-    { key: "academic", label: "তা’লীম ও ক্লাস" },
-    { key: "spiritual", label: "মসজিদ ও স্মারক" },
-    { key: "office", label: "প্রশাসন ও দফতর" },
-    { key: "circular", label: "বিজ্ঞপ্তি ও পোস্টার" },
-  ], []);
+    { key: "all", label: t("photoAll", "সব ছবি") },
+    { key: "campus", label: t("photoCampus", "ক্যাম্পাস ও পরিবেশ") },
+    { key: "academic", label: t("photoAcademic", "তা’লীম ও ক্লাস") },
+    { key: "spiritual", label: t("photoSpiritual", "মসজিদ ও স্মারক") },
+    { key: "office", label: t("photoOffice", "প্রশাসন ও দফতর") },
+    { key: "circular", label: t("photoCircular", "বিজ্ঞপ্তি ও পোস্টার") },
+  ], [t]);
 
   const filteredItems = useMemo(() => {
     if (activeCategory === "all") return allDisplayPhotos;

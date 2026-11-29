@@ -26,7 +26,7 @@ const getTodayKey = () => {
 };
 
 const MealMenuTable = ({ mealMenus = [] }) => {
-  const { t, isRTL } = useTranslation("meal");
+  const { t } = useTranslation("meal");
   const todayKey = getTodayKey();
   const [selectedDay, setSelectedDay] = useState("all");
   const [searchQuery] = useState("");
