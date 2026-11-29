@@ -138,7 +138,7 @@ const VideoGalleryCards = ({
                   onClick={() => onOpenVideoModal(video)}
                   type="button"
                 >
-                  {t("watchVideo", "ভিডিও দেখুন")} <span className={`material-symbols-outlined text-[15px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
+                  {t("watchVideo", "ভিডিও দেখুন")} <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
                 </button>
                 <button
                   className="p-1 rounded text-slate-400 hover:text-primary transition-colors cursor-pointer"

@@ -452,11 +452,36 @@ h6 {
   font-family: 'Noto Sans Bengali UI', 'Noto Sans Bengali', sans-serif !important;
 }
 
-/* Arabic Language Font Override (when html lang="ar" / dir="rtl") */
+/* Arabic Language Font & Hybrid RTL Text Override (layout stays LTR, text flows RTL) */
 html[lang="ar"],
 html[lang="ar"] body,
 html[lang="ar"] *:not(.material-symbols-outlined):not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"]):not([class^="fa-"]) {
   font-family: 'Noto Sans Arabic', 'Noto Sans Bengali', sans-serif !important;
+}
+
+html[lang="ar"] p,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] h5,
+html[lang="ar"] h6,
+html[lang="ar"] blockquote,
+html[lang="ar"] input,
+html[lang="ar"] textarea,
+html[lang="ar"] select,
+html[lang="ar"] th,
+html[lang="ar"] td {
+  direction: rtl;
+}
+
+html[lang="ar"] .text-left {
+  text-align: right;
+}
+
+html[lang="ar"] [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
 }
 
 /* Material Symbols Outlined Font Support (Protected from override) */

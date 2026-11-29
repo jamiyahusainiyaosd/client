@@ -109,11 +109,11 @@ export const LanguageProvider = ({ children }) => {
   const isRTL = language === "ar";
   const dir = isRTL ? "rtl" : "ltr";
 
-  // Sync <html lang="..." dir="..."> with active URL language
+  // Sync <html lang="..." dir="ltr"> — keep layout/UX in place, apply RTL to Arabic text via CSS
   useEffect(() => {
     document.documentElement.lang = language;
-    document.documentElement.dir = dir;
-  }, [language, dir]);
+    document.documentElement.dir = "ltr";
+  }, [language]);
 
   const changeLanguage = useCallback(
     (nextLang) => {

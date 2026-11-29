@@ -219,7 +219,7 @@ const VideoPlayerModal = ({
               onClick={onClose}
               type="button"
             >
-              <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_back</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span>{t("goBack", "ফিরে যান")}</span>
             </button>
           </div>

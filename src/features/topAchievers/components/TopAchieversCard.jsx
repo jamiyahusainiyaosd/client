@@ -140,7 +140,7 @@ const TopAchieversCard = ({ student, onSelect }) => {
           className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-white hover:bg-primary py-1.5 px-3 rounded-xl bg-white border border-slate-200/80 transition-all cursor-pointer text-xs shrink-0 shadow-2xs active:scale-95"
         >
           <span>{t("detailsBtn", "বিস্তারিত")}</span>
-          <ChevronRight className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />
+          <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>
     </article>

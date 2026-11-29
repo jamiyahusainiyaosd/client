@@ -154,7 +154,7 @@ const AcademicDetail = ({
                   className="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#f1f3ff] hover:bg-primary hover:text-white text-primary text-xs sm:text-sm font-semibold border border-slate-200/80 transition-colors shadow-xs active:scale-98"
                   to={localizedPath("/academic")}
                 >
-                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_back</span>
+                  <span className="material-symbols-outlined text-[16px]">arrow_back</span>
                   <span>{t("allDepts", "সকল বিভাগ")}</span>
                 </Link>
               </div>
@@ -293,7 +293,7 @@ const AcademicDetail = ({
                         to={localizedPath("/teachers")}
                       >
                         <span>{t("viewTeachersList", "শিক্ষক তালিকা দেখুন")}</span>
-                        <span className={`material-symbols-outlined text-[14px] ${isRTL ? "rotate-180" : ""}`}>
+                        <span className="material-symbols-outlined text-[14px]">
                           arrow_forward
                         </span>
                       </Link>
@@ -407,7 +407,7 @@ const AcademicDetail = ({
                   className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary/95 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors active:scale-98"
                 >
                   <span>{t("applyAdmission", "ভর্তি আবেদন")}</span>
-                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
+                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </Link>
               </div>
             </div>
@@ -430,7 +430,7 @@ const AcademicDetail = ({
                   to={localizedPath("/academic")}
                 >
                   <span>{t("viewAllDepts", "সকল বিভাগ দেখুন")}</span>
-                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
+                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </Link>
               </div>
 
@@ -464,7 +464,7 @@ const AcademicDetail = ({
                         to={localizedPath(`/academic/${item.id}`)}
                       >
                         <span>{t("viewDetails", "বিস্তারিত দেখুন")}</span>
-                        <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
+                        <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                       </Link>
                     </div>
                   </div>

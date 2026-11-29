@@ -88,7 +88,7 @@ const FinancialReportCard = ({
           type="button"
         >
           <span className="whitespace-nowrap">{t("fullPreview", "পূর্ণাঙ্গ প্রিভিউ")}</span>
-          <span className={`material-symbols-outlined text-[14px] sm:text-[15px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
+          <span className="material-symbols-outlined text-[14px] sm:text-[15px]">arrow_forward</span>
         </button>
       </div>
     </div>

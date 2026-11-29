@@ -171,7 +171,7 @@ const FormerStudentCards = ({
                 type="button"
               >
                 <span>{t("viewDetails", "বিস্তারিত তথ্য দেখুন")}</span>
-                <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
+                <span className="material-symbols-outlined text-[18px]">
                   arrow_forward
                 </span>
               </button>

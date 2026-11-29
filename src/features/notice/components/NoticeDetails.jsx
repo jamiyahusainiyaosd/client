@@ -223,7 +223,7 @@ ${description}
             to={localizedPath("/notice")}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-container transition-colors"
           >
-            <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
+            <span className="material-symbols-outlined text-[18px]">
               arrow_back
             </span>
             <span>{t("backToAllNotices", "সকল নোটিশে ফিরে যান")}</span>
@@ -330,7 +330,7 @@ ${description}
               to={localizedPath("/notice")}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200/80 transition-colors shadow-xs shrink-0 self-start sm:self-center"
             >
-              <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
+              <span className="material-symbols-outlined text-[18px]">
                 arrow_back
               </span>
               <span>{t("backToAllNotices", "সকল নোটিশে ফিরে যান")}</span>
@@ -478,7 +478,7 @@ ${description}
                   to={localizedPath("/notice")}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#f1f3ff] hover:bg-slate-100 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200/80 transition-colors shadow-xs"
                 >
-                  <span className={`material-symbols-outlined text-[18px] ${isRTL ? "rotate-180" : ""}`}>
+                  <span className="material-symbols-outlined text-[18px]">
                     arrow_back
                   </span>
                   <span>{t("backToAllNotices", "সকল নোটিশে ফিরে যান")}</span>
@@ -489,7 +489,7 @@ ${description}
                   className="inline-flex items-center gap-1.5 text-primary hover:underline font-semibold text-xs sm:text-sm"
                 >
                   <span>{t("viewPublishedResults", "প্রকাশিত ফলাফল দেখুন")}</span>
-                  <span className={`material-symbols-outlined text-[16px] ${isRTL ? "rotate-180" : ""}`}>
+                  <span className="material-symbols-outlined text-[16px]">
                     arrow_forward
                   </span>
                 </Link>

@@ -130,7 +130,7 @@ const Pagination = ({
           onClick={() => handlePageClick(activePage - 1)}
           className="w-9 h-9 rounded-lg bg-surface-container-low text-secondary flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
-          {isRTL ? <FiChevronRight size={16} /> : <FiChevronLeft size={16} />}
+          <FiChevronLeft size={16} />
         </button>
 
         {/* Page buttons */}
@@ -171,7 +171,7 @@ const Pagination = ({
           onClick={() => handlePageClick(activePage + 1)}
           className="w-9 h-9 rounded-lg bg-surface-container-low text-secondary flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
-          {isRTL ? <FiChevronLeft size={16} /> : <FiChevronRight size={16} />}
+          <FiChevronRight size={16} />
         </button>
       </div>
     </div>

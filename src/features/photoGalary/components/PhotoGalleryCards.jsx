@@ -126,7 +126,7 @@ const PhotoGalleryCards = ({
               onClick={() => onOpenLightbox && onOpenLightbox(item.id)}
               type="button"
             >
-              {t("viewFull", "বড় করে দেখুন")} <span className={`material-symbols-outlined text-[15px] ${isRTL ? "rotate-180" : ""}`}>arrow_forward</span>
+              {t("viewFull", "বড় করে দেখুন")} <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
             </button>
           </div>
         </div>
